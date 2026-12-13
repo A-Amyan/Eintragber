@@ -1,0 +1,75 @@
+{
+  "status": "published",
+  "repository": "https://github.com/A-Amyan/Eintragber",
+  "private": true,
+  "release": "https://github.com/A-Amyan/Eintragber/releases/tag/v0.1.0-wheel-audit",
+  "tag": "v0.1.0-wheel-audit",
+  "release_commit": "35d545d58232d4326c1a5a34ca8b31b01cdd5e59",
+  "assets": [
+    {
+      "name": "wheel-core-v0.1.0.zip",
+      "id": 873585401,
+      "size": 281738611,
+      "sha256": "f82b51e89630693d65819094a4d240f2651aadc3ccfef7a76864bd47893c4537",
+      "remote_digest": "sha256:f82b51e89630693d65819094a4d240f2651aadc3ccfef7a76864bd47893c4537"
+    },
+    {
+      "name": "wheel-checkpoints-1-v0.1.0.zip",
+      "id": 873589109,
+      "size": 563755096,
+      "sha256": "3e47483c745cb915562a34296ced0965046a866f8e2c1c974d64fa3c7c78e456",
+      "remote_digest": "sha256:3e47483c745cb915562a34296ced0965046a866f8e2c1c974d64fa3c7c78e456"
+    },
+    {
+      "name": "wheel-checkpoints-2-v0.1.0.zip",
+      "id": 873599064,
+      "size": 443677962,
+      "sha256": "eb94918a83ea83669ca4267c8109b169bf36bdf1a6ba8e5fe3a535306f3aaa95",
+      "remote_digest": "sha256:eb94918a83ea83669ca4267c8109b169bf36bdf1a6ba8e5fe3a535306f3aaa95"
+    },
+    {
+      "name": "wheel-checkpoints-3-v0.1.0.zip",
+      "id": 873605038,
+      "size": 45885212,
+      "sha256": "1a90a3e925656515d128f173ae1d20cd452b21a2381b4fd627c4496396df793c",
+      "remote_digest": "sha256:1a90a3e925656515d128f173ae1d20cd452b21a2381b4fd627c4496396df793c"
+    },
+    {
+      "name": "wheel-archive-v0.1.0.zip",
+      "id": 873605756,
+      "size": 400734768,
+      "sha256": "892224a03a2d917d3f654acb7aa7a4cd9546ea0b0d4c1b4ecd3b63b049102cb0",
+      "remote_digest": "sha256:892224a03a2d917d3f654acb7aa7a4cd9546ea0b0d4c1b4ecd3b63b049102cb0"
+    },
+    {
+      "name": "wheel-review-v0.1.0.zip",
+      "id": 873611036,
+      "size": 118953554,
+      "sha256": "93afe702caf66278aeff670cc62c2e16b71bc479b7c9906da0335a9366895088",
+      "remote_digest": "sha256:93afe702caf66278aeff670cc62c2e16b71bc479b7c9906da0335a9366895088"
+    },
+    {
+      "name": "wheel-ocr-v0.1.0.zip",
+      "id": 873613060,
+      "size": 44159328,
+      "sha256": "77986abba4619568d934209344a2b17f74737856af97299711c2a5e45cc66b44",
+      "remote_digest": "sha256:77986abba4619568d934209344a2b17f74737856af97299711c2a5e45cc66b44"
+    },
+    {
+      "name": "datasets.json",
+      "id": 873613904,
+      "size": 841058,
+      "sha256": "a439780f77b0cbcfda7535cb632a853717b5e7a9d52bca599a1f44ec57899a7e",
+      "remote_digest": "sha256:a439780f77b0cbcfda7535cb632a853717b5e7a9d52bca599a1f44ec57899a7e"
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "id": 873614015,
+      "size": 654,
+      "sha256": "196a015fb62b3c13d21e0233e50df0c6ca753cc455939ed49118ca5a542cbea8",
+      "remote_digest": "sha256:196a015fb62b3c13d21e0233e50df0c6ca753cc455939ed49118ca5a542cbea8"
+    }
+  ],
+  "manifest_binary_download_verified": true,
+  "cloudflare_deployed": false
+}

@@ -1,0 +1,25 @@
+{
+  "status": "passed",
+  "files": [
+    "Schema/01_erkennung.yaml",
+    "Schema/02_felder_pflicht.yaml",
+    "Schema/03_felder_familienabhaengig.yaml",
+    "Schema/04_abnahme.yaml",
+    "Schema/05_abstand_und_versatz.yaml",
+    "Schema/06_raster.yaml",
+    "eintragbar-db/wheel-catalog-site/review_torque_followup.py",
+    "eintragbar-db/wheel-catalog-site/schema_alignment.py",
+    "eintragbar-db/wheel-catalog-site/schema_complete_relations.py",
+    "eintragbar-db/wheel-catalog-site/schema_document_sections.py",
+    "eintragbar-db/wheel-catalog-site/schema_finalize_review.py",
+    "eintragbar-db/wheel-catalog-site/schema_rule_audit.py",
+    "eintragbar-db/wheel-catalog-site/schema_rule_checks.py",
+    "eintragbar-db/wheel-catalog-site/schema_rule_complete_fields.py",
+    "eintragbar-db/wheel-catalog-site/schema_rule_native_text.py",
+    "eintragbar-db/wheel-catalog-site/schema_rules_geometry.py",
+    "eintragbar-db/wheel-catalog-site/schema_rules_runtime.py",
+    "eintragbar-db/wheel-catalog-site/schema_source_admission.py",
+    "eintragbar-db/wheel-catalog-site/schema_structured_values.py"
+  ],
+  "audited_bytes_preserved": true
+}
