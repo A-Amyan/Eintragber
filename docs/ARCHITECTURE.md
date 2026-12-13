@@ -1,6 +1,12 @@
 # Architecture
 
-## Runtime
+## Published Cloudflare runtime
+
+The additional deployment/cloudflare Worker filters a frozen selector index and retrieves pre-rendered worksheets plus signed source-page evidence from private R2. It serves the www.eintragbar.de custom domain with local fonts, HTTPS enforcement and explicit source markers. SQLite masters remain offline; D1 is a future option, not an implemented dependency. Public PDFs, full databases and private-object paths are blocked.
+
+The deployed runtime/public assets are preserved exactly. Repository integration adjusts only exporter source discovery and configuration-prefix refresh, and is verified through an isolated rebuild with a fresh local key.
+
+## Local Python runtime
 
 run.py -> sample_workshop.py -> catalog.py -> wheel_http.py
 

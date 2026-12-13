@@ -1,0 +1,23 @@
+{
+  "name": "eintragbar-cloudflare-wheels",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "preview": "node tools/local-preview.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "verify": "node tools/verify.mjs",
+    "deploy:staging": "wrangler deploy --config wrangler.staging.json",
+    "deploy:production": "wrangler deploy --config wrangler.production.json",
+    "upload": "node tools/upload-r2.mjs",
+    "secret:staging": "wrangler secret bulk .operator/worker-secrets.json --config wrangler.staging.json",
+    "dry-run": "wrangler deploy --dry-run --outdir .dry-run --config wrangler.json",
+    "login": "wrangler login",
+    "bucket:create": "wrangler r2 bucket create eintragbar-wheel-evidence",
+    "secret:production": "wrangler secret bulk .operator/worker-secrets.json --config wrangler.production.json"
+  },
+  "devDependencies": {
+    "wrangler": "4.173.1",
+    "@aws-sdk/client-s3": "3.1189.0"
+  }
+}

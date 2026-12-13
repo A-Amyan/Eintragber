@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "version_id": "489747d4-fba8-4156-8c3c-8def7687b8f2",
+  "scope": "staging public legal pages only",
+  "checks": [
+    {
+      "path": "/impressum",
+      "status": 200,
+      "matches_local": true,
+      "address_absent": true,
+      "name_present": true,
+      "email_present": true
+    },
+    {
+      "path": "/datenschutz",
+      "status": 200,
+      "matches_local": true,
+      "address_absent": true,
+      "name_present": true,
+      "email_present": true
+    }
+  ],
+  "production_changed": false,
+  "dns_changed": false,
+  "checked_at": "2026-12-13T12:33:45.508Z"
+}

@@ -1,0 +1,53 @@
+{
+  "captured_on": "2026-12-13",
+  "method": "Read public pages using the in-app browser; direct HTTP fetch was blocked with 403.",
+  "urls": {
+    "home": "https://www.eintragbar.de/",
+    "imprint": "https://www.eintragbar.de/impressum",
+    "privacy": "https://www.eintragbar.de/datenschutz"
+  },
+  "operator": {
+    "name": "Ayman Amyan",
+    "email": "ayman.amyan@t-online.de"
+  },
+  "previous_site_only": {
+    "wheel_models": 26,
+    "annexes": 414,
+    "condition_codes": 1296,
+    "condition_codes_with_literal": 1188,
+    "rework_profiles": 9377,
+    "vehicle_rows": 22343,
+    "additional_rows_without_make": 4494,
+    "documents_with_unproven_make": 90,
+    "brands": [
+      {
+        "name": "OXIGIN / CARMANI",
+        "combinations": 9579,
+        "wheel_models": 22,
+        "sizes": 58
+      },
+      {
+        "name": "DOTZ",
+        "combinations": 8667,
+        "wheel_models": 2
+      },
+      {
+        "name": "AEZ",
+        "combinations": 1245,
+        "wheel_models": 1
+      },
+      {
+        "name": "DEZENT",
+        "combinations": 2852,
+        "wheel_models": 1
+      }
+    ]
+  },
+  "migration_decisions": [
+    "Old totals are provenance only; current website totals are recalculated from 54 reviewed documents.",
+    "Imprint and public operator identity preserved.",
+    "Privacy updated from static browser-only selection to same-origin Worker requests and private R2 evidence.",
+    "Account IDs, private settings and DNS targets cannot be inferred from public pages."
+  ],
+  "repository_note": "Historical operator postal details and raw imprint capture are omitted from this Git publication; the original local capture is preserved separately."
+}

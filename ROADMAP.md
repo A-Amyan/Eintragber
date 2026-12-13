@@ -23,13 +23,15 @@
 - Reconcile usability changes against source accuracy and regression tests.
 - Measure unresolved-case rates without excluding difficult sources to inflate a completeness score.
 
-## Cloudflare and www.eintragbar.de
+## Cloudflare publication and follow-up
 
-- Implement a deployable frontend/Workers API, with an application-facing SQL projection in D1.
-- Put page evidence and protected original assets in private R2 storage; preserve source identity and access policy.
-- Validate a staging environment before configuring the existing domain.
-- Prove search, selector/deep-link state, worksheet output and evidence highlights against the local reference.
-- Keep the original application/data snapshot and rollback path intact.
+Completed: the 54-document Worker/private-R2 release is live at https://www.eintragbar.de/, with staging, full corpus/source checks, HTTPS, English operational documentation, private snapshot restoration and a retained rollback version.
+
+Next:
+- Automate source-reviewed export promotion while preserving explicit staging/production approval boundaries.
+- Add an optional D1 application-facing projection only when continuous ingestion/query needs justify it.
+- Expand evidence-backed coverage without treating archive size or successful publication as proof of semantic completeness.
+- Preserve independent source decisions, unresolved workshop notices, immutable prefixes and rollback material.
 
 ## Optional assisted interpretation
 

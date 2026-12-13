@@ -1,0 +1,60 @@
+{
+  "status": "staging_published_and_verified",
+  "prepared_on": "2026-12-13",
+  "staging_project": "spring-moon-e9e0-staging",
+  "production_project": "spring-moon-e9e0",
+  "account_id": "6915c0405c7084835bce9c28c74e5acb",
+  "url": "https://spring-moon-e9e0-staging.aymanfadel471.workers.dev",
+  "deployment_id": "28404ea9-6262-40b8-bf7f-2ba58713df5f",
+  "version_id": "6a60df46-552d-4046-892d-8262c7c8ddd8",
+  "traffic_percent": 100,
+  "release_prefix": "wheels-ed0ec1d56cfb3f97",
+  "object_count": 2932,
+  "uploaded_bytes": 286131146,
+  "remote_readback": {
+    "passed": 2932,
+    "failures": [],
+    "method": "full remote R2 GET and SHA-256 inside authenticated bridge"
+  },
+  "full_cloud_validation": {
+    "version_id": "2389eb88-e1a8-4853-8725-5fa7a1c7d4d7",
+    "worksheets_matched": 2088,
+    "source_pages_checked": 350,
+    "failures": []
+  },
+  "final_patch": {
+    "change": "One CSS static asset hides website statistics and footer in worksheet print preview.",
+    "dataset_and_worksheet_renderer_changed": false,
+    "browser_checked": true,
+    "statistics_visible_in_print_preview": false,
+    "footer_visible_in_print_preview": false
+  },
+  "bucket": {
+    "name": "eintragbar-wheel-evidence",
+    "r2_dev_public_access": false,
+    "public_custom_domains": []
+  },
+  "original_deployment_after": {
+    "id": "4052f6f6-9da0-48fe-b49e-743283e91a8f",
+    "source": "dash",
+    "strategy": "percentage",
+    "author_email": "aymanfadel471@gmail.com",
+    "annotations": {
+      "workers/message": "Automatic deployment on upload.",
+      "workers/triggered_by": "upload"
+    },
+    "versions": [
+      {
+        "version_id": "41091392-81c1-41d4-a278-1c2384906ce1",
+        "percentage": 100
+      }
+    ],
+    "created_on": "2026-10-14T16:33:53.874207Z"
+  },
+  "production_changed": false,
+  "dns_changed": false,
+  "original_files_changed": false,
+  "local_upload_bridge_stopped": true,
+  "extraction_completeness_claim": false,
+  "notes": "Publication integrity checks do not resolve existing semantic, physical or legal workshop uncertainties."
+}

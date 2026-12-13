@@ -2,7 +2,7 @@
 
 Wheel, rim and tyre approval extraction with source-traceable workshop worksheets.
 
-Eintragber is the private repository for the wheel/tyre part of the Eintragbar project. The intended production hostname is https://www.eintragbar.de/. This repository does not change the existing website or its DNS.
+Eintragber is the private repository for the wheel/tyre part of the Eintragbar project. The reviewed 54-document publication is live at https://www.eintragbar.de/. The Cloudflare production adapter, deployment receipts and reproducible private data snapshot are included; the original local extraction/runtime remains available.
 
 ## What this project does
 
@@ -44,7 +44,11 @@ This is a research/workshop preparation preview, not a 100% semantic-completenes
 
 ## Cloudflare deployment
 
-A Cloudflare deployment architecture and the www.eintragbar.de domain plan are documented in [CLOUDFLARE.md](docs/CLOUDFLARE.md). The current runnable application is a local Python/SQLite service. Its Workers/D1/R2 production adapter is a future milestone; merely connecting the repository to Cloudflare Pages will not run this Python server.
+The published JavaScript Worker and exact public assets are in [deployment/cloudflare](deployment/cloudflare/README.md). Production version 60c0f657-9bcd-4532-98e3-87a686b123a3 serves [www.eintragbar.de](https://www.eintragbar.de/), with private R2 worksheets and signed page evidence. The SQLite extraction/review masters and local Python preview are retained. D1 is not used by this release.
+
+All 2,088 production worksheets matched the frozen export; all 350 referenced source pages and all 2,932 remote R2 objects passed their documented checks. See [deployment and domain details](docs/CLOUDFLARE.md) and [production acceptance](deployment/cloudflare/docs/PRODUCTION_ACCEPTANCE.md).
+
+The private [v0.2.0-cloudflare release](https://github.com/A-Amyan/Eintragber/releases/tag/v0.2.0-cloudflare) archives the exact R2 object set plus the derived SQLite projection. Restore it using tools/restore_cloudflare_snapshot.py; a fresh local preview rebuilds from the original private core inputs and generates a new local signing key. Production secrets are never included. No deployment runs automatically on Git push.
 
 ## Documentation
 

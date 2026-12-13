@@ -1,5 +1,26 @@
 # Changelog
 
+## v0.2.0-cloudflare — 2026-12-13
+
+### Production publication
+- Added the exact deployed Worker and public assets under deployment/cloudflare.
+- Recorded the live www.eintragbar.de publication, separate staging, final version, checks and rollback version.
+- Retained SQLite extraction/review masters and published a read-only R2 worksheet/evidence snapshot; D1 is not required by this release.
+- Preserved source document/page/line or image bounds, original quotations, signed full-page evidence and orange highlights.
+- Included final print-preview styling, owner-requested legal-page display and HTTP-to-HTTPS query preservation.
+
+### Verification and reproducibility
+- Documented 2,088 matching production worksheets, 350 checked source pages, all 2,932 remotely read-back objects and eight Worker behavior checks.
+- Added safe private snapshot restoration, a checksummed release archive and a manual-only Cloudflare verification workflow.
+- Tested repository-root rebuild integration with fresh local signing credentials and preserved staging/production configuration targets.
+- Excluded credentials, production signing keys, operator sessions and historical operator postal captures from the Git addition.
+
+### Preservation and remaining work
+- Preserved the original local checkout, extraction code, databases, Schema files and the v0.1.0-wheel-audit release.
+- Preserved the previous main as archive/pre-cloudflare-2026-12-13; no history is rewritten.
+- Extraction/semantic, torque/axle, physical-clearance and legal-acceptance limits remain as documented. A successful deployment is not a completeness or fitment certificate.
+
+
 ## v0.1.0-wheel-audit — 2026-12-13
 
 ### Existing wheel extraction baseline preserved

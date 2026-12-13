@@ -1,0 +1,40 @@
+{
+  "status": "passed",
+  "base": "https://spring-moon-e9e0-staging.aymanfadel471.workers.dev",
+  "release_prefix": "wheels-ed0ec1d56cfb3f97",
+  "expected_worksheets": 2088,
+  "worksheets_matched": 2088,
+  "worksheet_response_bytes": 155532186,
+  "source_pages_checked": 350,
+  "source_page_targets": 350,
+  "checks": [
+    {
+      "path": "/",
+      "status": "passed"
+    },
+    {
+      "path": "/?k=e3*2007%2F46*0027*..",
+      "status": "passed"
+    },
+    {
+      "path": "/impressum",
+      "status": "passed"
+    },
+    {
+      "path": "/datenschutz",
+      "status": "passed"
+    },
+    {
+      "path": "/gutachten-datenbank?q=MAZDA",
+      "status": "passed"
+    },
+    {
+      "path": "/statistics.json",
+      "status": "passed"
+    }
+  ],
+  "failures": [],
+  "checked_at": "2026-12-13T12:24:45.103Z",
+  "production_changed": false,
+  "dns_changed": false
+}

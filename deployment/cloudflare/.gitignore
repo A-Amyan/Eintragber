@@ -1,0 +1,11 @@
+node_modules/
+.operator/
+.dev.vars*
+.env
+.env.*
+!.env.example
+.wrangler/
+.dry-run*/
+private-r2/
+data/*.sqlite
+*.log

@@ -20,9 +20,17 @@ python tools/validate_package.py
 
 The offline flags exercise source/database and worksheet-render behaviour without requiring a separately running HTTP service. Publication HTTP smoke checks use an ephemeral loopback port and do not stop the original preview server.
 
+## Cloudflare publication checks
+
+The published production checks are a separate execution event: 2,088 worksheet articles matched, 350 referenced page viewers passed, and all 2,932 R2 objects were read back and SHA-256 checked. Final HTTPS/query behavior, source signatures, indexing, legal-page display and private-path 404s were verified. See deployment/cloudflare/docs/PRODUCTION_ACCEPTANCE.md for the exact full-corpus and final-patch versions.
+
+The GitHub update also performs an isolated repository-root rebuild with a fresh local key, eight Worker tests, object/link verification, a non-deploying Wrangler build and exact private-snapshot restore. New results are saved in publication-cloudflare-validation.json. Historical baseline reports are not rewritten.
+
+Both GitHub workflows use workflow_dispatch only. The new Cloudflare workflow rebuilds locally and runs dry-run without Cloudflare credentials; it is supplied for repetition and is not reported as an executed GitHub Actions run.
+
 ## What successful checks do not prove
 
-They do not establish 100% semantic completeness, source-document authenticity, on-car clearance, unrestricted compatibility between modifications, legal acceptance, a live Cloudflare deployment or a change to the existing production domain.
+They do not establish 100% semantic completeness, source-document authenticity, on-car clearance, unrestricted compatibility between modifications, legal acceptance. The historical extraction checks alone do not prove deployment; the later production acceptance independently records the live Cloudflare publication and reused domain mapping.
 
 Original Schema/source hashes, typed value provenance and unresolved reasons remain independently inspectable.
 

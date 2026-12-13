@@ -1,0 +1,37 @@
+{
+  "status": "passed",
+  "version_id": "60c0f657-9bcd-4532-98e3-87a686b123a3",
+  "url": "https://www.eintragbar.de",
+  "checks": [
+    {
+      "test": "HTTP to HTTPS preserves query",
+      "passed": true,
+      "status": 308
+    },
+    {
+      "test": "Final HTTPS worksheet with torque and source links",
+      "passed": true
+    },
+    {
+      "test": "Signed full source page, highlight and source noindex",
+      "passed": true
+    },
+    {
+      "test": "impressum owner name/email without postal address",
+      "passed": true
+    },
+    {
+      "test": "datenschutz owner name/email without postal address",
+      "passed": true
+    },
+    {
+      "test": "Production robots/sitemap and evidence exclusion",
+      "passed": true
+    },
+    {
+      "test": "Live CSS matches final print-preview style",
+      "passed": true
+    }
+  ],
+  "checked_at": "2026-12-13T12:42:08.787Z"
+}

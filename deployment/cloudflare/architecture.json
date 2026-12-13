@@ -1,11 +1,16 @@
 {
-  "status": "planned_not_deployed",
+  "status": "production_published_and_verified",
+  "published_on": "2026-12-13",
   "production_hostname": "www.eintragbar.de",
-  "frontend": "Pages or Workers static assets",
-  "api": "Workers",
-  "relational_projection": "D1",
-  "binary_evidence": "Private R2",
-  "extraction": "offline/local",
+  "production_worker": "spring-moon-e9e0",
+  "version_id": "60c0f657-9bcd-4532-98e3-87a686b123a3",
+  "adapter": "deployment/cloudflare",
+  "frontend": "Workers static assets",
+  "api": "JavaScript Worker reading a frozen index and private R2 worksheets",
+  "relational_projection": "Offline derived SQLite; D1 not deployed",
+  "binary_evidence": "Private R2, signed location viewer",
+  "extraction": "offline/local SQLite masters",
   "original_pdf_downloads": false,
-  "dns_changed": false
+  "domain_mapping": "Existing www mapping reused on the same Worker",
+  "other_hostname_or_mail_dns_changes": false
 }

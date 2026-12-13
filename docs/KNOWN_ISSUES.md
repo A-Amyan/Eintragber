@@ -12,7 +12,7 @@
 | Native geometry | 248 non-application observations remain in technical/composite/borderless captures |
 | Axle scope | Unspecified mounting scope is not inferred from bodywork drawings or trade names |
 | Combined modifications | No suspension/spacer/brake/lighting combination engine is included |
-| Deployment | Cloudflare Workers/D1/R2 adapter and production migration remain future work |
+| Ongoing publication | Workers/private-R2 production is deployed and verified. Continuous ingestion and an optional D1-backed request projection remain future work; no production signing credentials are stored in Git. |
 
 The exact date token 18/12 is preserved without converting it into month 18, choosing a century or guessing a week/year convention. Compound approval notation is not expanded into an unproven Cartesian product.
 

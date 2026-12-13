@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "sheets": 2088,
+  "objects": 2932,
+  "bytes": 286131146,
+  "source_links": 286780,
+  "unique_source_locations": 11914,
+  "source_pages": 422,
+  "public_assets": 28,
+  "largest_public_asset_bytes": 24252,
+  "pdf_public": false,
+  "database_public": false,
+  "cloud_resources_created": false,
+  "dns_changed": false,
+  "checked_at": "2026-12-13T11:50:35.504Z"
+}

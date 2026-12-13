@@ -1,45 +1,53 @@
-# Cloudflare deployment and www.eintragbar.de
+# Cloudflare production deployment
 
-Status: deployment architecture documented; production adapter and migration not yet implemented. No Cloudflare resource or DNS record was created or changed by this publication.
+Production has been published and verified at **https://www.eintragbar.de/**.
 
-## Existing application boundary
-
-The current worksheet is a Python HTTP service reading local SQLite databases. Cloudflare supports Python Workers, but a Worker uses a request fetch entry point and platform bindings; it is not an unchanged deployment of Python's local ThreadingHTTPServer.
-
-Do not configure Cloudflare Pages to publish the repository root or private release datasets. The current repository is a working local reference and a source/data handover, not yet a production Pages application.
-
-## Target architecture
-
-| Component | Planned role |
+| Item | Recorded value |
 |---|---|
-| Pages or Workers static assets | Frontend, fonts and other non-sensitive assets |
-| Workers API | Vehicle search, selection, worksheet retrieval and source-location authorization |
-| D1 | Read-only application-facing SQL projection with exact source identifiers and scope states |
-| Private R2 | Page images and protected document/evidence assets |
-| Local/offline extraction | Source capture, OCR, literal/semantic review and validated dataset export |
+| Publication date | 13 December 2026 |
+| Production Worker | spring-moon-e9e0 |
+| Final version | 60c0f657-9bcd-4532-98e3-87a686b123a3 |
+| Final deployment | ee3868d9-0eeb-43fa-adda-894337012a10, 100% traffic |
+| Staging Worker | spring-moon-e9e0-staging |
+| Private evidence bucket | eintragbar-wheel-evidence |
+| Immutable data prefix | wheels-ed0ec1d56cfb3f97 |
+| Previous production version retained | 41091392-81c1-41d4-a278-1c2384906ce1 |
 
-D1 provides SQLite SQL semantics but needs an explicit export/schema/query adaptation. Do not upload a combined PDF-bearing SQLite database as a public browser asset. Separate relational values from binary evidence.
+## Implemented architecture
 
-R2 should remain private. The application may authorize a page-location image/highlight response. It must not expose original PDFs, a full original-document download route, entire internal databases or a public evidence bucket.
+The original Python/SQLite worksheet and extractor remain available unchanged. The new [deployment/cloudflare](../deployment/cloudflare/README.md) folder contains the published JavaScript Worker, static assets, configuration, source indexes and verification tools.
 
-## Domain plan
+The Worker filters the frozen selector index and reads pre-rendered worksheets from private R2. HMAC-signed location links display an entire source page with the relevant value/phrase outlined in orange and a manufacturer link. Original PDFs, raw evidence-object paths, complete SQL databases and operator secrets have no public download endpoint.
 
-The user-provided production hostname is www.eintragbar.de. Preserve the existing site and DNS until a reviewed staging deployment passes the reference comparisons.
+The authoritative extraction and review data remain in SQLite. An offline derived website-catalog.sqlite accompanies the private publication snapshot. **D1 is not used by this release**; a future SQL-backed request API is separate work.
 
-1. Prepare the Worker/API and D1/R2 export, retaining document/page/line or image coordinates.
-2. Deploy to a dedicated staging hostname without changing the existing domain.
-3. Validate field-K search, all four selectors, deep links, print/copy output, unresolved notices and Quelle highlighting.
-4. Confirm the Cloudflare zone/account, hosting plan, access controls and source-document policy.
-5. Configure the custom hostname only after staging acceptance and an explicit production cutover.
-6. Retain the previous deployment and frozen data hashes for rollback.
+## Domain cutover
 
-Cloudflare credentials belong in account/project secrets, never committed files. A private GitHub data asset requires authenticated server/build access; a browser must not receive the GitHub token.
+The existing www.eintragbar.de custom-domain mapping was reused on the same Worker, after staging acceptance and the owner's explicit production authorization. No apex or mail DNS changes were part of the cutover. Production workers.dev is disabled, while the independent staging URL remains available.
 
-## Official platform references
+HTTP redirects to HTTPS with search/case query parameters preserved. Public production pages are indexable; signed source pages and staging are noindex. Fonts are self-hosted. The two public legal pages retain the owner's name/email, without the postal address, as requested by the owner.
 
-- [Python Workers](https://developers.cloudflare.com/workers/languages/python/): fetch entry point, Python packages and platform bindings.
-- [D1](https://developers.cloudflare.com/d1/): managed SQL with SQLite semantics.
-- [R2](https://developers.cloudflare.com/r2/): object storage and private/public bucket distinction.
-- [Pages limits](https://developers.cloudflare.com/pages/platform/limits/): a single static asset is limited to 25 MiB; database/evidence bundles belong outside the static build.
+## Results and exact scope
 
-Limits and platform capabilities should be checked again when the deployment adapter is implemented.
+- 2,932 R2 objects uploaded, then all read back and SHA-256 verified with zero failures.
+- All 2,088 production worksheet articles matched the frozen local HTML exactly.
+- All 350 referenced source pages rendered successfully, including full page images, markers and source noindex.
+- Field-K search, dependent selectors, deep links, legal pages, statistics, tampered-signature rejection and private-path 404 checks passed.
+- The final HTTPS redirect and query preservation were checked separately, along with eight local Worker tests.
+
+The full-corpus production check ran against version b1f2d0cb-dad0-4bfe-860d-abfdf451ebb3. The final version adds HTTPS enforcement without changing data or HTTPS worksheet content; the affected behavior and final page/source/asset checks were repeated. Browser print preview was checked; the actual print dialog and clipboard transfer were not invoked.
+
+See [production acceptance](../deployment/cloudflare/docs/PRODUCTION_ACCEPTANCE.md), [machine-readable receipt](../deployment/cloudflare/docs/PRODUCTION_ACCEPTANCE.json), [full production checks](../deployment/cloudflare/docs/cloud-production-validation.json) and [final checks](../deployment/cloudflare/docs/production-final-checks.json).
+
+## Restore, rebuild and safeguards
+
+See the [adapter guide](../deployment/cloudflare/README.md) for a fresh local build and private snapshot restoration. Rebuilding creates a fresh local key and a new signed data prefix. Credentials and production signing keys are deliberately absent from Git and release assets.
+
+The original release v0.1.0-wheel-audit and its datasets are retained. The source branch before this update is preserved separately. The new private v0.2.0-cloudflare release archives the exact published R2 object set and derived SQLite projection.
+
+Both workflows are manual-only. Pushing this update does not deploy to Cloudflare, change DNS or run inference. No current source ambiguity is resolved merely by publication; workshop/source limitations remain explicit.
+
+Official platform references:
+- https://developers.cloudflare.com/workers/static-assets/binding/
+- https://developers.cloudflare.com/workers/configuration/routing/custom-domains/
+- https://developers.cloudflare.com/r2/api/workers/workers-api-usage/

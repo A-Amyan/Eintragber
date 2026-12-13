@@ -1,0 +1,35 @@
+{
+  "name": "spring-moon-e9e0",
+  "main": "src/worker.mjs",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "html_handling": "none",
+    "not_found_handling": "none"
+  },
+  "r2_buckets": [
+    {
+      "binding": "EVIDENCE",
+      "bucket_name": "eintragbar-wheel-evidence"
+    }
+  ],
+  "observability": {
+    "enabled": false
+  },
+  "vars": {
+    "RELEASE_PREFIX": "wheels-ed0ec1d56cfb3f97",
+    "INDEXABLE": "1",
+    "CANONICAL_HOST": "www.eintragbar.de"
+  },
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    {
+      "pattern": "www.eintragbar.de",
+      "custom_domain": true
+    }
+  ],
+  "account_id": "6915c0405c7084835bce9c28c74e5acb"
+}

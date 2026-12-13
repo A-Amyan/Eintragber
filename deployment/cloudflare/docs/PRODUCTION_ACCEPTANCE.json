@@ -1,0 +1,75 @@
+{
+  "status": "production_published_and_verified",
+  "published_on": "2026-12-13",
+  "url": "https://www.eintragbar.de/",
+  "worker": "spring-moon-e9e0",
+  "account_id": "6915c0405c7084835bce9c28c74e5acb",
+  "deployment_id": "ee3868d9-0eeb-43fa-adda-894337012a10",
+  "version_id": "60c0f657-9bcd-4532-98e3-87a686b123a3",
+  "traffic_percent": 100,
+  "custom_domain": "www.eintragbar.de",
+  "existing_domain_mapping_reused": true,
+  "workers_dev_enabled": false,
+  "other_hostnames_or_mail_dns_changed": false,
+  "release_prefix": "wheels-ed0ec1d56cfb3f97",
+  "private_bucket": "eintragbar-wheel-evidence",
+  "full_corpus_validation": {
+    "version_id": "b1f2d0cb-dad0-4bfe-860d-abfdf451ebb3",
+    "worksheets_matched": 2088,
+    "source_pages_checked": 350,
+    "failures": []
+  },
+  "final_update": {
+    "change": "Enforce HTTP to HTTPS while preserving search/case query parameters.",
+    "dataset_and_https_worksheet_content_changed": false,
+    "checks": [
+      {
+        "test": "HTTP to HTTPS preserves query",
+        "passed": true,
+        "status": 308
+      },
+      {
+        "test": "Final HTTPS worksheet with torque and source links",
+        "passed": true
+      },
+      {
+        "test": "Signed full source page, highlight and source noindex",
+        "passed": true
+      },
+      {
+        "test": "impressum owner name/email without postal address",
+        "passed": true
+      },
+      {
+        "test": "datenschutz owner name/email without postal address",
+        "passed": true
+      },
+      {
+        "test": "Production robots/sitemap and evidence exclusion",
+        "passed": true
+      },
+      {
+        "test": "Live CSS matches final print-preview style",
+        "passed": true
+      }
+    ],
+    "local_tests_passed": 8
+  },
+  "browser_verified": {
+    "homepage": true,
+    "field_k_search": "e3*2007/46*0027*.. -> 4 FIAT / ALFA GIULIETTA rows",
+    "homepage_left_open": true
+  },
+  "legal_pages": {
+    "name_and_email_present": true,
+    "owner_postal_address_removed": true
+  },
+  "rollback": {
+    "version_id": "41091392-81c1-41d4-a278-1c2384906ce1",
+    "available_in_cloudflare": true,
+    "metadata_file": ".operator/rollback-version.json"
+  },
+  "original_repository_unchanged": true,
+  "staging_preserved": true,
+  "acceptance_scope": "Publication and source-link integrity, not a new claim of complete semantic scope, physical compatibility or legal approval."
+}
