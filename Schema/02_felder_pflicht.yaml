@@ -1,0 +1,468 @@
+# =====================================================================
+#  Teil 2 von 3: PFLICHTANGABEN
+#  Angaben, die JEDE Familie trägt. Der Ort ist je Familie verschieden,
+#  die Angabe selbst nicht.
+#
+#  Felder je Angabe:
+#    bedeutung   — wofür die Werkstatt sie braucht
+#    ziel        — Tabelle.Spalte im Bestand
+#    kunde       — steht sie auf dem Werkstattblatt?
+#    je_familie  — ort / vorkommen / schreibweise / fallstricke
+#
+#  `vorkommen` kennt genau VIER Werte:
+#    immer      — in jedem Gutachten dieser Familie vorhanden
+#    meist      — vorhanden, Ausnahmen gemessen und benannt
+#    selten     — die Familie führt die Angabe, aber in einer Handvoll
+#                 Gutachten; die Ausnahmen sind EINZELN benannt.
+#                 Zwei Werkzeuge behandeln `selten` verschieden, und
+#                 das ist Absicht:
+#                   schema_pruefen.py  — NICHT in den Nenner. Die
+#                     Angabe ist hier nicht erwartet; 204 Gutachten
+#                     mitzuzählen machte aus 91,9 % Lastindex 69,9 %
+#                     und meldete einen Fehler, wo keiner ist. Belegte
+#                     Werte bekommen eine eigene Hinweiszeile.
+#                   nicht_gefuehrt.py  — wie `meist`. Bei leerem Feld
+#                     gilt „dieses Gutachten nennt es nicht", nicht
+#                     „diese Familie führt es nicht" — denn sie kann.
+#    nie        — diese Familie führt die Angabe NICHT; 0 % ist hier
+#                 das richtige Ergebnis und keine Lücke
+#
+#  WARUM ES `selten` GIBT. Drei Einträge standen hier auf `nie`, gemessen
+#  an den 414 geladenen Gutachten. Über alle 1.132 gemessen stimmte das
+#  nicht: zwei Lambsheimer Gutachten führen sehr wohl einen Lastindex.
+#  `nie` ist die stärkste Aussage im Schema — sie nimmt eine Familie aus
+#  dem Nenner und setzt einen Satz ins Werkstattblatt. Sie darf nur
+#  stehen, wo über den GANZEN Vorrat gemessen wurde, nicht über den
+#  geladenen Teil. Gefunden hat den Widerspruch `werkzeug/abnahme.py`,
+#  Prüfung 9.
+# =====================================================================
+
+fahrzeugtyp:
+  bedeutung: >
+    Das Kurzzeichen des Fahrzeugs (`8V`, `JC`, `CW1`). Die Frage der
+    Werkstatt lautet immer „darf dieses Rad an DIESEN Typ" — ohne ihn
+    ist die Zeile wertlos.
+  ziel: vehicle_row.chassis_types (JSON-Liste)
+  kunde: ja
+  je_familie:
+    A_fahrzeugtyp:
+      ort: Tabellenspalte 1
+      vorkommen: immer
+      schreibweise:
+        - Eine Zelle kann MEHRERE Typen führen, untereinander ohne Trennstrich
+        - Komma trennt zwei Typen in einer Zeile (`164, 164 AMG`)
+        - Schrägstrich kann trennen (`GG/GY`) ODER zum Namen gehören (`A-H/Monocab/V`)
+      fallstricke:
+        - >
+          SAMMELZELLE: stehen zwei Typen ohne Trennstrich in einer Zelle
+          und reicht die kW-Zelle über alle Reifenzeilen, gilt JEDER Typ
+          für JEDEN Reifen. Am Seitenbild belegt (366-0028-16 S. 5:
+          `JC`/`JC-HME`, `57-94` über acht Reifenzeilen).
+        - >
+          UMBRUCH: ein zu langer Name läuft auf der nächsten Zeile weiter
+          (`AX1T(EU,` + `M)`). Kennzeichen: unpaarige Klammer, ein
+          Schlusszeichen das nichts abschliesst, oder Text bis an die
+          Kante des auf JENER Zeile verfügbaren Platzes.
+        - >
+          Die Spalte reicht bis an die Genehmigungsspalte, und die
+          beginnt links ihrer Überschrift — `245G AMG` wurde
+          `245G AMG e1`.
+        - >
+          NACHBARZELLE: zwei untereinanderstehende Zellen können
+          denselben Typ ANFÜHREN und sich nur im Zusatz unterscheiden —
+          oben `BL` allein, darunter `BL` + `BLE`. Sie haben eigene
+          kW-Bereiche (74-121 / 76-136), eigene Genehmigungen und eigene
+          Reifen. Belegt am Seitenbild (67884556 S. 3, Tabelle MAZDA 3).
+          Wer die Typlisten vereinigt, gibt dem Zusatztyp die Reifen der
+          anderen Zelle — eine Freigabe, die das Gutachten nicht
+          erteilt. Von 109 nachgesehenen Abweichungen gingen sechs auf
+          diese Verschmelzung zurück; es ist die einzige Fehlerart, die
+          zu einem Rad führen kann, das kein Gutachten deckt.
+          Unterscheidungsmerkmal ist nicht der Typname, sondern die
+          Zellgrenze (Teil 6) zusammen mit kW-Bereich und Genehmigung.
+    B_handelsbezeichnung:
+      ort: >
+        Identitätsspalte, die Zeile DIREKT ÜBER der ABE-Nummer. Der
+        Stapel ist Handelsbezeichnung / (Motorisierung) / Fahrzeug-Typ /
+        ABE-Nr.
+      vorkommen: immer
+      schreibweise:
+        - "Komma trennt mehrere Typen (`4F, 4F1`, `8P, 8PA, 8PB`)"
+      fallstricke:
+        - >
+          Vom Stapelanfang zu zählen trägt nicht: manche Stapel schieben
+          Zusätze dazwischen (`1,5TSI`, `PHEV`, `- incl. Facelift 2016`).
+          Nur die Zeile über der ABE-Nummer ist der Typ.
+        - >
+          Zwei Stapel folgen ohne Leerzeile aufeinander. Grenze ist die
+          kW-Angabe — ABER sie darf innerhalb eines Stapels wechseln
+          (`Audi A6 -/Avant` 89-140 über `4F, 4F1` 89-257). Ein
+          Handelsname eröffnet den Stapel, ein Zusatz nicht.
+        - >
+          Die erste Ziffer der kW-Spalte ragt ins Identitätsfenster:
+          `GA` wurde `GA   8`.
+    C_motorleistung:
+      ort: >
+        NICHT in der Tabelle. Eigener Block `Typ(en):` über dem
+        Tabellenkopf, linke Spalte; rechts daneben die Genehmigung.
+      vorkommen: immer
+      schreibweise:
+        - "ein Typ je Zeile"
+      fallstricke:
+        - >
+          Alle Typen des Blocks gelten für alle Reifen der folgenden
+          Tabelle — es gibt keine Zuordnung je Zeile.
+        - >
+          Manche Typen tragen statt einer EG-Nummer eine nationale
+          (`906 KA 30` / `L765`). Ein Muster, das nur `e\d+\*` kennt,
+          verliert sie.
+
+reifengroesse:
+  bedeutung: Die Grösse, für die die Freigabe gilt.
+  ziel: vehicle_row.tire_size, tire_width, tire_ratio, tire_diameter
+  kunde: ja
+  form: '\d{3}/\d{2}[RZ]{1,2}\d{2}C?'
+  je_familie:
+    A_fahrzeugtyp:
+      ort: Tabellenspalte 4
+      vorkommen: immer
+      schreibweise:
+        - "Lastindex schliesst unmittelbar an (`215/50R17 91`)"
+      fallstricke:
+        - >
+          Die Spalte rutscht auf Fortsetzungszeilen nach rechts; ein
+          Fenster, das am Zeilenende endet, holt Auflagenschlüssel.
+        - >
+          GEFÄHRLICH, dieselbe Gefahr wie bei C_motorleistung, nur an
+          anderer Stelle: die Spalte `Auflagen` ganz rechts trägt
+          EBENFALLS eine Reifengrösse — die Erstausrüstung, als
+          BEDINGUNG an das Fahrzeug: `nur Ausführung mit 215/50R17 OE`.
+          Sie wählt die Fahrzeugvariante aus und erlaubt nichts. Zwei
+          Zellen desselben Typs unterscheiden sich oft NUR hierin.
+          Gemessen über alle 1.130 Gutachten: 12 Stellen in drei
+          Dokumenten (66364505, 66365504, 68764518), alle Familie A.
+          Selten, aber folgenschwer: die Grösse ist dem Fahrzeug
+          plausibel — sie liegt ja ab Werk darauf —, und der Griff
+          „Felgen tauschen, Reifen behalten" ist der naheliegendste in
+          der Werkstatt.
+        - >
+          `OE` heisst NICHT überall dasselbe. Weit häufiger steht es
+          beim Befestigungsmittel (`OE-Schraube`, `OE-Mutter`: 55 bzw.
+          46 Stellen) und meint dort das Serienteil. Nur in Verbindung
+          mit einer Reifengrösse ist es die Ausrüstungsbedingung oben.
+          Wer auf das Wort allein prüft, trifft das Falsche.
+    B_handelsbezeichnung:
+      ort: Tabellenspalte 3
+      vorkommen: immer
+      schreibweise:
+        - "ohne Lastindex"
+    C_motorleistung:
+      ort: "Spalte `zulässige Reifengrößen`"
+      vorkommen: immer
+      fallstricke:
+        - >
+          GEFÄHRLICH: die Spalte `Handelsbezeichnungen` daneben trägt
+          EBENFALLS Reifengrössen — die SERIENbereifung („mit 215/65R16C
+          oder 215/60R17C Serienreifen"). Wer die Zeile als Ganzes
+          absucht, macht aus einer Bedingung eine Freigabe. Die
+          Spaltengrenze ist hier Pflicht, nicht Feinschliff.
+        - Unter jeder Grösse steht ihre eigene Auflagenzeile (`A93) T98)`)
+
+betriebserlaubnis:
+  bedeutung: >
+    Die EG-Typgenehmigung des Fahrzeugs. Sie unterscheidet Baustände,
+    die denselben Typ tragen.
+  ziel: vehicle_row.type_approvals (JSON-Liste), row_approval
+  kunde: ja
+  form: 'e\d{1,2}\*<Vorschrift>\*<Nummer>\*<Nachtrag>'
+  je_familie:
+    A_fahrzeugtyp:
+      ort: Tabellenspalte 2
+      vorkommen: immer
+      schreibweise:
+        - Nachtrag oft als `..` abgekürzt (`e6*2001/116*0120*..`)
+        - Mehrere Nummern untereinander in EINER Zelle
+      fallstricke:
+        - >
+          Die Nummern gehören der ZELLE, nicht der Zeile. Seitenbild
+          366-0028-16 S. 9: Typzelle `YN`/`YNS`, Genehmigungszelle mit
+          vier Nummern, KEIN Trennstrich dazwischen. Eine Zuordnung je
+          Zeile zu lesen heisst, eine Angabe zu erfinden.
+        - >
+          Steht oft nur einmal über dem Block und gilt für die folgenden
+          kW-Zellen mit (66365524).
+        - Ragt über die Spaltenkante hinaus — `*0091*..` wurde `*009`.
+    B_handelsbezeichnung:
+      ort: Identitätsspalte, Zeile unter dem Fahrzeug-Typ
+      vorkommen: immer
+      schreibweise:
+        - Mehrere Nummern je eine Zeile, durch `;` getrennt
+        - >
+          Die Nummer selbst bricht um: `e6*2001/116*` / `0103*00-05`
+        - >
+          Mehrere Nummern unter EINEM Kopf: `e1*2001/116*` / `0369*00-16;`
+          / `0374*00-01;` / `0375*00`
+      fallstricke:
+        - >
+          Beim Zusammensetzen darf die Fortsetzungszeile NICHT geleert
+          werden: die Stapelgrenzen werden an derselben Spalte abgelesen.
+        - >
+          Seit 2018/858 sind die laufenden Nummern fünfstellig
+          (`00270*..`).
+    C_motorleistung:
+      ort: "Block `Typ(en): / ABE / EG-Genehmigung(en):`, rechte Spalte"
+      vorkommen: immer
+
+verkaufsbezeichnung:
+  bedeutung: >
+    Der Name, unter dem die Werkstatt das Fahrzeug sucht (`CIVIC`,
+    `Audi A3`). Ohne sie kommt die Zeile nicht in den Index.
+  ziel: vehicle_row.designation, designation_norm
+  kunde: ja
+  je_familie:
+    A_fahrzeugtyp:
+      ort: "Zeile `Verkaufsbezeichnung:` unmittelbar über dem Tabellenkopf"
+      vorkommen: immer
+      schreibweise:
+        - "mehrere durch Komma (`MAZDA 6, MAZDA CX-5`)"
+    B_handelsbezeichnung:
+      ort: erste Zeile des Identitätsstapels
+      vorkommen: immer
+      schreibweise:
+        - "`VW Golf (VII) /-Variant`"
+        - "`Skoda Octavia (III)`"
+      fallstricke:
+        - >
+          Derselbe Fahrzeugtyp trägt mehrere Handelsnamen, die sich erst
+          an der kW-Angabe unterscheiden (`VW Golf (VII) R` vs `GTE`).
+        - >
+          In der Stapelzeile können Reste einer Nummernzeile stehen
+          (`98/14,2001/116`) — ein Handelsname trägt Buchstaben und
+          beginnt nicht mit einer Ziffer.
+    C_motorleistung:
+      ort: "Tabellenspalte `Handelsbezeichnungen`"
+      vorkommen: immer
+      schreibweise:
+        - >
+          Mit Zusatz in Klammern über mehrere Zeilen: `Ford Transit
+          Custom (geschlossener Kasten, Baureihe W906, Modelljahr
+          2006-2017)`
+
+leistung:
+  bedeutung: >
+    Der Motorleistungsbereich in kW, für den die Freigabe gilt. Eine
+    leere Zelle unter einem NEUEN Typ heisst „keine Einschränkung";
+    auf einer Fortsetzungszeile heisst sie „gilt weiter".
+  ziel: vehicle_row.power_kw_min, power_kw_max
+  kunde: ja
+  je_familie:
+    A_fahrzeugtyp:
+      ort: Tabellenspalte 3
+      vorkommen: meist
+      ausnahmen: 2,6 % der Zeilen ohne Angabe
+      schreibweise:
+        - Spanne `85 - 135`
+        - Einzelwert `32`
+        - Liste `55, 60`
+        - Klammer `65 (130)` — der Wert in Klammern ist die obere Grenze
+      fallstricke:
+        - >
+          Das Fenster reicht links in die Genehmigung (`2*..    32`) und
+          rechts in die Auflagen (`247` wurde zu 247 kW). Beidseitig
+          begrenzen.
+        - >
+          Eine neue kW-Zelle eröffnet eine neue Gruppe; die Typen laufen
+          weiter, wenn die Zeile keinen neuen nennt.
+    B_handelsbezeichnung:
+      ort: Tabellenspalte 2, auf JEDER Zeile wiederholt
+      vorkommen: immer
+      schreibweise:
+        - "`66-147`"
+        - "`180,228`"
+        - "`221`"
+    C_motorleistung:
+      ort: Tabellenspalte 1
+      vorkommen: immer
+      schreibweise:
+        - "`81 bis 125` — ausgeschrieben"
+        - "nicht mit Bindestrich"
+      fallstricke:
+        - >
+          Das Fenster darf NUR bis zur Spalte `Handelsbezeichnungen`
+          reichen: "dort steht `Modelljahr 2006-2017`, und ein Muster ohne"
+          Ziffernschranken liest daraus 6 bis 201 kW.
+
+auflagen:
+  bedeutung: >
+    Die Bedingungen, unter denen die Kombination zulässig ist. Sie
+    tragen den eigentlichen Inhalt der Freigabe.
+  ziel: row_code (Verweis), code_definition (Wortlaut)
+  kunde: ja
+
+  # -------------------------------------------------------------------
+  #  WARNUNG — gilt für jede Familie und steht deshalb bei jeder noch
+  #  einmal: EIN CODE OHNE SEINEN NAMENSRAUM IST WERTLOS.
+  #
+  #  Derselbe Schlüssel trägt in zwei Räumen zwei verschiedene Regeln.
+  #  Gemessen an den Wortlauten im Bestand:
+  #
+  #    A06  RHEINLAND Mindesteinschraubtiefen der Radschrauben
+  #         RA        bei Ersatz-/Notrad die serienmässigen Befestigungsteile
+  #    A07  RHEINLAND nur die Befestigungsmittel aus der Tabelle
+  #         RA        Hinweis auf den vorgeschriebenen Reifendruck
+  #    A10  RHEINLAND nur feingliedrige Schneeketten zulässig
+  #         RA        Räder nur an der Innenseite auswuchten
+  #    A11  RHEINLAND nur feingliedrige Schneeketten
+  #         RA        auch zulässig an Fahrzeugen mit Hybridantrieb
+  #
+  #  Sieben Codes teilen sich die beiden Räume, SECHS davon mit völlig
+  #  verschiedener Bedeutung. Ein verwechselter Raum druckt eine
+  #  Auflage auf das Werkstattblatt, die das Gutachten nicht erteilt
+  #  hat.
+  # -------------------------------------------------------------------
+  namensraum_pflicht: >
+    Jeder gelesene Code wird MIT seinem Namensraum abgelegt. Ein Code
+    ohne Raum wird nicht aufgelöst, sondern als unaufgelöst gemeldet.
+
+  je_familie:
+    A_fahrzeugtyp:
+      namensraum: NUMERISCH
+      kollision: >
+          Keine bekannte Kollision: die numerischen Schlüssel (10B, 11A, 247)\n          kommen in keinem anderen Raum vor.
+      ort: >
+        Zwei Spalten: `Auflagen zu Reifen` (gilt für DIESE Reifengrösse)
+        und `Auflagen` (gilt für den ganzen Block)
+      vorkommen: immer
+      schreibweise:
+        - "`11A; 24J; 51J` — Semikolon getrennt"
+      verzeichnis: "unter der Tabelle, `10B) Die mit ...`"
+      fallstricke:
+        - >
+          Das Verzeichnis beginnt in derselben Spalte wie die
+          Fahrzeugtypen und wurde als Typ gelesen — 4.000 erfundene
+          Paare in einem Durchgang.
+    B_handelsbezeichnung:
+      namensraum: ALPHA_RHEINLAND
+      kollision: >
+          KOLLIDIERT mit ALPHA_RA (Familie C) in A06, A07, A10, A11, G01,\n          T98, T99 — sechs davon mit verschiedener Bedeutung. Ein Code\n          dieser Familie darf NIE gegen das Verzeichnis der Familie C\n          aufgelöst werden.
+      ort: >
+        Zwei Spalten: `Reifenbezogene Auflagen und Hinweise` und
+        `Auflagen und Hinweise`
+      vorkommen: immer
+      schreibweise:
+        - "`A01 K2b T89 T93` — durch Leerzeichen getrennt"
+      verzeichnis: "eigener Abschnitt, `K1a Die Radabdeckung ...`"
+    C_motorleistung:
+      namensraum: ALPHA_RA
+      kollision: >
+          KOLLIDIERT mit ALPHA_RHEINLAND (Familie B), siehe dort. Der Raum\n          ist der kleinste (23 Schlüssel) und deshalb am ehesten\n          unvollständig — ein unbekannter Code wird gemeldet, nicht\n          gegen einen anderen Raum aufgelöst.
+      ort: >
+        Unter jeder Reifengrösse in DERSELBEN Spalte, plus eine Spalte
+        `Auflagen und Hinweise` rechts
+      vorkommen: immer
+      schreibweise:
+        - "`A93a) T99)` — mit schliessender Klammer"
+
+radgroesse:
+  bedeutung: Felgenmass des Sonderrades.
+  ziel: document.rim_size, rim_width_in, rim_diameter_in
+  kunde: ja
+  je_familie:
+    A_fahrzeugtyp:
+      ort: 'Raddaten-Block, `Radgröße nach Norm : 7 1/2 J X 17 H2`'
+      vorkommen: immer
+      schreibweise:
+        - "Zoll als Bruch mit Leerzeichen (`7 1/2 J X 17 H2`)"
+    B_handelsbezeichnung:
+      ort: 'Kopfblock, `Radgröße   7.0Jx17H2`'
+      vorkommen: immer
+      schreibweise:
+        - "Dezimalpunkt"
+        - "ohne Leerzeichen (`7.0Jx17H2`)"
+    C_motorleistung:
+      ort: 'Raddaten, `Radgröße: 7½Jx18H2`'
+      vorkommen: immer
+      schreibweise:
+        - "Bruchzeichen ½ statt 1/2"
+
+einpresstiefe:
+  bedeutung: ET in mm — entscheidet über die Spurweite.
+  ziel: document.offset_et, wheel_variant.offset_et
+  kunde: ja
+  je_familie:
+    A_fahrzeugtyp: {ort: 'Raddaten `Einpreßtiefe (mm) : 38`, je Ausführung in der Tabelle', vorkommen: immer}
+    B_handelsbezeichnung: {ort: Ausführungstabelle Spalte `Einpresstiefe (mm)`, vorkommen: immer}
+    C_motorleistung: {ort: 'Raddaten `Rad-Einpresstiefe: 49 mm`', vorkommen: immer}
+
+lochkreis:
+  bedeutung: Lochkreisdurchmesser und Lochzahl.
+  ziel: document.bolt_pattern, wheel_variant.bolt_pattern
+  kunde: ja
+  je_familie:
+    A_fahrzeugtyp: {ort: 'Raddaten `Lochkreis (mm)/Lochzahl : 114,3/5`', vorkommen: immer}
+    B_handelsbezeichnung: {ort: 'Ausführungstabelle `Lochzahl/Lochkreis-(mm)/Mittenloch-ø`, z.B. `5/112/57,1`', vorkommen: immer}
+    C_motorleistung: {ort: 'Raddaten, ZWEI Zeilen: `Lochkreisdurchmesser: 120 mm` und `Lochzahl: 6`', vorkommen: immer}
+
+befestigungsmittel:
+  bedeutung: >
+    Welche Schraube oder Mutter, mit welchem Sitz und welcher
+    Schaftlänge. Sicherheitsrelevant.
+  ziel: document.fastener_text, document_fastener
+  kunde: ja
+  je_familie:
+    A_fahrzeugtyp:
+      ort: 'eine Textzeile `Befestigungsteile : Kegelbundmuttern M12x1,5, Kegelw. 60 Grad`'
+      vorkommen: immer
+      schreibweise:
+        - Gewinde metrisch (`M14x1,5`) ODER in Zoll (`1/2" UNF`)
+        - 'Sitz als `Kegelw. 60 Grad` oder `Kugel R13`'
+      fallstricke:
+        - >
+          Unmögliche Werte kommen vor und werden NICHT berichtigt:
+          `Kugelbundschrauben M14x1,5, Durchm. 60 mm` — eine
+          Kugel von 60 mm gibt es nicht. Zeigen und kennzeichnen.
+    B_handelsbezeichnung:
+      ort: 'eigene Tabelle `Nr. | Art der Befestigungsmittel | Bund | Anzugsmoment (Nm) | Schaftlänge (mm)`'
+      vorkommen: immer
+      schreibweise:
+        - "nummeriert `S01`…`S05`; die Nummer ist die Identität"
+        - "nicht die Schraube"
+      fallstricke:
+        - >
+          `S01` und `S02` können dieselbe Schraube sein und sich NUR im
+          Anzugsmoment unterscheiden.
+        - 'Drei Tabellenformen: Fortsetzungszeilen mit `d=28mm`, kollabierte Spalten'
+    C_motorleistung:
+      ort: 'Tabelle `Radbefestigung`: Auflagen-Kürzel | Achse | Beschreibung | Zubehör-Kit | Anzugsmoment'
+      vorkommen: immer
+      besonderheit: >
+        EINZIGE Familie, die das Befestigungsmittel an einen
+        Auflagenschlüssel UND eine Achse bindet (`BF1  1+2  Serien-
+        Radmutter, Kegel 60°, M14x1,5  204 Nm`).
+
+anzugsmoment:
+  bedeutung: Nm, mit dem die Räder angezogen werden.
+  ziel: document.torque_nm, document_torque, document_fastener.moment_nm
+  kunde: ja
+  je_familie:
+    A_fahrzeugtyp:
+      ort: >
+        Block `Anzugsmoment der Befestigungsteile : 108 Nm für Typ :
+        BE1; BE3; ...` — JE FAHRZEUGTYP, nicht je Dokument
+      vorkommen: meist
+      ausnahmen: 7 % der Gutachten ohne Angabe
+      fallstricke:
+        - >
+          Die Typliste bricht um, und der Umbruch kann mitten durch den
+          Zusatz `erhöhtes Anzugsmoment` gehen — zwei Folgezeilen
+          beginnen dann mit dem Wort `Anzugsmoment`. Der EINZUG
+          entscheidet, nicht das Wort.
+        - >
+          Ein Typ kann unter ZWEI Momenten stehen. Das ist eine Angabe
+          der Quelle, kein Fehler — nicht auflösen, vermerken.
+    B_handelsbezeichnung:
+      ort: "Spalte `Anzugsmoment (Nm)` der Befestigungsmitteltabelle"
+      vorkommen: immer
+    C_motorleistung:
+      ort: "Spalte `Anzugsmoment` der Radbefestigungstabelle"
+      vorkommen: immer

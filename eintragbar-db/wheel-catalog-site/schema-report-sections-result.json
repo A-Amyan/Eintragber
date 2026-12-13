@@ -1,0 +1,11 @@
+{
+  "report_sections": {
+    "chassis_strength_tests": 1,
+    "commissioning_party": 12,
+    "manufacturer_label": 437,
+    "performed_tests": 5,
+    "test_results": 1,
+    "wheel_load_test_report": 1
+  },
+  "drive_source_fields": 1071
+}

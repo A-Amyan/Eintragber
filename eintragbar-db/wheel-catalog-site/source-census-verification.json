@@ -1,0 +1,114 @@
+{
+  "documents": 54,
+  "page_totals": {
+    "pages": 422,
+    "native_glyphs": 950310,
+    "native_lines": 24585,
+    "tables": 569,
+    "physical_cells": 24049,
+    "grid_slots": 29692,
+    "graphic_objects": 110128,
+    "annotations": 12,
+    "ocr_words": 123012
+  },
+  "component_items": 190064,
+  "open_component_details": {
+    "meaning_unresolved": 5,
+    "visual_detail_unresolved": 12
+  },
+  "ocr_observations": {
+    "existing_visual_literal": 586,
+    "native_and_ocr_aligned": 108231,
+    "native_crop_edge_agrees": 57,
+    "native_exact_token": 455,
+    "native_word_alignment_supported": 1892,
+    "ocr_stroke_explained": 2602,
+    "source_condition_code_supported": 316,
+    "source_grid_boundary_supported": 3440,
+    "source_spelling_supported": 1298,
+    "two_source_readers_agree": 2618,
+    "visual_mark_diagram_annotation_fragment": 5,
+    "visual_mark_diagram_label": 27,
+    "visual_mark_diagram_markup": 6,
+    "visual_mark_diagram_stroke": 20,
+    "visual_mark_handwriting_partial": 1,
+    "visual_mark_handwriting_unreadable": 3,
+    "visual_mark_letter_fragment": 21,
+    "visual_mark_logo_fragment": 125,
+    "visual_mark_logo_text": 423,
+    "visual_mark_printed_punctuation": 28,
+    "visual_mark_table_boundary": 16,
+    "visually_confirmed": 789,
+    "visually_confirmed_previous_pass": 53
+  },
+  "open_application_fields": {
+    "mounting_axle": 1515,
+    "mounting_torque": 145
+  },
+  "native_token_observations": 126976,
+  "reviewed_ocr_disagreements": 10832,
+  "explicit_57F_fields_with_source_link": 10,
+  "integrity_check": "ok",
+  "foreign_key_violations": 0,
+  "visually_reviewed_residual_marks": {
+    "letter_fragment": 21,
+    "printed_punctuation": 28,
+    "table_boundary": 16,
+    "diagram_markup": 6,
+    "logo_fragment": 3
+  },
+  "ocr_in_existing_visual_regions": 601,
+  "visual_region_followup": {
+    "visually_reviewed": {
+      "diagram_annotation_fragment": 5,
+      "diagram_label": 27,
+      "diagram_stroke": 20,
+      "handwriting_partial": 1,
+      "handwriting_unreadable": 3,
+      "logo_fragment": 122,
+      "logo_text": 423
+    },
+    "application_scope": [
+      {
+        "field": "mounting_axle",
+        "state": "awd_mixed_tire_rule_axis_open",
+        "records": 137
+      },
+      {
+        "field": "mounting_axle",
+        "state": "axis_not_specified",
+        "records": 1344
+      },
+      {
+        "field": "mounting_axle",
+        "state": "paired_table_size_absent_axis_open",
+        "records": 8
+      },
+      {
+        "field": "mounting_axle",
+        "state": "vehicle_brake_exclusion_axis_open",
+        "records": 26
+      },
+      {
+        "field": "mounting_torque",
+        "state": "conflicting_printed_type_values",
+        "records": 38
+      },
+      {
+        "field": "mounting_torque",
+        "state": "manufacturer_torque_required",
+        "records": 24
+      },
+      {
+        "field": "mounting_torque",
+        "state": "type_specific_values_row_open",
+        "records": 83
+      }
+    ],
+    "unique_type_torque_cases": 83,
+    "application_evidence_links": 13154,
+    "original_pdfs_rehashed": 51,
+    "integrity_check": "ok",
+    "foreign_key_violations": 0
+  }
+}

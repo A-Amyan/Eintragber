@@ -1,0 +1,18 @@
+{
+  "source_sha256": "8a5407dd29aca7ca3a38d9a2559d9c23f8b1d74b2ed7f0801d6fc2c617bc9e8c",
+  "application_documents": 27,
+  "states": {
+    "axis_unspecified_after_general_and_annex_review": 1351,
+    "axis_unspecified_mixed_size_restriction_retained": 137,
+    "conditional_axle_exclusion_vehicle_brakes_to_check": 26
+  },
+  "axle_related_document": 59,
+  "axle_review_source": 37,
+  "axle_row_source": 3152,
+  "general_notes_documents": 5,
+  "main_documents": 5,
+  "rows_with_awd_condition": 137,
+  "rows_with_conditional_brake_exclusion": 26,
+  "workshop_notes": 1514,
+  "verified_source_links": true
+}

@@ -1,0 +1,1887 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Das Auftragsblatt zum Felgengutachten: alle Auflagen im Wortlaut, Anzugsmoment zum Fahrzeugtyp und die Nacharbeitsprofile mit Millimeter und Achse — zum Ausdrucken für die Hebebühne.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Eintragbar">
+<meta property="og:title" content="Eintragbar für Werkstätten">
+<meta property="og:description" content="Das Auftragsblatt zum Felgengutachten: alle Auflagen im Wortlaut, Anzugsmoment zum Fahrzeugtyp und die Nacharbeitsprofile mit Millimeter und Achse — zum Ausdrucken für die Hebebühne.">
+<meta property="og:locale" content="de_DE">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+  :root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);
+    padding-bottom:env(safe-area-inset-bottom,0px)}
+  body{margin:0;font:14px system-ui,sans-serif;background:#EEF1F0}
+  img{max-width:100%}
+  [hidden]{display:none!important}
+</style>
+<title>Eintragbar für Werkstätten</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+/* Layout: ein Auftragsblatt. Dicht gesetzt, Mono wo es zählt, gebaut zum Lesen
+   an der Hebebühne — Fahrzeug oben, Auflagen und Millimeter darunter. Die
+   Druckansicht blendet alles Bedienbare aus und lässt das Blatt stehen. */
+:root{
+  --paper:#EDF0EC; --card:#FFFFFF; --sunk:#E3E8E3; --deep:#16211D;
+  --ink:#121A17; --muted:#5B6B63; --line:#D2DAD4;
+  --go:#1B6B47; --entry:#1F567F; --body:#8E5C0C; --stop:#94241E; --grey:#8D9A94;
+  --go-bg:#E2F0E8; --entry-bg:#E2EAF2; --body-bg:#F5EADA; --stop-bg:#F6E3E1;
+  --accent:#1B6B47; --onAccent:#FFFFFF;
+  --display:"IBM Plex Sans Condensed",system-ui,sans-serif;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#0E1413; --card:#161F1C; --sunk:#111917; --deep:#050A09;
+  --ink:#E7EEE9; --muted:#93A69D; --line:#27322E;
+  --go:#58B98B; --entry:#7FB2DF; --body:#D9A747; --stop:#E68279; --grey:#6B7C75;
+  --go-bg:#15271F; --entry-bg:#152430; --body-bg:#2A2214; --stop-bg:#2C1A18;
+  --accent:#58B98B; --onAccent:#06110C; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --paper:#0E1413; --card:#161F1C; --sunk:#111917; --deep:#050A09;
+  --ink:#E7EEE9; --muted:#93A69D; --line:#27322E;
+  --go:#58B98B; --entry:#7FB2DF; --body:#D9A747; --stop:#E68279; --grey:#6B7C75;
+  --go-bg:#15271F; --entry-bg:#152430; --body-bg:#2A2214; --stop-bg:#2C1A18;
+  --accent:#58B98B; --onAccent:#06110C; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;
+  line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:20px;padding-block:0}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;letter-spacing:-.01em}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+header{border-bottom:1px solid var(--line);background:var(--card)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding-block:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:baseline;gap:10px}
+.brand b{font-family:var(--display);font-size:20px;font-weight:700;letter-spacing:-.02em}
+.edition{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+  border:1px solid var(--line);border-radius:3px;padding:3px 7px}
+.srcline{font-size:12px;color:var(--muted)}
+
+.intro{padding-block:28px 0}
+.intro h1{font-size:clamp(23px,3.6vw,32px);line-height:1.12;max-width:26ch}
+.intro p{color:var(--muted);margin:11px 0 0}
+
+.job{margin-top:22px;border:1px solid var(--line);border-radius:8px;background:var(--card);
+  overflow:hidden;margin-bottom:44px}
+.jobhead{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(175px,100%),1fr));
+  gap:12px;padding:15px 17px;background:var(--sunk);border-bottom:1px solid var(--line)}
+.jobhead>*{min-width:0}
+.kfeld{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 12px;
+  padding:15px 17px;background:var(--card);border-bottom:1px solid var(--line)}
+.kinput{flex:1 1 300px;min-width:0}
+.kfeld input{font:inherit;font-size:14px;font-family:var(--mono);letter-spacing:.02em;
+  color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:4px;
+  padding:8px 9px;width:100%;min-width:0}
+.kfeld input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.genkout{flex-basis:100%;margin:0;font-size:13.5px;line-height:1.55;
+  border-left:3px solid var(--line);padding-left:11px}
+.genkout.treffer{border-left-color:var(--go);color:var(--ink)}
+.genkout.mehrere{border-left-color:var(--entry);color:var(--ink)}
+.genkout.leer{border-left-color:var(--grey);color:var(--muted)}
+.genkout button{font:inherit;font-size:13.5px;color:var(--entry);background:none;
+  border:none;padding:0;cursor:pointer;text-decoration:underline;text-align:left}
+.field{display:flex;flex-direction:column;gap:5px}
+label{font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);
+  font-weight:600}
+select{font:inherit;font-size:14px;color:var(--ink);background:var(--card);
+  border:1px solid var(--line);border-radius:4px;padding:8px 9px;width:100%;min-width:0}
+select:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.strip{display:flex;align-items:center;gap:14px;padding:14px 17px;
+  border-bottom:1px solid var(--line);flex-wrap:wrap}
+.stamp{font-family:var(--display);font-weight:700;font-size:12px;letter-spacing:.07em;
+  border:2px solid currentColor;border-radius:4px;padding:6px 11px;white-space:nowrap}
+.stamp.v0{color:var(--go);background:var(--go-bg)} .stamp.v1{color:var(--entry);background:var(--entry-bg)}
+.stamp.v2{color:var(--body);background:var(--body-bg)} .stamp.v3{color:var(--stop);background:var(--stop-bg)}
+.stamp.v4{color:var(--muted);background:var(--sunk);border-style:dashed}
+.strip p{margin:0;font-size:13.5px;min-width:0;flex:1 1 280px}
+.strip b{font-family:var(--display);font-size:16px;display:block}
+
+.spec{display:flex;flex-wrap:wrap;margin:0;border-bottom:1px solid var(--line)}
+.spec div{padding:10px 15px;border-right:1px solid var(--line);min-width:0}
+.spec div:last-child{border-right:0}
+.spec{align-items:stretch}
+.spec dt{font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);
+  font-weight:600;margin:0}
+.spec dd{margin:2px 0 0;font-family:var(--mono);font-size:13px;overflow-wrap:anywhere}
+
+.blk{padding:16px 17px;border-bottom:1px solid var(--line)}
+.blk:last-child{border-bottom:0}
+.blk>h3{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);
+  margin-bottom:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.blk>h3 span{color:var(--muted);font-family:var(--mono);font-weight:400;letter-spacing:0;
+  text-transform:none;font-size:12px}
+
+.work{display:flex;flex-direction:column}
+.item{display:grid;grid-template-columns:auto minmax(0,1fr);gap:13px;padding:12px 0;
+  border-top:1px solid var(--line);break-inside:avoid}
+.item:first-child{border-top:0;padding-top:0}
+.item>div{min-width:0}
+.code{font-family:var(--mono);font-size:12px;font-weight:600;padding:3px 7px;border-radius:3px;
+  border:1px solid currentColor;align-self:start;white-space:nowrap}
+.c-exclusion{color:var(--stop);background:var(--stop-bg)}
+.c-bodywork,.c-brakes{color:var(--body);background:var(--body-bg)}
+.c-tpms,.c-hardware,.c-tyres,.c-stock{color:var(--entry);background:var(--entry-bg)}
+.c-paperwork{color:var(--go);background:var(--go-bg)}
+.c-info,.c-unknown{color:var(--muted);background:var(--sunk)}
+.c-unknown{border-style:dashed}
+.item .kind{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+  font-weight:600;margin-bottom:3px}
+.item .de{font-size:13.5px;line-height:1.5;overflow-wrap:anywhere}
+.item .hint{font-size:12.5px;color:var(--muted);margin-top:4px}
+/* Mischbereifung: steht VOR dem Wortlaut und hebt sich ab, ohne ihn zu
+   verdrängen — der Absatz darunter trägt die Vorbehalte. */
+.mb{font-size:13px;line-height:1.5;margin:0 0 7px;padding:7px 9px;
+    border-left:3px solid var(--accent);background:var(--sunk);
+    border-radius:0 4px 4px 0}
+.mb table{width:100%;border-collapse:collapse;margin-top:6px;font-size:12.5px}
+.mb th{text-align:left;font-weight:600;padding:2px 6px 3px 0;
+       border-bottom:1px solid var(--line)}
+.mb td{padding:2px 6px 2px 0;vertical-align:top}
+.item .miss{font-size:13px;color:var(--body);font-style:italic}
+
+.dims{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+table.dim{min-width:520px}
+th{text-align:left;font-size:10px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--muted);font-weight:600;padding:8px 11px;background:var(--sunk);
+  border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:8px 11px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+td.n{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.arc{display:flex;align-items:center;gap:11px}
+.arcbar{position:relative;height:10px;width:140px;background:var(--sunk);border-radius:5px;
+  overflow:hidden;flex:none}
+.arcbar i{position:absolute;top:0;height:100%;background:var(--body)}
+/* Die Radmitte, der Nullpunkt beider Maße. Ohne diese Marke läse sich der
+   Balken wieder als Spanne von links nach rechts. */
+.arcbar b.mitte{position:absolute;top:-2px;height:14px;width:1px;background:var(--bg);
+  opacity:.85}
+
+/* ---- Quelle ---- */
+.quelle{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:0;
+  font-size:13px}
+.quelle dt{color:var(--muted)}
+.quelle dd{margin:0;font-family:var(--mono);overflow-wrap:anywhere}
+.qlink{margin-top:13px;padding-top:12px;border-top:1px solid var(--line);font-size:13px}
+.qlink a{color:var(--accent)}
+.qnote{font-size:12.5px;color:var(--muted);margin:7px 0 0}
+.deckhinweis{font-size:13px;color:var(--muted);line-height:1.55;margin:13px 0 0;
+  padding-top:12px;border-top:1px solid var(--line)}
+.deckhinweis b{color:var(--ink);font-weight:600}
+.deckhinweis a{color:var(--entry)}
+.nachbarn{font-size:13px;color:var(--muted);line-height:1.7;margin:12px 0 0}
+.nachbarn button{font:inherit;font-size:13px;color:var(--entry);background:none;
+  border:0;border-bottom:1px dotted currentColor;padding:0;cursor:pointer}
+.nachbarn button:hover{color:var(--ink)}
+/* Nur der Druckrahmen selbst wird aufgelöst, nicht jede Tabelle darin. Die
+   Nachfahren-Auswahl `.druckrahmen tbody` traf auch die Datentabellen des
+   Blattes — und `.druckrahmen thead{display:none}` versteckte am Bildschirm
+   JEDE Spaltenüberschrift: Anzugsmoment, Zentrierringe, Nacharbeitsprofile,
+   technische Unterlagen, Tragfähigkeit. Beim Drucken fiel es nicht auf, weil
+   die Druckregel alle thead mit !important wieder einschaltet. Deshalb hier
+   überall das Kindzeichen. */
+.druckrahmen,.druckrahmen>tbody,.druckrahmen>tbody>tr,.druckrahmen>tbody>tr>td,
+.druckrahmen>thead,.druckrahmen>thead>tr,.druckrahmen>thead>tr>td{display:block;
+  width:auto;padding:0;margin:0;border:0}
+.druckrahmen>thead{display:none}
+.laufzeile{display:none}
+.warn{font-size:13px;margin:0 0 11px;padding:9px 11px;border-radius:5px;
+  color:var(--stop);background:var(--stop-bg);border:1px solid var(--stop)}
+.copybtn{font:inherit;font-size:12.5px;background:var(--card);color:var(--ink);cursor:pointer;
+  border:1px solid var(--line);border-radius:4px;padding:5px 10px;margin-top:9px}
+
+/* ---- Aktionen ---- */
+.actions{display:flex;gap:9px;flex-wrap:wrap;padding:15px 17px;background:var(--sunk);
+  border-top:1px solid var(--line)}
+.btn{font:inherit;font-size:14px;font-weight:600;cursor:pointer;border-radius:5px;
+  padding:9px 16px;border:1px solid var(--accent);background:var(--accent);
+  color:var(--onAccent)}
+.btn.ghost{background:var(--card);color:var(--ink);border-color:var(--line);font-weight:500}
+.hintline{font-size:12.5px;color:var(--muted);flex-basis:100%;margin:0}
+
+.none{padding:26px 16px;text-align:center;color:var(--muted);font-size:13.5px}
+
+footer{border-top:1px solid var(--line);background:var(--card);padding-block:24px 34px;
+  font-size:12.5px;color:var(--muted)}
+footer p{margin:0 0 8px} footer b{color:var(--ink)}
+
+/* ---------- Druckansicht ----------
+   Auf dem Bildschirm: ein sauberes Blatt ohne Bedienelemente.
+   Auf Papier: dasselbe Blatt, Hintergründe weg, Seitenumbrüche gesetzt. */
+body.druck header,body.druck .intro,body.druck .jobhead,body.druck .kfeld,
+body.druck .actions,body.druck footer{display:none}
+body.druck .job{margin:0;border:0;border-radius:0}
+body.druck .wrap{padding-inline:0;max-width:none}
+.blatt{display:none}
+body.druck .blatt{display:block;padding:18px 20px 8px;border-bottom:1px solid var(--line)}
+.blatt .kopf{display:flex;justify-content:space-between;align-items:baseline;gap:14px;
+  flex-wrap:wrap}
+.blatt .kopf b{font-family:var(--display);font-size:19px;letter-spacing:-.02em}
+.blatt .kopf span{font-size:12px;color:var(--muted);font-family:var(--mono)}
+.blatt h2{font-family:var(--display);font-size:16px;margin-top:9px}
+.zurueck{position:fixed;right:14px;bottom:14px;z-index:5;display:none;
+  padding-bottom:env(safe-area-inset-bottom,0px)}
+body.druck .zurueck{display:block}
+
+@media print{
+  :root{--paper:#fff;--card:#fff;--sunk:#fff;--line:#999;--ink:#000;--muted:#444}
+  body{font-size:10.5pt}
+  header,.intro,.jobhead,.kfeld,.actions,footer,.zurueck,.copybtn{display:none!important}
+  .blatt{display:block!important;padding:0 0 10pt}
+  .job{border:0;margin:0}
+  .wrap{padding:0;max-width:none}
+  /* Ganze Blöcke nicht mehr zusammenhalten: der Auflagenblock passte als
+     Ganzes nie auf eine Seite und sprang komplett auf die nächste — zwei von
+     acht Seiten waren dadurch nur zu 40 % gefüllt. Zusammengehalten wird jetzt
+     der einzelne Eintrag, nicht die Sammlung. */
+  .blk{padding:9pt 0;border-bottom:1px solid #bbb;break-inside:auto}
+  .blk .item,.blk .drow,.quelle{break-inside:avoid}
+  .blk:last-child{border-bottom:0}
+  .work{break-inside:auto}
+  .stamp{border-width:1.5pt}
+  /* Ein Auftragsblatt wird drei bis sechs Seiten lang und in der Werkstatt
+     getrennt. Ohne mitlaufende Kopfzeile sagt Seite 4 nicht mehr, zu welchem
+     Fahrzeug und welchem Rad sie gehört — und genau Seite 4 ist die mit den
+     Auflagen, die jemand an die Hebebühne hängt. Ein fest positioniertes
+     Element wiederholt der Browser auf jeder Druckseite. */
+  /* Die Kopfzeile sitzt im oberen Seitenrand, nicht im Satzspiegel: ein festes
+     Element wiederholt Chromium zwar auf jeder Seite, legt sich aber über den
+     Text, wenn es im Satzspiegel steht — geprüft, die erste Auflage auf Seite 3
+     war halb verdeckt. Der Rand wird dafür um die Höhe der Zeile vergrößert. */
+  /* Kein fest positioniertes Element als Lauftitel. Chromium wiederholt es zwar
+     auf jeder Seite, berechnet seine Lage aber unzuverlässig: einmal verdeckte es
+     die erste Auflage auf Seite 3, nach der Korrektur die Überschrift auf Seite 2.
+     Was jeder Browser zuverlässig auf jede Seite setzt, ist seine EIGENE Kopf-
+     und Fusszeile — Seitentitel oben, "Seite 2 von 6" unten. Also trägt der
+     Seitentitel die Kennung (siehe document.title in sheet()), und hier steht
+     nichts, was sich über den Text legen könnte. */
+  /* A4, nicht das Vorgabeformat des Browsers: ein Ausdruck kam auf Letter
+     (612x792 pt) heraus, weil keine Größe angegeben war. */
+  @page{size:A4;margin:14mm 12mm}
+  /* Der Rahmen wird zur Tabelle — der Kopf wiederholt sich dann auf jeder
+     Seite (geprüft: sechs von sechs). */
+  /* table-layout:fixed, sonst wächst die Zelle mit der breitesten inneren
+     Tabelle und schiebt den rechten Rand aus der Seite — die Spalte
+     „Abrollumfang" und die Prüfsumme waren abgeschnitten. */
+  .druckrahmen{display:table!important;width:100%;max-width:100%;
+    table-layout:fixed;border-collapse:collapse}
+  .druckrahmen>tbody>tr>td,.druckrahmen>thead>tr>td{width:100%;max-width:0}
+  .druckrahmen .dims table{width:100%;table-layout:auto}
+  .druckrahmen .dims{max-width:100%;overflow:hidden}
+  /* Auch hier nur der Rahmen selbst: die Datentabellen darin sind schon
+     Tabellen und brauchen kein !important, das ihre eigenen Regeln überfährt. */
+  .druckrahmen>thead{display:table-header-group!important}
+  .druckrahmen>tbody{display:table-row-group!important}
+  .druckrahmen>thead>tr,.druckrahmen>tbody>tr{display:table-row!important}
+  .druckrahmen>thead>tr>td,.druckrahmen>tbody>tr>td{display:table-cell!important}
+  .laufzeile{display:block!important;font-size:8.5pt;color:#333;
+    border-bottom:.5pt solid #999;padding-bottom:3pt;margin-bottom:9pt}
+  .laufzeile b{font-family:var(--display);letter-spacing:-.01em}
+  .laufzeile span{float:right;font-variant-numeric:tabular-nums}
+  /* Der Deckungshinweis gehört auf den Bildschirm, nicht auf das Auftragsblatt:
+     gedruckt stand dort die ausgeschriebene mailto-Adresse mitten im Blatt. */
+  .deckhinweis,.nachbarn{display:none!important}
+  /* Tabellen und Hinweisblöcke nicht mitten durchreissen. */
+  .dims table, .quelle{break-inside:avoid}
+  tr{break-inside:avoid}
+  h3{break-after:avoid}
+  /* Die Radtabelle hat sechs Spalten und sprengt sonst den Satzspiegel —
+     „Abrollumfang" stand halb ausserhalb der Seite. Feste Spaltenbreiten und
+     ein kleinerer Schnitt halten sie drin; die lange Ausführungsbezeichnung
+     darf dafür umbrechen. */
+  .dims{overflow:visible}
+  .druckrahmen .dims table{table-layout:fixed;width:100%;font-size:8.5pt}
+  .druckrahmen .dims th,.druckrahmen .dims td{padding:3pt 4pt;
+    overflow-wrap:break-word;white-space:normal}
+  .druckrahmen .dims td.n,.druckrahmen .dims th.n{white-space:nowrap}
+  table.dim{min-width:0}
+  /* Acht Spalten auf A4: ohne feste Anteile presst der Browser „Gilt für" so
+     schmal, dass „Ausführungen" mitten im Wort umbrach („Ausführunge / n").
+     Mit `break-word` statt `anywhere` bricht er zuerst an Leerzeichen — und
+     diese Anteile geben der langen Bezeichnung genug Platz dafür. */
+  .druckrahmen table.dim th:nth-child(1),.druckrahmen table.dim td:nth-child(1){width:7%}
+  .druckrahmen table.dim th:nth-child(2),.druckrahmen table.dim td:nth-child(2){width:7%}
+  .druckrahmen table.dim th:nth-child(3),.druckrahmen table.dim td:nth-child(3){width:12%}
+  .druckrahmen table.dim th:nth-child(4),.druckrahmen table.dim td:nth-child(4){width:10%}
+  .druckrahmen table.dim th:nth-child(5),.druckrahmen table.dim td:nth-child(5){width:10%}
+  .druckrahmen table.dim th:nth-child(6),.druckrahmen table.dim td:nth-child(6){width:11%}
+  .druckrahmen table.dim th:nth-child(7),.druckrahmen table.dim td:nth-child(7){width:13%}
+  .druckrahmen table.dim th:nth-child(8),.druckrahmen table.dim td:nth-child(8){width:30%}
+  /* Die Adresse hinter den Linktext setzen — aber nicht, wenn der Linktext
+     schon die Adresse IST. Auf dem Ausdruck stand sonst dieselbe URL zweimal
+     nebeneinander. */
+  a[href]:not(.selbstadresse):after{content:" (" attr(href) ")";font-size:8pt;
+    color:#444;word-break:break-all}
+  .arcbar{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<header>
+  <div class="wrap bar">
+    <div class="brand"><b>Eintragbar</b><span class="edition">Für Werkstätten</span></div>
+    <div class="srcline" id="srcline">Gutachten werden geladen …</div>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="intro">
+    <h1>Das Auftragsblatt, das dem Gutachten beiliegen sollte.</h1>
+    <p>Genehmigungsnummer aus dem Fahrzeugschein eintippen oder Fahrzeug und Rad
+       wählen. Sie erhalten jede zutreffende Auflage im Wortlaut,
+       den der Prüfer liest, das Anzugsmoment zum Fahrzeugtyp und die
+       Nacharbeitsprofile mit Millimeter und Achse — damit das Radhaus einmal und
+       auf das richtige Maß bearbeitet wird.</p>
+  </section>
+
+  <div class="job">
+    <div class="kfeld">
+      <div class="field kinput">
+        <label for="genk">Genehmigungsnummer — Feld K der Zulassungsbescheinigung</label>
+        <input id="genk" type="text" autocomplete="off" spellcheck="false"
+               placeholder="e1*2007/46*0490*02">
+      </div>
+      <button class="btn" type="button" id="genkgo">Fahrzeug suchen</button>
+      <p class="hintline" id="genkhint">Steht im Fahrzeugschein unter K. Schreibweise egal —
+        Sternchen, Leerzeichen oder Bindestriche, führende Nullen und der Nachtrag am Ende
+        spielen keine Rolle. Wer die Nummer nicht zur Hand hat, wählt rechts Marke und
+        Bezeichnung.</p>
+      <p class="genkout" id="genkout" hidden></p>
+    </div>
+    <div class="jobhead">
+      <div class="field"><label for="make">Fahrzeugmarke</label><select id="make"></select></div>
+      <div class="field"><label for="model">Verkaufsbezeichnung</label><select id="model"></select></div>
+      <div class="field"><label for="wheel">Rad</label><select id="wheel"></select></div>
+      <div class="field"><label for="tyre">Reifen</label><select id="tyre"></select></div>
+    </div>
+    <!-- Die Fahrzeugliste führt 39 Marken und wirkt dadurch vollständiger, als
+         der Bestand ist: erfasst sind bisher vier Radmarken. Fehlt das Rad einer
+         Werkstatt, liest sie das sonst als „nicht zulässig". Der Satz unter der
+         Auswahl sagt, was erfasst ist, und was ein Fehlen bedeutet — dieselbe
+         Unterscheidung, die die Genehmigungssuche schon trifft. -->
+    <p class="nachbarn" id="nachbarn" hidden></p>
+    <p class="deckhinweis" id="deckhinweis"></p>
+    <!-- Der Druckrahmen ist am Bildschirm nur eine Folge von Blöcken; beim
+         Drucken wird er zur Tabelle, damit der <thead> auf JEDER Seite
+         wiederholt wird. Das ist das einzige Verfahren, das ohne Zutun des
+         Benutzers trägt: ein fest positioniertes Element legt sich über den
+         Text, und die Kopfzeile des Browsers hängt daran, dass „Kopf- und
+         Fußzeilen" im Druckdialog angehakt ist — ein ausgedrucktes Blatt hatte
+         deshalb auf den Seiten 2 bis 8 keinerlei Kennung. -->
+    <table class="druckrahmen">
+      <thead><tr><td><div class="laufzeile" id="laufzeile"></div></td></tr></thead>
+      <tbody><tr><td>
+        <div class="blatt" id="blatt"></div>
+        <div id="sheet"></div>
+      </td></tr></tbody>
+    </table>
+    <div class="actions">
+      <button class="btn" type="button" id="druck">Druckansicht öffnen</button>
+      <button class="btn ghost" type="button" id="copy">Auftragsblatt als Text kopieren</button>
+      <p class="hintline" id="druckhint">Die Druckansicht zeigt das Blatt so, wie es auf
+        Papier erscheint. Auf Ihrer eigenen Seite steht hier zusätzlich ein Druck-Knopf;
+        in dieser Vorschau ist das Drucken durch den Rahmen blockiert.</p>
+    </div>
+  </div>
+</div>
+
+<div class="zurueck">
+  <button class="btn" type="button" id="zurueck">Druckansicht schließen</button>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p><b>Der deutsche Wortlaut ist zitiert, nicht übersetzt.</b> Jede Auflage steht so,
+       wie sie im Gutachten steht, denn das ist der Wortlaut, mit dem der Prüfer arbeitet.
+       Die Zeile über jedem Zitat ist unsere Einordnung für die Arbeitsplanung und nicht
+       Bestandteil des Gutachtens.</p>
+    <p><b>Nacharbeitsprofile.</b> <span id="rwnote"></span></p>
+    <p><b>Datenbestand.</b> <span id="prov"></span></p>
+  </div>
+</footer>
+
+<script src="core.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (i) { return document.getElementById(i); };
+  // models: nach einer Suche über Feld K mehrere Schreibweisen desselben
+  // Fahrzeugs; sonst null, dann gilt model allein.
+  var st = { make: null, model: null, models: null, doc: null, tyre: 0, groups: [] };
+
+  /* Maskiert auch das einfache Anführungszeichen. Heute wird kein Attribut mit
+     einfachen Anführungszeichen aus Daten gebaut — aber das ist eine Eigenschaft
+     des jetzigen Codes, keine der Funktion. Wer später `title='…'` schreibt,
+     soll keine Lücke erben. Der Inhalt stammt aus fremden Gutachten; was von
+     dort kommt, wird behandelt wie Text aus dem Netz. */
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;',
+               '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function nf(n) { return Number(n || 0).toLocaleString('de-DE'); }
+
+  EB.load(ready, function (e) {
+    $('srcline').textContent = 'Daten konnten nicht geladen werden (' + e.message + ').';
+  });
+
+  function ready(D) {
+    var s = D.summary;
+    $('srcline').textContent = nf(s.wheel_models || 0) + ' Radmodelle · ' +
+      nf(s.docs) + ' Anlagen · ' + nf(s.codes) + ' Auflagen-Codes · ' +
+      nf(s.reworks || 0) + ' Nacharbeitsprofile';
+    $('prov').textContent = nf(s.wheel_models || 0) + ' Radmodelle aus ' + nf(s.docs) +
+      ' ausgewerteten Anlagen — eine Anlage je Fahrzeughersteller, deshalb sind es ' +
+      'weit mehr Dateien als Räder. Daraus ' +
+      nf(s.rows) + ' Fahrzeugzeilen und ' + nf(s.codes) + ' Codes, davon ' + nf(s.defined) +
+      ' mit vollem Wortlaut. Fehlt der Wortlaut, sagt das Blatt es ausdrücklich, statt die ' +
+      'Auflage wegzulassen.' + (s.unattributed ? ' Bei ' + nf(s.unattributed) + ' weiteren ' +
+      'Zeilen aus ' + nf(s.open_documents || 0) + ' Gutachten ist der Fahrzeughersteller ' +
+      'nicht belegt — in diesen Anhängen wurde die Herstellerspalte nicht vollständig ' +
+      'erfasst. Diese Zeilen sind hier nicht aufgeführt; geraten wird nicht.' : '');
+    $('rwnote').textContent = nf(s.reworks || 0) + ' Nacharbeitsprofile stammen aus den ' +
+      'Tabellen „Nacharbeitsprofile Fahrzeug". Die Maße sind Abstände ab Radmitte entlang ' +
+      'des Radhausausschnitts, je Achse, so wie das Gutachten sie angibt. Sie geben den ' +
+      'Umfang der Arbeit an und ersetzen nicht die Profilzeichnung im Gutachten.';
+
+    var mk = $('make');
+    D.index.makes.forEach(function (m) {
+      var o = document.createElement('option');
+      o.value = m; o.textContent = m + ' (' + D.index.byMake.get(m).length + ')';
+      mk.appendChild(o);
+    });
+    mk.value = D.index.makes.indexOf('VW') >= 0 ? 'VW' : D.index.makes[0];
+    mk.addEventListener('change', function () {
+      st.model = null; verwirfKTreffer(); fillModels();
+    });
+    $('model').addEventListener('change', function () {
+      st.model = $('model').value;
+      // Die Schreibweisen-Gruppe gehört zur Auswahl, nicht zur K-Suche —
+      // deshalb wird sie hier gesetzt und nicht gelöscht.
+      st.models = (st.gruppen || {})[st.model] || null; st.doc = null;
+      verwirfKTreffer(); fillWheels(); nachbarn();
+    });
+    $('wheel').addEventListener('change', function () {
+      st.doc = Number($('wheel').value); st.tyre = 0; fillTyres();
+    });
+    $('tyre').addEventListener('change', function () {
+      st.tyre = Number($('tyre').value); sheet();
+    });
+    $('druck').addEventListener('click', function () {
+      document.body.classList.add('druck');
+      window.scrollTo(0, 0);
+    });
+    $('zurueck').addEventListener('click', function () {
+      document.body.classList.remove('druck');
+    });
+    $('copy').addEventListener('click', copyText);
+    $('genkgo').addEventListener('click', sucheGenehmigung);
+    $('genk').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); sucheGenehmigung(); }
+    });
+    fillModels();
+    deckhinweis();
+  }
+
+  /* Aus den Daten erzeugt, nicht von Hand gepflegt: wächst der Bestand um eine
+     Radmarke, steht sie hier von selbst. Ein handgeschriebener Satz wäre nach
+     der nächsten Ernte falsch, und falsch ist hier schlimmer als knapp. */
+  function deckhinweis() {
+    var el = $('deckhinweis');
+    if (!el) return;
+    var marken = [];
+    (EB.data.docs || []).forEach(function (d) {
+      var m = (d.brand || '').split('/')[0].trim();
+      if (m && marken.indexOf(m) < 0) marken.push(m);
+    });
+    marken.sort();
+    var liste = marken.length > 1
+      ? marken.slice(0, -1).join(', ') + ' und ' + marken[marken.length - 1]
+      : (marken[0] || '');
+    el.innerHTML = '<b>Erfasst sind zurzeit die Räder von ' + esc(liste) + '.</b> ' +
+      'Ist Ihr Rad nicht dabei, heißt das nicht, dass es unzulässig ist — es ist ' +
+      'hier nur noch nicht ausgewertet. Das Gutachten liegt dann beim Hersteller ' +
+      'des Rades zum Abruf bereit. Welches Rad Ihnen fehlt, können Sie mir ' +
+      '<a href="mailto:ayman.amyan@t-online.de?subject=Rad%20fehlt%20im%20Bestand">' +
+      'kurz schreiben</a>.';
+  }
+
+  /* Suche über Feld K der Zulassungsbescheinigung.
+     Drei Ausgänge, und jeder sagt ausdrücklich, was er bedeutet: ein Treffer wird
+     gesetzt, mehrere werden zur Auswahl gestellt, keiner heißt NICHT "unzulässig",
+     sondern "steht in keinem der ausgewerteten Gutachten". Diesen Unterschied muss
+     die Seite benennen, sonst liest ihn die Werkstatt als Freigabe-Verweigerung. */
+  function sucheGenehmigung() {
+    var out = $('genkout'), raw = $('genk').value;
+    out.hidden = false;
+    out.className = 'genkout';
+    var res = EB.fahrzeugeZuGenehmigung(raw);
+
+    if (!res.base) {
+      out.classList.add('leer');
+      out.textContent = 'Das sieht nicht nach einer Genehmigungsnummer aus. Erwartet wird ' +
+        'die Form Land, Richtlinie, Nummer — zum Beispiel e1*2007/46*0490*02, so wie sie ' +
+        'in Feld K steht.';
+      return;
+    }
+    if (!res.treffer.length) {
+      out.classList.add('leer');
+      out.textContent = 'Zu ' + res.base + ' liegt kein ausgewertetes Gutachten vor. Das ' +
+        'heißt nicht, dass das Rad unzulässig ist — nur, dass dieses Fahrzeug in den hier ' +
+        'erfassten Gutachten nicht vorkommt. Marke und Bezeichnung lassen sich rechts ' +
+        'auch von Hand wählen.';
+      return;
+    }
+    // Eine Nummer unter mehreren MARKEN ist selten (2 von 1.006) und immer eine
+    // echte Mehrdeutigkeit — dort muss der Mensch entscheiden.
+    var marken = [];
+    res.treffer.forEach(function (t) {
+      if (marken.indexOf(t.make) < 0) marken.push(t.make);
+    });
+    if (marken.length > 1) {
+      out.classList.add('mehrere');
+      out.textContent = res.base + ' steht unter mehreren Marken. Welche trifft zu? ';
+      marken.forEach(function (mk, i) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = mk;
+        b.addEventListener('click', function () {
+          setzeFahrzeug(mk, res.treffer.filter(function (t) { return t.make === mk; })
+                                       .map(function (t) { return t.model; }),
+                        res.base, out);
+        });
+        if (i) out.appendChild(document.createTextNode(' · '));
+        out.appendChild(b);
+      });
+      return;
+    }
+    // Der Normalfall. Oft stehen mehrere Schreibweisen derselben Bezeichnung dahinter,
+    // weil jedes Gutachten das Fahrzeug anders benennt — "GOLF", "GOLF, GOLF VARIANT,
+    // GOLF SPORTSVAN", "VW Golf (VII) /-Variant". Das ist dasselbe Auto. Eine Auswahl
+    // vorzulegen, die keine ist, kostet die Werkstatt nur Zeit: zusammenfassen und
+    // gleich alle begutachteten Räder zeigen.
+    setzeFahrzeug(marken[0], res.treffer.map(function (t) { return t.model; }),
+                  res.base, out);
+  }
+
+  /* Setzt Marke und Bezeichnung(en) und füllt die Radliste. namen ist eine Liste,
+     weil eine Betriebserlaubnis in mehreren Gutachten unter verschiedenen Namen
+     stehen kann; alle fließen in dieselbe Radliste. */
+  function setzeFahrzeug(make, namen, base, out) {
+    $('make').value = make;
+    st.make = make;
+    st.models = namen;
+    st.model = namen[0];
+    var sel = $('model');
+    sel.innerHTML = namen.map(function (n) {
+      return '<option value="' + esc(n) + '">' +
+             esc(n || '(ohne Bezeichnung)') + '</option>';
+    }).join('');
+    sel.value = namen[0];
+    st.doc = null;
+    fillWheels();
+    if (!out) return;
+    var n = st.groups.length;
+    out.className = 'genkout treffer';
+    out.textContent = base + ' — ' + make + ' ' + namen[0] +
+      (namen.length > 1
+        ? ' (in den Gutachten unter ' + namen.length +
+          ' Schreibweisen geführt, alle berücksichtigt)'
+        : '') + '. ' + n + ' begutachtete ' +
+      (n === 1 ? 'Radausführung' : 'Radausführungen') +
+      ' für dieses Fahrzeug — jetzt das Rad wählen.';
+  }
+
+  /* Sobald von Hand gewählt wird, gilt das Ergebnis der K-Suche nicht mehr. Die
+     Meldung stehen zu lassen wäre schlimmer als keine Meldung: sie behauptet ein
+     Fahrzeug, das in den Auswahlfeldern längst ein anderes ist, und das Blatt
+     darunter gehört dann zu diesem anderen. */
+  function verwirfKTreffer() {
+    var out = $('genkout');
+    if (out) { out.hidden = true; out.textContent = ''; out.className = 'genkout'; }
+  }
+
+  /* Dieselbe Bezeichnung in verschiedener Schreibweise ist dieselbe Bezeichnung.
+     In der Liste standen „AUDI A3,S3", „AUDI A3, S3" und „Audi A3, S3"
+     nebeneinander, ebenso „A3 40 TFSIe. A3 45 TFSIe" neben „…, A3 45 TFSIe" —
+     Punkt statt Komma. Jede dieser Zeilen zeigte nur ihren eigenen Teil der
+     Räder, und die Werkstatt schloss daraus, für ihr Auto gebe es fast nichts.
+     Vereinheitlicht werden nur Grossschreibung, Satzzeichen und Leerraum: 78
+     Gruppen. Weiter zu gehen wäre falsch — wer über die Genehmigungsnummer
+     zusammenlegt, verschmilzt am Ende KAROQ mit KODIAQ, weil eine kombinierte
+     Bezeichnung beide Ketten verbindet. */
+  function schreibNorm(s) {
+    return String(s || '').toUpperCase()
+      .replace(/[.;]/g, ',')
+      .replace(/\s*,\s*/g, ',')
+      .replace(/\s*\/\s*/g, '/')
+      .replace(/[\u2013-]/g, '-')
+      .replace(/\s+/g, ' ')
+      .trim().replace(/^,|,$/g, '');
+  }
+
+  function fillModels() {
+    st.make = $('make').value;
+    st.models = null;          // Auswahl von Hand hebt eine K-Suche auf
+    var list = EB.modelsFor(st.make), sel = $('model');
+    sel.innerHTML = '';
+
+    var gruppen = new Map();
+    list.forEach(function (m) {
+      var k = schreibNorm(m.model);
+      if (!gruppen.has(k)) gruppen.set(k, { namen: [], zeilen: 0 });
+      var g = gruppen.get(k);
+      g.namen.push(m.model);
+      g.zeilen += m.rows.length;
+    });
+    st.gruppen = {};
+    Array.from(gruppen.values()).forEach(function (g) {
+      // Die lesbarste Schreibweise zeigen: gemischte Gross-/Kleinschreibung
+      // vor Versalien, bei Gleichstand die längere.
+      var anzeige = g.namen.slice().sort(function (a, b) {
+        var ga = /[a-z]/.test(a) ? 0 : 1, gb = /[a-z]/.test(b) ? 0 : 1;
+        return ga - gb || b.length - a.length;
+      })[0];
+      st.gruppen[anzeige] = g.namen;
+      var o = document.createElement('option');
+      o.value = anzeige;
+      o.textContent = (anzeige || '(ohne Bezeichnung)') + ' (' + g.zeilen + ')' +
+        (g.namen.length > 1 ? ' · ' + g.namen.length + ' Schreibweisen' : '');
+      o.dataset.zeilen = g.zeilen;
+      sel.appendChild(o);
+    });
+    var beste = Array.from(sel.options).slice().sort(function (a, b) {
+      return Number(b.dataset.zeilen) - Number(a.dataset.zeilen); })[0];
+    sel.value = beste ? beste.value : '';
+    st.model = sel.value;
+    st.models = st.gruppen[st.model] || null;
+    st.doc = null;
+    fillWheels();
+    nachbarn();
+  }
+
+  /* Dasselbe Fahrzeug steht in verschiedenen Gutachten unter verschiedenen
+     NAMEN, nicht nur in verschiedener Schreibweise: „A3 allstreet" und „Audi A3
+     Sportback" sind dieselbe Baureihe. Das lässt sich belegen — sie teilen eine
+     Genehmigungsnummer —, aber nicht gefahrlos automatisch zusammenlegen.
+     Deshalb wird es gezeigt und der Mensch entscheidet, genau wie bei einer
+     mehrdeutigen Nummer in der Feld-K-Suche. Nur direkte Nachbarn, keine
+     Ketten: über zwei Schritte landet man sonst bei einem anderen Auto. */
+  /* Zu einer Schreibweise die Fassung finden, die in der Auswahlliste steht —
+     damit ein Klick auf einen Nachbarn dieselbe Gruppe trifft wie die Auswahl
+     von Hand, mit allen Schreibweisen und allen Rädern. */
+  function anzeigeName(roh) {
+    var k = schreibNorm(roh);
+    var treffer = roh;
+    Object.keys(st.gruppen || {}).forEach(function (anzeige) {
+      if (schreibNorm(anzeige) === k) treffer = anzeige;
+    });
+    return treffer;
+  }
+
+  function nachbarn() {
+    var el = $('nachbarn');
+    if (!el) return;
+    var D = EB.data;
+    if (!D.appr) { el.hidden = true; return; }
+    var meine = {}, andere = {};
+    (st.models || [st.model]).forEach(function (n) {
+      var e = D.index.models.get(st.make + '||' + n);
+      (e ? e.rows : []).forEach(function (i) {
+        EB.row.approvals(D.rows[i]).forEach(function (a) {
+          var b = EB.genehmigungBasis ? EB.genehmigungBasis(a) : a;
+          if (b) meine[b] = 1;
+        });
+      });
+    });
+    var eigen = {};
+    (st.models || [st.model]).forEach(function (n) { eigen[schreibNorm(n)] = 1; });
+    // Nach derselben Regel vereinheitlichen wie die Auswahlliste, sonst stehen
+    // hier wieder zwei Schreibweisen derselben Bezeichnung nebeneinander.
+    Object.keys(meine).forEach(function (b) {
+      (D.appr[b] || []).forEach(function (paar) {
+        if (paar[0] !== st.make) return;
+        var k = schreibNorm(paar[1]);
+        if (eigen[k] || andere[k]) return;
+        andere[k] = anzeigeName(paar[1]);
+      });
+    });
+    var liste = Object.keys(andere).map(function (k) { return andere[k]; }).sort();
+    if (!liste.length) { el.hidden = true; return; }
+    el.hidden = false;
+    el.textContent = '';
+    var p = document.createElement('span');
+    p.textContent = 'Dasselbe Fahrzeug steht in anderen Gutachten unter ' +
+      (liste.length === 1 ? 'einer weiteren Bezeichnung' :
+       liste.length + ' weiteren Bezeichnungen') + ' — gleiche Genehmigungsnummer: ';
+    el.appendChild(p);
+    liste.slice(0, 8).forEach(function (n, i) {
+      if (i) el.appendChild(document.createTextNode(' · '));
+      var b = document.createElement('button');
+      b.type = 'button'; b.textContent = n;
+      b.addEventListener('click', function () {
+        $('model').value = n;
+        if (!Array.prototype.some.call($('model').options,
+              function (o) { return o.value === n; })) {
+          var o = document.createElement('option');
+          o.value = n; o.textContent = n; $('model').appendChild(o);
+          $('model').value = n;
+        }
+        st.model = n; st.models = (st.gruppen || {})[n] || [n]; st.doc = null;
+        fillWheels(); nachbarn();
+      });
+      el.appendChild(b);
+    });
+    if (liste.length > 8) el.appendChild(document.createTextNode(
+      ' · und ' + (liste.length - 8) + ' weitere'));
+  }
+
+  function fillWheels() {
+    var D = EB.data;
+    // Normalerweise genau eine Bezeichnung — die aus dem Auswahlfeld. Nach einer
+    // Suche über Feld K können es mehrere sein: dieselbe Betriebserlaubnis steht in
+    // verschiedenen Gutachten unter verschiedenen Schreibweisen ("GOLF", "VW Golf
+    // (VII) /-Variant"). Das ist dasselbe Fahrzeug, und die Werkstatt soll nicht
+    // zwischen Schreibweisen wählen müssen, sondern alle Räder sehen, die dafür
+    // begutachtet sind.
+    var namen = st.models && st.models.length ? st.models : [st.model];
+    var by = new Map();
+    namen.forEach(function (name) {
+      var entry = D.index.models.get(st.make + '||' + name);
+      (entry ? entry.rows : []).forEach(function (i) {
+        var r = D.rows[i];
+        /* Nach dem Rad gruppieren, nicht nach der Datei. Ein Gutachten liegt in
+           vielen Anlagen vor, eine je Fahrzeug — für „AEZ AMO1 ET38" sind es 24.
+           Nach Datei gruppiert stehen zwei davon als zwei gleich heissende
+           Einträge in der Liste, und die Werkstatt soll zwischen zwei Dateien
+           desselben Gutachtens wählen, die sie nicht unterscheiden kann.
+           Der Schlüssel ist deshalb das, was die Werkstatt besorgen muss:
+           Marke, Radtyp, Maß, ET und die Gutachtennummer. */
+        var d = D.docs[r.d];
+        var key = [d.brand, d.wheel || d.gut || d.file, d.size, d.et,
+                   d.gut || d.ano || ''].join('|');
+        if (!by.has(key)) by.set(key, { doc: d, rows: [], docs: {} });
+        var g = by.get(key);
+        g.rows.push(r);
+        g.docs[r.d] = D.docs[r.d];
+      });
+    });
+    st.groups = Array.from(by.values());
+    st.groups.forEach(function (g) { g.rows.sort(function (a, b) { return a.v - b.v; }); });
+    st.groups.sort(function (a, b) { return b.rows.length - a.rows.length; });
+
+    $('wheel').innerHTML = st.groups.map(function (g, i) {
+      var d = g.doc;
+      return '<option value="' + i + '">' +
+        esc((d.brand ? d.brand.split('/')[0].trim() + ' ' : '') +
+            (d.wheel || d.gut || d.file.replace(/\.pdf$/i, '')) + ' — ' + (d.size || '') +
+            (d.et != null ? ' ET' + d.et : '')) + '</option>';
+    }).join('');
+    st.doc = st.groups.length ? 0 : null;
+    $('wheel').value = '0';
+    st.tyre = 0;
+    fillTyres();
+  }
+
+  /* Ein Gutachten führt dieselbe Reifengröße mehrfach auf: einmal je Motorisierung,
+     je Betriebserlaubnis, je Aufbau. Für den Audi A4 mit OBIS standen dreizehn
+     Einträge für drei Größen in der Liste — viermal „215/45R17", nicht zu
+     unterscheiden. Die Werkstatt greift dann irgendeine heraus und bekommt
+     womöglich die Zeile einer anderen Motorisierung.
+     Darum: gleiche Größe, gleiches Urteil und gleiche Auflagen heisst dieselbe
+     Auskunft — die Zeilen werden zu einem Eintrag zusammengelegt. Bleibt ein
+     echter Unterschied, steht er im Eintrag, damit die Wahl bewusst getroffen
+     wird statt geraten. */
+  /* Welche Angaben eine Zeile von der anderen trennen, steht nicht fest: mal ist
+     es die Motorisierung, mal der Antrieb, mal der Aufbau. Für den A4 waren zwei
+     Zeilen in kW, Typ und Betriebserlaubnis gleich und unterschieden sich allein
+     in „Frontantrieb" gegen „Allradantrieb" — bei verschiedenen Auflagen. Darum
+     werden die Merkmale erst verglichen und dann nur die genannt, die sich
+     tatsächlich unterscheiden. Eine Beschriftung, die für zwei Zeilen gleich
+     lautet, ist schlimmer als gar keine: sie behauptet Gleichheit. */
+  /* Eine Aufzaehlung von acht Aufbauten sprengt die Zeile. Vier reichen,
+     um sie auseinanderzuhalten; vollstaendig steht alles auf dem Blatt. */
+  function kurzListe(a) {
+    if (!a || !a.length) return '';
+    return a.length <= 4 ? a.join(', ') : a.slice(0, 4).join(', ') + ' u. a.';
+  }
+
+  var MERKMALE = [
+    { k: 'kw', f: function (r) {
+        return r.kw && r.kw.length
+          ? (r.kw[1] != null && r.kw[1] !== r.kw[0]
+             ? r.kw[0] + '–' + r.kw[1] + ' kW' : r.kw[0] + ' kW') : ''; } },
+    { k: 'q',  f: function (r) { return kurzListe(EB.row.quals(r)); } },
+    { k: 'ch', f: function (r) { return kurzListe(EB.row.chassis(r)); } },
+    { k: 'dc', f: function (r) { return EB.row.diff ? EB.row.diff(r) : ''; } },
+    { k: 'ta', f: function (r) { return kurzListe(EB.row.approvals(r)); } }
+  ];
+
+  /* Es werden nur so viele Merkmale genannt, wie zum Auseinanderhalten nötig
+     sind — in der Reihenfolge, in der eine Werkstatt sie am Fahrzeug ablesen
+     kann: Leistung, Antrieb und Aufbau, Fahrzeugtyp, Einschränkung, zuletzt die
+     Betriebserlaubnis. Nimmt man alles, steht eine Zeile mit 271 Zeichen in der
+     Liste, in der vier Genehmigungsnummern hintereinander stehen; die liest
+     niemand. Nimmt man zu wenig, heissen zwei Einträge gleich. */
+  function unterschiede(rows) {
+    var brauchbar = MERKMALE.filter(function (m) {
+      var g = {}, n = 0;
+      rows.forEach(function (r) { var v = m.f(r) || ''; if (!(v in g)) { g[v] = 1; n++; } });
+      return n > 1;
+    });
+    var gewaehlt = [];
+    for (var i = 0; i < brauchbar.length; i++) {
+      gewaehlt.push(brauchbar[i]);
+      var gesehen = {}, alleVerschieden = true;
+      rows.forEach(function (r) {
+        var k = gewaehlt.map(function (m) { return m.f(r) || ''; }).join('|');
+        if (gesehen[k]) alleVerschieden = false;
+        gesehen[k] = 1;
+      });
+      if (alleVerschieden) break;
+    }
+    return gewaehlt;
+  }
+
+  function kennungen(reihe) {
+    // Je Reifengröße bestimmen, woran sich ihre Einträge erkennen lassen.
+    var proGroesse = {};
+    reihe.forEach(function (e) {
+      var g = EB.row.tyre(e.r) || '—';
+      (proGroesse[g] = proGroesse[g] || []).push(e);
+    });
+    Object.keys(proGroesse).forEach(function (g) {
+      var gruppe = proGroesse[g];
+      if (gruppe.length < 2) { gruppe[0].kennung = ''; return; }
+      var merkmale = unterschiede(gruppe.map(function (e) { return e.r; }));
+      gruppe.forEach(function (e) {
+        e.kennung = merkmale.map(function (m) { return m.f(e.r); })
+          .filter(Boolean).join(' · ');
+      });
+    });
+    return reihe;
+  }
+
+  function fasseReifen(rows) {
+    var nach = new Map(), reihe = [];
+    rows.forEach(function (r, i) {
+      // Gleiche Größe, gleiches Urteil, gleiche Auflagenliste → gleiche Auskunft.
+      var key = (EB.row.tyre(r) || '—') + '|' + r.v + '|' +
+                EB.row.codes(r).join(',');
+      if (!nach.has(key)) {
+        nach.set(key, { i: i, r: r, zahl: 0, codes: EB.row.codes(r).slice(), teile: 1 });
+        reihe.push(nach.get(key));
+      }
+      nach.get(key).zahl++;
+    });
+    kennungen(reihe);
+
+    /* Bleiben zwei Einträge übrig, die in Größe, Urteil, Motorisierung, Antrieb,
+       Aufbau, Fahrzeugtyp und Betriebserlaubnis übereinstimmen und sich nur in
+       der Auflagenliste unterscheiden, dann gibt der Datenbestand nicht her,
+       welcher für ein bestimmtes Auto gilt. Gemessen: 242 von 3.568 Listen.
+       Zwei nicht unterscheidbare Einträge nebeneinander stehen zu lassen heisst,
+       die Werkstatt raten zu lassen — und die Hälfte der Griffe erwischt die
+       lockerere Auflage. Deshalb werden sie zu einem Eintrag vereinigt, der ALLE
+       Auflagen beider Zeilen trägt. Das ist im Zweifel zu streng; zu streng
+       kostet Arbeit, zu lax kostet die Betriebserlaubnis. */
+    var ziel = new Map(), raus = [];
+    reihe.forEach(function (e) {
+      var key = (EB.row.tyre(e.r) || '—') + '|' + e.r.v + '|' + (e.kennung || '');
+      if (!ziel.has(key)) { ziel.set(key, e); raus.push(e); return; }
+      var z = ziel.get(key);
+      e.codes.forEach(function (c) { if (z.codes.indexOf(c) < 0) z.codes.push(c); });
+      z.zahl += e.zahl;
+      z.teile += 1;
+    });
+    return kennungen(raus);
+  }
+
+  function fillTyres() {
+    var g = st.groups[st.doc], sel = $('tyre');
+    if (!g) { sel.innerHTML = ''; sheet(); return; }
+    g.auswahl = fasseReifen(g.rows);
+    sel.innerHTML = g.auswahl.map(function (e, i) {
+      var txt = (EB.row.tyre(e.r) || '—') + ' · ' + EB.de(e.r.v).kurz;
+      if (e.kennung) txt += ' · ' + e.kennung;
+      return '<option value="' + i + '">' + esc(txt) + '</option>';
+    }).join('');
+    if (st.tyre >= g.auswahl.length) st.tyre = 0;
+    sel.value = String(st.tyre);
+    sheet();
+  }
+
+  /* ----------------------------------------------------------- Auftragsblatt */
+  function current() {
+    var g = st.groups[st.doc];
+    if (!g) return null;
+    var a = g.auswahl || fasseReifen(g.rows);
+    var e = a[st.tyre] || a[0];
+    var r = e ? e.r : g.rows[0];
+    /* Das Rad fasst mehrere Anlagen desselben Gutachtens zusammen. Die
+       Fundstelle muss dann die Anlage der GEWÄHLTEN Zeile nennen, nicht
+       irgendeine aus der Gruppe — sonst schickt das Blatt die Werkstatt zur
+       falschen Anlage, und dort steht ihr Fahrzeug nicht drin. */
+    var d = (g.docs && g.docs[r.d]) || EB.row.doc(r) || g.doc;
+    return { g: g, d: d, r: r,
+             gleich: e ? e.zahl : 1, teile: e ? e.teile : 1,
+             anlagen: g.docs ? Object.keys(g.docs).length : 1,
+             codes: e ? e.codes : EB.row.codes(g.rows[0]) };
+  }
+
+  function sheet() {
+    var D = EB.data, cur = current();
+    if (!cur) {
+      $('sheet').innerHTML = '<div class="none">Für diese Verkaufsbezeichnung liegt ' +
+        'noch nichts vor.</div>';
+      $('blatt').innerHTML = '';
+      return;
+    }
+    var d = cur.d, r = cur.r, u = EB.de(r.v);
+    var AUFLAGEN = cur.codes;
+    var stamp = EB.DE.stamp[r.v];
+
+    // Kopfzeile der Druckansicht
+    $('blatt').innerHTML =
+      '<div class="kopf"><b>Eintragbar · Auftragsblatt</b>' +
+      // Gedruckt am … · Datenstand … · Prüfsumme …: damit ein Blatt, das zwei
+      // Wochen in der Werkstatt liegt, sich einem Datenbestand zuordnen lässt.
+      // Wird ein Fehler gefunden und behoben, ist am Ausdruck ablesbar, ob er
+      // davor oder danach entstanden ist.
+      '<span>' + new Date().toLocaleDateString('de-DE') +
+      (D.summary.datenstand ? ' · Datenstand ' + esc(D.summary.datenstand) : '') +
+      (D.summary.pruefsumme ? ' · ' + esc(D.summary.pruefsumme) : '') +
+      '</span></div>' +
+      '<h2>' + esc(fahrzeugName(r)) + ' · ' +
+      esc(d.wheel || d.gut || '') + ' ' + esc(d.size || '') +
+      (d.et != null ? ' ET' + d.et : '') + '</h2>';
+
+    /* Ein Auftragsblatt wird drei bis sechs Seiten lang, und in der Werkstatt
+       wird es getrennt. Seite 4 — die mit den Auflagen — muss sagen, zu welchem
+       Fahrzeug sie gehört.
+       Ein eigenes, fest positioniertes Element dafür hat sich nicht bewährt:
+       Chromium wiederholt es zwar, legt es aber über den Text — erst über die
+       erste Auflage auf Seite 3, nach der Korrektur über die Überschrift auf
+       Seite 2. Zuverlässig auf jeder Seite steht dagegen die Kopfzeile des
+       Browsers, und die zeigt den SEITENTITEL, unten dazu „Seite 2 von 6".
+       Also trägt der Titel die Kennung. Das benennt nebenbei den Tab und die
+       Datei, wenn jemand als PDF speichert. */
+    var kennung = fahrzeugName(r) + ' · ' +
+      ((d.brand ? d.brand.split('/')[0].trim() + ' ' : '') + (d.wheel || d.gut || '')) +
+      ' ' + (d.size || '') + (d.et != null ? ' ET' + d.et : '') +
+      ' · ' + (EB.row.tyre(r) || '');
+    document.title = 'Eintragbar — ' + kennung;
+    var lz = $('laufzeile');
+    if (lz) lz.innerHTML = '<b>' + esc(kennung) + '</b><span>Eintragbar · ' +
+      new Date().toLocaleDateString('de-DE') +
+      (D.summary.pruefsumme ? ' · ' + esc(D.summary.pruefsumme) : '') + '</span>';
+
+    var grund = r.v === 4 ? EB.str(r.why) : '';
+    var kopf =
+      grund === 'blank'
+      ? { b: 'Auflagenspalte leer — gegen das Gutachten prüfen',
+          p: 'Vergleichbare Zeilen desselben Gutachtens führen Auflagen. Diese Zeile ' +
+             'nicht als auflagenfrei weitergeben, ohne im Original nachzusehen.' }
+      : grund === 'spalte'
+      /* Beim Zerlegen der Tabelle ist die Auflagenspalte in die Nachbarspalte
+         gerutscht: die Codes stehen unter „Gilt für" und fehlen dort, wo sie
+         hingehören. Ein Urteil aus einer halben Auflagenliste wäre schlimmer
+         als gar keins — die Werkstatt liest sonst „Eintragung", während das
+         Gutachten siebzehn Auflagen stellt. */
+      ? { b: 'Auflagen dieser Zeile nicht sicher lesbar',
+          p: 'Die Auflagen stehen im Gutachten in einer Spalte, die beim Auswerten ' +
+             'verrutscht ist — unten im Feld „Gilt für" ist das zu sehen. Diese Zeile ' +
+             'trägt deshalb kein Urteil. Rad und Fahrzeug stimmen; welche Auflagen ' +
+             'gelten, bitte im Originalgutachten nachlesen.' }
+      : { b: u.titel, p: u.text };
+
+    var h = '';
+    h += '<div class="strip"><span class="stamp v' + r.v + '">' + esc(stamp) + '</span>' +
+         '<p><b>' + esc(kopf.b) + '</b>' + esc(kopf.p) + '</p></div>';
+
+    h += '<dl class="spec">' +
+      c('Fahrzeug', fahrzeugName(r)) +
+      c('Fahrzeugtyp', EB.row.chassis(r).join(', ') || '—') +
+      c('Betriebserlaubnis', EB.row.approvals(r).join(', ') || '—') +
+      /* Die Gutachtenzeile gilt nur für diese Motorisierung und diese
+         Ausführung. Stand das nicht auf dem Blatt, konnte eine Werkstatt mit
+         einem 110-kW-Allradwagen die Auskunft der 55–92-kW-Frontantriebszeile
+         abarbeiten, ohne dass irgendwo ein Widerspruch sichtbar wurde. */
+      (r.kw && r.kw.length ? c('Leistung',
+        (r.kw[1] != null && r.kw[1] !== r.kw[0]
+          ? r.kw[0] + '–' + r.kw[1] : String(r.kw[0])) + ' kW') : '') +
+      (EB.row.quals(r).length ? c('Gilt für', EB.row.quals(r).join(', ')) : '') +
+      (EB.row.diff && EB.row.diff(r) ? c('Einschränkung', EB.row.diff(r)) : '') +
+      c('Radtyp', d.wheel || d.gut || '—') +
+      c('Felge', (d.size || '—') + (d.et != null ? ' ET' + d.et : '')) +
+      c('Lochkreis', d.lk || '—') +
+      c('Reifen', EB.row.tyre(r) || '—') +
+      c('Anzugsmoment', torqueFor(d, r, AUFLAGEN)) +
+      '</dl>';
+
+    // --- Befestigung
+    /* `d.fs` MIT in die Bedingung: ein Gutachten, das eine gelesene Befestigung
+       hat, aber kein `fast` und ein Moment, hätte den Block sonst verloren —
+       gelesen, exportiert und nicht angezeigt (FALLSTRICKE 6.10). */
+    if (d.fast || (d.fs || []).length || (d.tq || []).length || !d.torque) {
+      h += '<div class="blk"><h3>Befestigungsteile und Anzugsmoment</h3>';
+      /* AUFLAGEN, nicht `cs`: `var cs` steht 67 Zeilen weiter unten und ist
+         hier durch das Hochziehen von `var` zwar deklariert, aber undefiniert.
+         Die Zuordnung über die Nummer fand damit nie etwas und das Blatt
+         warnte, wo die Nummer dastand. */
+      h += befestigungBlock(d, r, AUFLAGEN);
+      if (!d.torque && !(d.tq || []).length) h += '<p class="warn">Für dieses ' +
+        'Gutachten liegt kein gesichertes Anzugsmoment vor. Vor der Montage im ' +
+        'Gutachten nachschlagen — die Fundstelle steht unten auf diesem Blatt. ' +
+        'Nicht nach Gefühl anziehen.</p>';
+      var tq = (d.tq || []).filter(function (t) { return (t.ty || []).length || t.c; });
+      if (tq.length > 1) {
+        h += '<div class="dims"><table><thead><tr><th class="n">Anzugsmoment</th>' +
+          '<th>Gilt für Fahrzeugtyp</th><th>Bedingung</th></tr></thead><tbody>' +
+          tq.slice(0, 10).map(function (t) {
+            var mine = matches(EB.row.chassis(r), t.ty);
+            return '<tr' + (mine ? ' style="background:var(--go-bg)"' : '') +
+              '><td class="n">' + t.nm + ' Nm</td>' +
+              '<td class="mono" style="font-size:12px">' +
+              esc((t.ty || []).join(', ') || 'alle') + '</td>' +
+              '<td style="font-size:12.5px;color:var(--muted)">' + esc(t.c || '—') +
+              '</td></tr>';
+          }).join('') + '</tbody></table></div>' +
+          '<p class="qnote">Die Zeile zum Fahrzeugtyp dieses Fahrzeugs ist hervorgehoben.</p>';
+      }
+      h += '</div>';
+    }
+
+    // --- Zentrierringe
+    /* Dasselbe Ausführungsverzeichnis steht in jeder Anlage eines Gutachtens, und
+       die Extraktion nimmt es je Seitenabschnitt erneut mit — ein Dokument kam so
+       auf 324 Einträge bei 74 verschiedenen Ausführungen. Erst Dubletten weg.
+       Danach bleiben Ausführungen übrig, die sich nur im Code unterscheiden und in
+       Kennzeichnung, Ring, Bohrung und Radlast gleich sind: für die Werkstatt ist
+       das eine Zeile mit mehreren Teilenummern, keine vier Zeilen. */
+    var vv = (d.vars || []).filter(function (x) { return x.ring || x.bore; });
+    var gesehen = {}, gruppen = [];
+    vv.forEach(function (x) {
+      var voll = [x.code, x.name, x.ring, x.bore, x.load, x.circ].join('|');
+      if (gesehen[voll]) return;
+      gesehen[voll] = 1;
+      // Der Abrollumfang gehört in den Schlüssel UND in die Tabelle: ohne ihn
+      // sahen drei Ausführungen gleich aus, die sich in 2208, 2178 und 2105 mm
+      // unterscheiden — und der Abrollumfang entscheidet mit über die Auflagen.
+      var masse = [x.name, x.ring, x.bore, x.load, x.circ].join('|');
+      var g = gruppen.filter(function (y) { return y.masse === masse; })[0];
+      if (!g) { g = { masse: masse, codes: [], x: x }; gruppen.push(g); }
+      if (x.code && g.codes.indexOf(x.code) < 0) g.codes.push(x.code);
+    });
+    if (gruppen.length) {
+      h += '<div class="blk"><h3>Zentrierringe und Nabenbohrung</h3><div class="dims">' +
+        '<table><thead><tr><th>Ausführung</th><th>Kennzeichnung</th><th>Zentrierring</th>' +
+        '<th class="n">Nabenbohrung</th><th class="n">Radlast</th>' +
+        '<th class="n">Abrollumfang</th></tr></thead><tbody>' +
+        gruppen.slice(0, 14).map(function (g) {
+          var x = g.x;
+          return '<tr><td class="mono">' + (g.codes.length ? esc(g.codes.join(', ')) : '—') +
+            '</td><td>' + esc(x.name || '—') + '</td><td class="mono">' +
+            esc(x.ring || '—') + '</td>' +
+            '<td class="n">' + (x.bore ? x.bore + ' mm' : '—') + '</td>' +
+            '<td class="n">' + (x.load ? x.load + ' kg' : '—') + '</td>' +
+            '<td class="n">' + (x.circ ? x.circ + ' mm' : '—') + '</td></tr>';
+        }).join('') +
+        '</tbody></table></div>' +
+        (gruppen.length > 14 ? '<p class="qnote">' + (gruppen.length - 14) +
+          ' weitere Ausführungen stehen im Gutachten.</p>' : '') + '</div>';
+    }
+
+    // --- Auflagen im Wortlaut
+    var cs = AUFLAGEN, byKind = {};
+    cs.forEach(function (code) {
+      var def = EB.def(code);
+      (byKind[def.k] = byKind[def.k] || []).push({ code: code, def: def });
+    });
+    var order = D.summary.order.filter(function (k) { return byKind[k]; });
+    var nMiss = cs.filter(function (x) { return !EB.def(x).def; }).length;
+    if (cur.teile > 1) h += '<p class="qnote" style="margin:0 0 10px">Das Gutachten ' +
+      'führt diese Rad/Reifen-Kombination ' + cur.teile + '-mal auf, ohne dass sich die ' +
+      'Fahrzeugangaben unterscheiden, mit leicht verschiedenen Auflagen. Hier stehen ' +
+      'alle Auflagen aus allen ' + cur.teile + ' Einträgen — die strengere Lesart. ' +
+      'Im Zweifel die Fundstelle unten aufschlagen.</p>';
+    h += '<div class="blk"><h3>Auflagen aus dem Gutachten — ' + cs.length +
+         '<span>' + (nMiss ? nMiss + ' ohne hinterlegten Wortlaut' : 'Wortlaut vollständig') +
+         '</span></h3><div class="work">';
+    if (!cs.length) {
+      h += '<p style="margin:0;color:var(--muted)">Auf dieser Zeile stehen keine Codes.</p>';
+    }
+    order.forEach(function (k) {
+      byKind[k].forEach(function (x) {
+        h += '<div class="item"><span class="code c-' + k + '">' + esc(EB.bare(x.code)) +
+          '</span><div><div class="kind">' + esc(EB.DE.art[k] || k) + '</div>' +
+          (x.def.t
+            ? mischBlock(x.def, EB.row.tyre(r)) +
+              '<div class="de">' + esc(x.def.t) + '</div>' +
+              '<div class="hint">' + esc(EB.DE.artNote[k] || '') + '</div>'
+            : '<div class="miss">Für diesen Code liegt noch kein Wortlaut vor — vor der ' +
+              'Arbeitsplanung im Originalgutachten nachschlagen.</div>') +
+          '</div></div>';
+      });
+    });
+    h += '</div></div>';
+
+    // --- Nacharbeitsprofile
+    var profile = reworkBlock(D, d, r, cs);
+    h += profile;
+
+    // --- Beiblätter: Maßzeichnung, technische Unterlagen, Abnahmevordruck
+    // Ob die Maßtabelle darüber steht, entscheidet den Verweis darauf: ohne sie
+    // trägt dieses Blatt die einzige Angabe zur Nacharbeit, und dann darf es
+    // nicht auf Maße „oben" zeigen, die es nicht gibt.
+    h += beiblattBlock(D, d, r, cs, !!profile);
+
+    // --- Allgemeine Hinweise des Gutachtens
+    h += hinweisBlock(D, d);
+
+    // --- Quelle
+    h += quelleBlock(d);
+
+    $('sheet').innerHTML = h;
+    var cb = $('sheet').querySelector('.copybtn');
+    if (cb) cb.addEventListener('click', copyCite);
+  }
+
+  /* „Audi Audi A3", „Mazda MAZDA 6", „Skoda SKODA OCTAVIA": in 58 % aller
+     Zeilen trägt die Verkaufsbezeichnung die Marke schon im Namen, weil die
+     Gutachten sie so schreiben. Die Marke davorzusetzen verdoppelt sie dann auf
+     der Überschrift jedes zweiten Blattes. Steht sie schon vorn, bleibt sie weg. */
+  function fahrzeugName(r) {
+    var mk = (EB.row.makes(r)[0] || '').trim();
+    var mo = (EB.row.model(r) || '').trim();
+    if (!mk) return mo;
+    if (!mo) return mk;
+    var erst = mk.split('/')[0].trim();
+    var rx = new RegExp('^' + erst.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'i');
+    return rx.test(mo) ? mo : mk + ' ' + mo;
+  }
+
+  function c(k, v) { return '<div><dt>' + esc(k) + '</dt><dd>' + esc(v) + '</dd></div>'; }
+
+  function norm(x) { return String(x).replace(/\s+/g, '').toLowerCase(); }
+  function matches(chassis, types) {
+    var t = (types || []).map(norm);
+    return t.length && chassis.some(function (x) { return t.indexOf(norm(x)) >= 0; });
+  }
+
+  /* Das Anzugsmoment steht im Gutachten je Fahrzeugtyp. Das passende zeigen.
+     Fehlt es, steht hier kein Strich: ein Strich liest sich wie „kein
+     besonderes Moment nötig". Der Export verschweigt bewusst jeden Wert, der
+     nicht stimmen kann — dann muss das Blatt zum Nachschlagen auffordern. */
+  function torqueFor(d, r, cs) {
+    /* In der Tabellenform steht das Moment in DERSELBEN Zeile wie die Schraube,
+       und die Fahrzeugzeile verweist mit ihrer Nummer genau darauf. Das ist die
+       engste Zuordnung, die der Bestand hergibt — enger als jede Typliste,
+       also geht sie vor. */
+    var nr = fastByCode(d, cs);        // genau eine Nummer, sonst null
+    if (nr && nr.m != null) return nr.m + ' Nm';
+    /* Mehrere Nummern in einer Auskunft: dieselbe Regel wie unten bei den
+       Typlisten — keine Spanne, keine Auswahl, sondern nachschlagen. */
+    if (fastByCodes(d, cs).length > 1) return 'im Gutachten nachschlagen';
+    var set = d.tq || [];
+    if (!set.length) return d.torque ? d.torque + ' Nm' : 'im Gutachten nachschlagen';
+    var ch = EB.row.chassis(r), hit = null;
+    set.forEach(function (t) { if (!hit && matches(ch, t.ty)) hit = t; });
+    if (hit) return hit.nm + ' Nm' + (hit.c ? ' (' + hit.c + ')' : '');
+    var vals = set.map(function (t) { return t.nm; })
+      .filter(function (v, i, a) { return a.indexOf(v) === i; })
+      .sort(function (a, b) { return a - b; });
+    if (vals.length === 1) return vals[0] + ' Nm';
+
+    /* Mehrere Momente, und keines davon lässt sich DIESER Zeile zuordnen.
+       Vorher stand hier „140–170 Nm (je nach Typ)".
+
+       Das ist eine Behauptung, die die Daten nicht tragen, und sie kann falsch
+       sein: im Gutachten 366-0031-16-WIRD/N2 nennt das Dokument „120 Nm für
+       Typ : 4F; 8P; 8V", „140 Nm für Typ : GA", „180 Nm für Typ : F3". Erfasst
+       wurden nur zwei Werte, beide ohne Typenliste — das Blatt zeigte für einen
+       AUDI A3 Cabriolet (Typ 8P) „140–170 Nm (je nach Typ)". Richtig sind
+       120 Nm. Die Spanne enthält den richtigen Wert nicht einmal.
+
+       Beide Zahlen sind plausibel, der Wächter im Export greift also nicht: er
+       prüft, ob ein Moment physikalisch möglich ist, nicht ob es zu DIESEM
+       Fahrzeug gehört. Deshalb hier dieselbe Regel wie dort — lieber zum
+       Nachschlagen auffordern als eine Zahl nennen, für die nichts spricht.
+
+       Betroffen sind 78 Dokumente mit 9.766 Zeilen; gefunden hat sie die
+       Deckungsprobe (db/qa_deckung.py), nicht eine der Prüfungen, die auf
+       Anzugsmomente schaut. */
+    return 'im Gutachten nachschlagen';
+  }
+
+  /* Die Befestigungsteile stehen im Gutachten JE BLOCK, nicht je Dokument —
+     genau wie das Anzugsmoment. `366-0029-16-WIRD-N5-2` führt
+     `M12x1,25, Schaftl. 28 mm` UND `M14x1,5, Schaftl. 32 mm`; die Datenbank
+     hatte dafür ein Feld und zeigte eins davon. Ein falsches Moment merkt der
+     Drehmomentschlüssel, eine falsche Gewindegrösse merkt erst das Gewinde.
+
+     Darum: passt eine Angabe zum Fahrzeugtyp dieser Zeile, steht sie da.
+     Sonst stehen alle da, und das Blatt sagt, dass es sie nicht zuordnen
+     kann — statt eine davon auszuwählen und sie wie die richtige aussehen zu
+     lassen. */
+  function fastText(f) {
+    return [f.art, f.g,
+            f.sl != null ? 'Schaftlänge ' + f.sl + ' mm' : '',
+            f.kw != null ? 'Kegelwinkel ' + f.kw + '°' : '',
+            f.kd != null ? 'Kugeldurchmesser ' + f.kd + ' mm' : '',
+            f.m != null ? f.m + ' Nm' : '',
+            f.hw || ''
+           ].filter(Boolean).join(', ') +
+      /* Der Sitz kann im Gutachten falsch stehen: „Kugelbundschrauben M14x1,5
+         ... Durchm. 60 mm" — 60 mm gibt es nicht, dieselbe Schraube steht
+         anderswo mit 28 mm. Berichtigt wird nichts; wer das Blatt neben das
+         Gutachten legt, soll beide Angaben gleich lesen. Aber eine Zahl, die
+         nicht sein kann, wird als solche gekennzeichnet. */
+      (f.q ? ' — diese Angabe steht so im Gutachten, ist aber technisch nicht ' +
+             'möglich; vor der Montage nachschlagen' : '');
+  }
+
+  /* Die Familie 55* (und einige Lambsheimer Blätter) nummerieren ihre
+     Befestigungsmittel — S01, S02 — und die Fahrzeugzeile verweist in ihrer
+     Auflagenspalte auf die Nummer. Das ist eine Zuordnung JE ZEILE und damit
+     genauer als jede Typliste; deshalb wird sie zuerst gesucht. Trifft sie,
+     steht nicht nur die Schraube fest, sondern auch ihr Anzugsmoment, denn in
+     dieser Form stehen beide in derselben Tabellenzeile. */
+  /* Alle Nummern, die zu dieser Auskunft passen — nicht die erste.
+
+     Eine Auskunft fasst Zeilen zusammen, die sich nur in der Auflagenliste
+     unterscheiden, und trägt dann die Auflagen beider (siehe fasseReifen).
+     Nennen die zwei Zeilen verschiedene Befestigungsmittel, stehen danach S01
+     UND S02 in derselben Liste. Die erste zu nehmen hiesse, 120 Nm zu nennen,
+     wo 140 Nm gelten können — und beide Zahlen sehen gleich plausibel aus. */
+  function fastByCodes(d, cs) {
+    var fs = (d.fs || []).filter(function (f) { return f.cd; });
+    if (!fs.length) return [];
+    /* Die Auflagenschlüssel der Zeile tragen ihren Namensraum vor dem Strich
+       (`TUV_RHEINLAND_ALPHA|S01`); verglichen wird der Code selbst. */
+    var set = codeSet(cs), raus = [], gesehen = {};
+    fs.forEach(function (f) {
+      if (!set[norm(f.cd)] || gesehen[f.cd]) return;
+      gesehen[f.cd] = 1; raus.push(f);
+    });
+    return raus;
+  }
+  function fastByCode(d, cs) {
+    var t = fastByCodes(d, cs);
+    return t.length === 1 ? t[0] : null;
+  }
+  function codeSet(cs) {
+    var set = {};
+    (cs || []).forEach(function (c) { set[norm(EB.bare(c))] = 1; });
+    return set;
+  }
+  /* Ein Fahrzeugtyp steht zweimal in der Liste, wenn das Gutachten ihn in zwei
+     Blöcken nennt. Gespeichert bleibt der Wortlaut; angezeigt wird er einmal,
+     sonst sucht die Werkstatt einen Unterschied zwischen "FZ" und "FZ". */
+  function typListe(ty) {
+    var gesehen = {}, raus = [];
+    (ty || []).forEach(function (t) {
+      var k = String(t).trim().toUpperCase();
+      if (!k || gesehen[k]) return;
+      gesehen[k] = 1; raus.push(String(t).trim());
+    });
+    return raus.join(', ');
+  }
+  function befestigungBlock(d, r, cs) {
+    var fs = (d.fs || []).filter(function (f) { return f.g; });
+    if (!fs.length) {
+      return d.fast ? '<p class="mono" style="margin:0 0 11px;font-size:13px;' +
+        'overflow-wrap:anywhere">' + esc(d.fast) + '</p>' : '';
+    }
+    /* Dieselbe Befestigung steht mehrfach da, wenn mehrere Fahrzeugblöcke sie
+       teilen — wie bei den Nacharbeitsprofilen zusammenlegen, sonst sucht die
+       Werkstatt einen Unterschied, den es nicht gibt. */
+    var gesehen = {}, eindeutig = [];
+    fs.forEach(function (f) {
+      /* In der Tabellenform ist die NUMMER die Identität, nicht die Schraube:
+         S01 und S02 nennen dieselbe M14x1,5 mit 28 mm Schaft und verlangen
+         120 bzw. 140 Nm. Ein Schlüssel ohne Nummer und Moment legte sie
+         zusammen und warf die Hälfte der Tabelle weg — sechs Mittel wurden zu
+         drei, und die Zeile, die auf S02 verweist, fand ihre Nummer nicht mehr. */
+      var k = f.cd ? 'nr|' + f.cd
+                   : [f.art, f.g, f.sl, f.kw, f.kd].join('|');
+      if (gesehen[k]) return;
+      gesehen[k] = 1; eindeutig.push(f);
+    });
+    /* Zwei Wege zur richtigen Schraube, und der genauere kommt zuerst: die
+       Nummer aus der Auflagenspalte dieser Zeile (S01) trifft genau eine
+       Tabellenzeile, die Typliste nur einen Block. */
+    var ch = EB.row.chassis(r), nummern = (d.fs || []).some(function (f) { return f.cd; });
+    var treffer = nummern ? fastByCode(d, cs) : null;
+    if (!treffer) fs.forEach(function (f) { if (!treffer && matches(ch, f.ty)) treffer = f; });
+
+    var zeile = '<p class="mono" style="margin:0 0 11px;font-size:13px;' +
+      'overflow-wrap:anywhere">';
+    if (treffer) zeile += esc(fastText(treffer));
+    else if (eindeutig.length === 1) zeile += esc(fastText(eindeutig[0]));
+    else if (nummern) {
+      var kand = fastByCodes(d, cs);
+      zeile += '<span class="warn" style="display:block">' + (kand.length > 1
+        ? 'Diese Auskunft fasst Fahrzeugzeilen mit verschiedenen ' +
+          'Befestigungsmitteln zusammen (' +
+          kand.map(function (f) { return f.cd; }).join(' und ') + '). Welches ' +
+          'für dieses Fahrzeug gilt, sagt der Datenbestand nicht — vor der ' +
+          'Montage im Gutachten nachschlagen.'
+        : 'Dieses Gutachten nummeriert ' + eindeutig.length +
+          ' Befestigungsmittel; die Auflagen dieser Zeile nennen keine der ' +
+          'Nummern. Vor der Montage im Gutachten nachschlagen') +
+        ' — ein falsches Gewinde hält nicht.</span>';
+    }
+    else zeile += '<span class="warn" style="display:block">Dieses Gutachten ' +
+      'nennt ' + eindeutig.length + ' verschiedene Befestigungsteile und ordnet ' +
+      'keine davon dem Fahrzeugtyp dieser Zeile zu. Vor der Montage im ' +
+      'Gutachten nachschlagen — ein falsches Gewinde hält nicht.</span>';
+    zeile += '</p>';
+    if (eindeutig.length < 2) return zeile;
+
+    var kset = codeSet(cs);
+    return zeile + '<div class="dims"><table><thead><tr>' +
+      (nummern ? '<th>Nr.</th>' : '') + '<th>Befestigungsteile</th>' +
+      (nummern ? '' : '<th>Gilt für Fahrzeugtyp</th>') +
+      '</tr></thead><tbody>' +
+      eindeutig.slice(0, 10).map(function (f) {
+        var mine = nummern ? (f.cd && kset[norm(f.cd)]) : matches(ch, f.ty);
+        return '<tr' + (mine ? ' style="background:var(--go-bg)"' : '') + '>' +
+          (nummern ? '<td class="mono" style="font-size:12px">' +
+                     esc(f.cd || '—') + '</td>' : '') +
+          '<td class="mono" style="font-size:12.5px">' + esc(fastText(f)) + '</td>' +
+          (nummern ? '' : '<td class="mono" style="font-size:12px">' +
+                          esc(typListe(f.ty) || 'alle') + '</td>') +
+          '</tr>';
+      }).join('') + '</tbody></table></div>';
+  }
+
+  /* Mischbereifung — verschiedene Reifengrössen vorn und hinten.
+
+     155 Auflagen im Bestand sagen das, und 2.444 Fahrzeugzeilen tragen so eine
+     Auflage. Die Angabe stand schon immer da, aber als Fliesstext: die
+     Werkstatt liest einen Absatz von sechs Zeilen und muss die beiden Grössen
+     selbst heraussuchen — bei V18 aus einer Aufzählung von 21 Paaren.
+
+     Hier steht die Auswertung VOR dem Wortlaut, nicht an seiner Stelle: der
+     Text nennt Vorbehalte („Ist eine der beiden Reifengrössen im Gutachten
+     nicht aufgeführt ...“), die keine Tabelle wiedergibt. Zusammenfassen und
+     den Wortlaut weglassen hiesse, die Werkstatt um die Bedingung zu bringen.
+
+     Die Grösse DIESER Zeile wird mitgelesen: steht sie vorn in einem Paar, ist
+     die Zeile die Vorderachse und das Blatt nennt, was hinten gehört. Trifft
+     sie nichts, wird nichts behauptet — dann steht nur die Tabelle da. */
+  function mischBlock(def, reifen) {
+    var mb = def.mb || [];
+    if (!mb.length) return '';
+    var norm = function (x) { return String(x).replace(/\s+/g, '').toUpperCase(); },
+        meins = norm(reifen || ''), treffer = null;
+    mb.forEach(function (p) { if (!treffer && norm(p[0]) === meins) treffer = p; });
+    var hinten = mb.some(function (p) {
+      return (p[1] || []).some(function (x) { return norm(x) === meins; }); });
+
+    var h = '<div class="mb">';
+    if (treffer) {
+      h += '<strong>Diese Reifengröße gehört an die Vorderachse.</strong> ' +
+        'An die Hinterachse gehört dann ' +
+        esc((treffer[1] || []).join(' oder ')) + '.';
+    } else if (hinten) {
+      h += '<strong>Diese Reifengröße gehört an die Hinterachse.</strong> ' +
+        'Welche Größe vorn gehört, steht in der Tabelle.';
+    } else {
+      h += 'Diese Auflage lässt verschiedene Reifengrößen vorn und hinten zu. ' +
+        'Die Größe dieser Zeile steht in keinem der Paare.';
+    }
+    if (mb.length > 1 || !treffer) {
+      h += '<table><thead><tr><th>Vorderachse</th><th>Hinterachse</th></tr>' +
+        '</thead><tbody>' +
+        mb.slice(0, 24).map(function (p) {
+          var mine = norm(p[0]) === meins;
+          return '<tr' + (mine ? ' style="background:var(--go-bg)"' : '') +
+            '><td class="mono">' + esc(p[0]) + '</td><td class="mono">' +
+            esc((p[1] || []).join(', ')) + '</td></tr>';
+        }).join('') + '</tbody></table>';
+    }
+    return h + '</div>';
+  }
+
+  function reworkBlock(D, d, r, cs) {
+    var set = {};
+    cs.forEach(function (code) { set[code] = 1; });
+    var rw = (D.reworks || []).filter(function (x) { return x.d === d.i && set[x.c]; });
+    var model = (EB.row.model(r) || '').toUpperCase();
+    if (model && rw.some(function (x) { return EB.str(x.vv); })) {
+      var tok = model.split(/[^A-ZÄÖÜ0-9]+/).filter(function (t) { return t.length > 2; });
+      var kept = rw.filter(function (x) {
+        var vv = EB.str(x.vv);
+        if (!vv) return true;
+        var up = vv.toUpperCase();
+        return tok.some(function (t) { return up.indexOf(t) >= 0; });
+      });
+      if (kept.length) rw = kept;
+    }
+    /* Ein Gutachten führt dieselbe Nacharbeit mehrfach auf, wenn mehrere
+       Fahrzeugblöcke derselben Anlage sie teilen. Auf dem Blatt stand sie dann
+       sechsmal, viermal davon wortgleich — die Werkstatt sucht den Unterschied
+       und findet keinen. Gleiche Zeilen werden deshalb zusammengelegt, wie bei
+       den Anzugsmomenten. */
+    var gesehen = {}, eindeutig = [];
+    rw.forEach(function (x) {
+      var k = [x.c, x.ax, x.op, x.m, x.f, x.t, x.wb, x.vv].join('|');
+      if (gesehen[k]) return;
+      gesehen[k] = 1; eindeutig.push(x);
+    });
+    rw = eindeutig;
+    if (!rw.length) return '';
+
+    /* Die beiden Zahlen sind KEINE Spanne von-bis.
+
+       Die Tabelle „Nacharbeitsprofile Fahrzeug" im Gutachten überschreibt ihre
+       Spalten zwar mit „von [mm]" und „bis [mm]", trägt dort aber ein:
+
+           Auflagen        Nacharbeit im Bereich         Achse
+                         von [mm]        bis [mm]
+             26B         x = 300         y = 275          VA
+
+       x und y sind zwei Abstände von der Radmitte in ENTGEGENGESETZTE
+       Richtungen — so definiert sie die Skizze „Nacharbeitsprofile - Skizze
+       Radhaus": Radmitte 0 in der Mitte, x zur Fahrtrichtung hin, y dagegen.
+       Der zu bearbeitende Bereich reicht also über die Radmitte hinweg und ist
+       zusammen x + y lang.
+
+       Als Spanne gelesen ergab das Unsinn: 1.234 Profile (18 %) stehen als
+       „von 250 bis 250" — eine Spanne der Länge null —, und bei 1.949 (29 %)
+       war der erste Wert größer als der zweite, was das Blatt mit ↺ als
+       Eigenheit des Gutachtens auswies. Beides verschwindet, sobald man x und y
+       als das liest, was sie sind.
+
+       ABER NICHT IMMER x UND y. Stur nachgelesen (nacharbeit.py) führen 10.492
+       Masszeilen des Bestands vier Formen, nicht eine:
+
+           27B   x = 250   y = 250   HA     der Regelfall, 97 %
+           27U   y = 140   y = 220   HA     zweimal y — eine Spanne hinter der
+                                            Radmitte, die sie NICHT überspannt
+           26N   x = 300   x = 300   VA     ungeklärt: für eine Spanne müsste
+                                            a < b sein, in 16 von 31 ist a > b
+           27F     0       y = 300   HA     Marke fehlt in der Quelle, a ist 0
+
+       „Zweimal y" ist keine Schreibschwäche: 27U lautet „Kürzen der
+       Befestigungslasche der Heckschürzenbefestigung" — das liegt hinter dem
+       Rad, nicht um es herum, und 85 der 116 Zeilen haben a < b. Darum trägt
+       jede Zeile jetzt ihren Marker, und das Blatt rechnet x + y nur dort, wo
+       die Quelle zwei Richtungen nennt. Zeilen ohne Marker stammen noch aus der
+       Rohauswertung und werden wie früher gezeigt. */
+
+    /* Was die zwei Zahlen EINER Zeile bedeuten — nach ihrem Marker. */
+    function lesart(x) {
+      var a = x.f, b = x.t, m = EB.str(x.m);
+      var ma = m ? m.charAt(0) : 'x', mb = m ? m.charAt(1) : 'y';
+      if (m === 'xx') {
+        return { a: a, b: b, ma: 'x', mb: 'x', ueber: false,
+                 ext: 'ungeklärt — im Gutachten prüfen', warn: true };
+      }
+      if (m === 'yy') {
+        return { a: a, b: b, ma: 'y', mb: 'y', ueber: false,
+                 ext: (a != null && b != null)
+                      ? 'von ' + a + ' bis ' + b + ' mm, hinter der Radmitte'
+                      : '—', warn: false };
+      }
+      return { a: a, b: b, ma: ma === '·' ? 'x' : ma, mb: mb === '·' ? 'y' : mb,
+               ueber: true,
+               ext: (a != null && b != null) ? (a + b) + ' mm'
+                  : (a != null ? 'nur ' + (ma === '·' ? 'x' : ma) + ', ' + a + ' mm'
+                  : (b != null ? 'nur ' + mb + ', ' + b + ' mm' : '—')),
+               warn: false };
+    }
+    var weit = 0;
+    rw.forEach(function (x) {
+      weit = Math.max(weit, x.f || 0, x.t || 0);
+    });
+    weit = weit || 1;
+    return '<div class="blk"><h3>Nacharbeitsprofile — wo am Radhaus gearbeitet wird' +
+      '<span>' + rw.length + ' Profil' + (rw.length === 1 ? '' : 'e') +
+      ' in diesem Gutachten</span></h3>' +
+      '<div class="dims"><table class="dim"><thead><tr><th>Code</th><th>Achse</th>' +
+      '<th>Arbeit</th><th class="n">Maß a</th><th class="n">Maß b</th>' +
+      '<th class="n">aufweiten</th>' +
+      '<th>bearbeiteter Bereich</th><th>Gilt für</th></tr></thead><tbody>' +
+      rw.slice(0, 24).map(function (x) {
+        var L = lesart(x), vx = L.a, vy = L.b;
+        /* Der Balken läuft über die Mitte: links a, rechts b. Fehlt ein Wert,
+           wird die betroffene Seite nicht gezeichnet statt auf null gesetzt —
+           null hieße „bis zur Radmitte gearbeitet", und das stünde da nicht.
+           Bei einer Spanne hinter der Radmitte (yy) überspringt der Balken die
+           Mitte nicht, sondern liegt rechts von ihr; bei ungeklärtem Marker
+           (xx) wird KEIN Balken gezeichnet — eine Strecke, deren Richtung
+           unklar ist, darf nicht als Bild behauptet werden. */
+        var bar;
+        if (L.warn) {
+          bar = '<b class="mitte" style="left:50%"></b>';
+        } else if (!L.ueber) {
+          var sa = vx != null ? 50 * vx / weit : 0;
+          var sb = vy != null ? 50 * vy / weit : 0;
+          bar = '<i style="left:' + (50 + Math.min(sa, sb)) + '%;width:' +
+                Math.max(2, Math.abs(sb - sa)) + '%"></i>' +
+                '<b class="mitte" style="left:50%"></b>';
+        } else {
+          var lx = vx != null ? 50 * vx / weit : 0;
+          var ly = vy != null ? 50 * vy / weit : 0;
+          bar = '<i style="left:' + (50 - lx) + '%;width:' +
+                Math.max(2, lx + ly) + '%"></i>' +
+                '<b class="mitte" style="left:50%"></b>';
+        }
+        var ext = L.ext;
+        return '<tr><td class="mono">' + esc(EB.bare(x.c)) + '</td>' +
+          '<td class="mono">' + esc(EB.str(x.ax) || '—') + '</td>' +
+          '<td>' + esc(EB.str(x.op) || 'Nacharbeit') + '</td>' +
+          '<td class="n">' + (vx != null ? L.ma + ' ' + vx + ' mm' : '—') + '</td>' +
+          '<td class="n">' + (vy != null ? L.mb + ' ' + vy + ' mm' : '—') + '</td>' +
+          '<td class="n">' + (x.wb != null ? x.wb + ' mm' : '—') + '</td>' +
+          '<td><span class="arc"><span class="arcbar">' + bar + '</span>' +
+            '<span class="mono" style="font-size:11.5px">' + esc(ext) + '</span></span></td>' +
+          '<td style="font-size:12.5px;color:var(--muted)">' +
+            esc(EB.str(x.vv) || 'alle Ausführungen dieser Anlage') + '</td></tr>';
+      }).join('') + '</tbody></table></div>' +
+      '<p class="qnote"><b>x und y sind zwei Abstände ab Radmitte, nicht Anfang ' +
+      'und Ende.</b> x misst zur Fahrtrichtung hin, y entgegen; der Bereich reicht ' +
+      'also über die Radmitte und ist zusammen x + y lang. So führt es die Tabelle ' +
+      '„Nacharbeitsprofile Fahrzeug" des Gutachtens, so zeigt es die beiliegende ' +
+      'Skizze „Radhaus". <b>Nennt eine Zeile zweimal y</b>, ist es keine Angabe ab ' +
+      'Radmitte, sondern eine Spanne dahinter, von a bis b — sie überspannt die ' +
+      'Radmitte nicht; der Balken liegt dann rechts von ihr. <b>Nennt eine Zeile ' +
+      'zweimal x</b>, lässt das Gutachten offen, wie die beiden Maße zu nehmen ' +
+      'sind: dann steht hier kein Bereich und kein Balken, und die Maße sind im ' +
+      'Gutachten selbst nachzusehen. Die Spalte <i>aufweiten</i> nennt, um wie viel Millimeter ' +
+      'das Radhaus in diesem Bereich auszustellen ist; sie bleibt leer, wo das ' +
+      'Gutachten nur Nacharbeit ohne Aufweitmaß verlangt. VA ist die Vorderachse, ' +
+      'HA die Hinterachse.</p></div>';
+  }
+
+  /* ------------------------------------------------- Beiblätter des Gutachtens
+     Ein Bündel enthält Blätter, auf denen kein Fließtext steht und die deshalb
+     in keiner Auswertung landen: die Skizze der Nacharbeitsprofile, das
+     Verzeichnis der technischen Unterlagen, der Vordruck der Anbauabnahme.
+
+     Stumm heißt nicht unwichtig. Jede Nacharbeitsauflage endet mit dem Satz
+     „Die genauen Maße / Bereiche sind dem beigefügten Anhang / Hinweisblatt
+     ‚Nacharbeitsprofile Fahrzeug' zu entnehmen" — und das Blatt konnte diesen
+     Satz bisher nur wiederholen. Jetzt nennt es das gemeinte Blatt: Titel,
+     Gutachten, Radtyp, Stand und die Auflagennummern, für die die Skizze gilt.
+
+     Die Zeichnung selbst steht hier nicht. Sie gehört der Prüfstelle, ist
+     urheberrechtlich geschützt und beim Hersteller frei erhältlich — wir geben
+     die Anschrift, nicht das Blatt. */
+  function beiblaetter(D, d) {
+    return (d.bb != null && D.beiblatt && D.beiblatt[d.bb]) ? D.beiblatt[d.bb] : [];
+  }
+
+  function beiblattBlock(D, d, r, cs, mitMassen) {
+    var bb = beiblaetter(D, d);
+    var art = function (k) {
+      return bb.filter(function (x) { return x.art === k; });
+    };
+
+    /* Welche Auflagen dieser Zeile auf die Zeichnung verweisen — nicht geraten,
+       sondern an ihrem eigenen Wortlaut erkannt. */
+    var zeigtAufZeichnung = cs.filter(function (code) {
+      return /Nacharbeitsprofile/i.test(EB.def(code).t || '');
+    });
+
+    var teile = [];
+
+    /* Welche Auflagen dieser Zeile die Radabdeckung betreffen — ebenfalls am
+       eigenen Wortlaut erkannt, nicht an einer Nummernliste im Programm. */
+    var zeigtAufAbdeckung = cs.filter(function (code) {
+      return /Radabdeckung/i.test(EB.def(code).t || '');
+    });
+
+    if (zeigtAufZeichnung.length) {
+      var sk = art('skizze');
+      var txt;
+      if (sk.length) {
+        /* Welche Auflagen das vorliegende Blatt führt, steht auf ihm. Das ist
+           nicht ableitbar: im Gutachten 366-0191-22-WIRD/N9 verweisen zwölf
+           Auflagen auf ein Hinweisblatt, die Skizze „Radhaus" nennt davon acht.
+           Darum wird hier verglichen und nicht gerechnet. */
+        txt = sk.map(function (x) {
+          var liste = x.c || [];
+          var drauf = zeigtAufZeichnung.filter(function (code) {
+            return liste.indexOf(EB.bare(code)) >= 0;
+          });
+          var kopf = '<b>' + esc(EB.str(x.t) || 'Nacharbeitsprofile') + '</b>' +
+            ' — Gutachten ' + esc(EB.str(x.g) || d.gut || '—') +
+            (EB.str(x.r) ? ', Radtyp ' + esc(EB.str(x.r)) : '') +
+            (EB.str(x.st) ? ', Stand ' + esc(EB.str(x.st)) : '');
+          var sagt = liste.length
+            ? 'Das Blatt gilt laut eigenem Kopf für die Auflagen ' +
+              esc(liste.join(', ')) + '. ' +
+              (drauf.length
+                ? 'Davon betrifft diese Zeile: ' +
+                  esc(drauf.map(EB.bare).join(', ')) + '.'
+                : 'Die Auflagen dieser Zeile stehen nicht darauf.')
+            : '';
+          return kopf + '<br>' + sagt;
+        }).join('<br><br>');
+      } else {
+        txt = 'Die Auflage ' +
+          esc(zeigtAufZeichnung.map(EB.bare).join(', ')) +
+          ' verweist auf das Hinweisblatt „Nacharbeitsprofile Fahrzeug" am Ende ' +
+          'der Anlage' +
+          (d.gut ? ' des Gutachtens ' + esc(d.gut) : '') +
+          (d.annex ? ', Anlage ' + esc(d.annex) : '') + '.';
+      }
+      /* Wichtig für die Arbeitsplanung: dieses Blatt enthält KEINE Maße.
+         Alle vier geprüften Skizzen zeigen dieselbe Zeichnung — ein leeres
+         Achsenkreuz mit Radmitte, x, y und Fahrtrichtung; sie unterscheiden sich
+         nur im Kopf. Wer deswegen das Gutachten holt, holt es umsonst: die Maße
+         stehen in der Tabelle oben. Das zu sagen spart der Werkstatt den Weg. */
+      teile.push('<div class="item"><div class="itxt">' +
+        '<div class="ikind">Skizze zur Nacharbeit</div>' +
+        '<div class="ifull">' + txt + '<br><br>' +
+        (mitMassen
+          ? 'Das Blatt erklärt, wie x und y zu lesen sind: Radmitte als Nullpunkt, ' +
+            'x zur Fahrtrichtung hin, y entgegen. <b>Maße stehen nicht darauf</b> — ' +
+            'die stehen in der Tabelle oben. Die Skizze ist in allen geprüften ' +
+            'Gutachten dieser Reihe dieselbe.'
+          : 'Zu dieser Zeile führt das Gutachten keine Maßtabelle. Dann sind die ' +
+            'Maße im Originalgutachten nachzuschlagen; die Skizze selbst zeigt nur ' +
+            'den Nullpunkt und die Richtung von x und y.') +
+        ' Die Zeichnung geben wir nicht wieder — sie gehört zum Gutachten und ist ' +
+        'beim Hersteller kostenlos erhältlich.' +
+        '</div></div></div>');
+    }
+
+    if (zeigtAufAbdeckung.length) {
+      var ab = art('radabdeckung');
+      var kopf2 = ab.length
+        ? '<b>' + esc(EB.str(ab[0].t) || 'Radabdeckung') + '</b>' +
+          ' — Gutachten ' + esc(EB.str(ab[0].g) || d.gut || '—') +
+          (EB.str(ab[0].r) ? ', Radtyp ' + esc(EB.str(ab[0].r)) : '') +
+          (EB.str(ab[0].st) ? ', Stand ' + esc(EB.str(ab[0].st)) : '') + '<br>' +
+          ((ab[0].c || []).length
+            ? 'Das Blatt gilt laut eigenem Kopf für die Auflagen ' +
+              esc((ab[0].c || []).join(', ')) + '. Davon betrifft diese Zeile: ' +
+              esc(zeigtAufAbdeckung.filter(function (code) {
+                return (ab[0].c || []).indexOf(EB.bare(code)) >= 0;
+              }).map(EB.bare).join(', ') || '—') + '.'
+            : '')
+        : 'Die Auflage ' + esc(zeigtAufAbdeckung.map(EB.bare).join(', ')) +
+          ' verlangt eine Radabdeckung; die zugehörige Anlage liegt dem Gutachten ' +
+          (d.gut ? esc(d.gut) + ' ' : '') + 'bei.';
+      teile.push('<div class="item"><div class="itxt">' +
+        '<div class="ikind">Anlage Radabdeckung</div>' +
+        '<div class="ifull">' + kopf2 + '<br><br>' +
+        'Die Anlage zeigt in sechs Bildern, wie die Abdeckung herzustellen ist — ' +
+        'je Achse für den Bereich 30 Grad vor der Radmitte, 50 Grad dahinter und ' +
+        'beides zusammen. Welcher Bereich für welche Auflage gilt, steht im ' +
+        'Wortlaut der Auflage oben. <b>Maße stehen nicht darauf</b>, und die ' +
+        'Bilder sind in allen geprüften Gutachten dieser Reihe dieselben. ' +
+        'Maßgeblich ist, dass die volle Breite der Rad/Reifen-Kombination im ' +
+        'genannten Bereich abgedeckt ist — gemessen am Betriebsmaß des Reifens ' +
+        '(1,04-fache Nennbreite).' +
+        '</div></div></div>');
+    }
+
+    art('unterlagen').forEach(function (x) {
+      if (!(x.p || []).length) return;
+      teile.push('<div class="item"><div class="itxt">' +
+        '<div class="ikind">Technische Unterlagen des Gutachtens</div>' +
+        '<div class="dims"><table><thead><tr><th>Bezeichnung</th>' +
+        '<th>Unterlage</th><th>Stand</th></tr></thead><tbody>' +
+        x.p.map(function (p) {
+          return '<tr><td>' + esc(EB.str(p.b)) + '</td>' +
+            '<td class="mono">' + esc(EB.str(p.u) || '—') + '</td>' +
+            '<td class="n">' + esc(EB.str(p.d) || '—') + '</td></tr>';
+        }).join('') + '</tbody></table></div>' +
+        '<p class="qnote">Die Unterlagen, auf denen die Begutachtung beruht. Hier ' +
+        'stehen die Bezeichnungen, nach denen beim Händler gefragt wird — ' +
+        'Befestigungsteile, Kappe, Zentrierring.</p>' +
+        '</div></div>');
+    });
+
+    if (r.v >= 1 && r.v <= 3) {
+      art('formular').forEach(function (x) {
+        teile.push('<div class="item"><div class="itxt">' +
+          '<div class="ikind">Vordruck der Anbauabnahme</div>' +
+          '<div class="ifull">Dem Gutachten liegt der Vordruck „' +
+          esc(EB.str(x.t) || 'Anbauabnahme nach § 19 Abs. 3 StVZO') + '" bei' +
+          (EB.str(x.r) ? ' (Radtyp ' + esc(EB.str(x.r)) + ')' : '') +
+          '. Die Prüfstelle trägt dort Fahrzeughersteller, Fahrzeugtyp und ' +
+          'Fahrzeug-Ident-Nummer ein und bestätigt den ordnungsgemäßen Anbau. ' +
+          'Er ist Teil des Originals, nicht dieses Blattes.</div>' +
+          '</div></div>');
+      });
+    }
+
+    if (!teile.length) return '';
+    return '<div class="blk"><h3>Beiblätter des Gutachtens' +
+      '<span>' + teile.length + (teile.length === 1 ? ' Blatt' : ' Blätter') +
+      '</span></h3><div class="work">' + teile.join('') + '</div></div>';
+  }
+
+  /* Die Gutachten gehören den Prüfstellen und Herstellern. Wir geben die
+     Fundstelle und den Weg zum kostenlosen Original, nicht das Original selbst. */
+  /* Allgemeine Hinweise aus dem Beiblatt „Anlage — Hinweise".
+     Sie nennen kein Fahrzeug und standen deshalb in keiner Auswertung — obwohl
+     sie Werkstattarbeit vorschreiben: wie nah ein Wuchtgewicht an Brems- und
+     Lenkungsteile darf, was fürs Ersatzrad gilt, wie weit ein Reifen bei welcher
+     Geschwindigkeit belastet werden darf. Sie gelten für jede Anlage desselben
+     Gutachtens und gehören deshalb auf jedes Blatt, nicht auf ein Beiblatt, das
+     niemand aufschlägt. */
+  function hinweisBlock(D, d) {
+    if (d.hw == null || !D.hinweise || !D.hinweise[d.hw]) return '';
+    var p = D.hinweise[d.hw];
+    var h = '<div class="blk"><h3>Allgemeine Hinweise des Gutachtens' +
+            '<span>gelten unabhängig vom Fahrzeug</span></h3><div class="work">';
+    (p.abschnitte || []).forEach(function (a) {
+      h += '<div class="item"><div class="itxt"><div class="ikind">' +
+           esc(a.h || 'Hinweis') + '</div><div class="ifull">' +
+           esc(a.t).replace(/\n+/g, '<br>') + '</div></div></div>';
+    });
+    if ((p.traglast || []).length) {
+      h += '<div class="item"><div class="itxt">' +
+        '<div class="ikind">Tragfähigkeit nach Geschwindigkeitssymbol</div>' +
+        '<div class="dims"><table><thead><tr><th>Symbol</th>' +
+        '<th class="n">Geschwindigkeit</th><th class="n">zulässige Last</th>' +
+        '</tr></thead><tbody>' +
+        p.traglast.map(function (g) {
+          return (g.p || []).map(function (pt, i) {
+            return '<tr><td class="mono">' + (i ? '' : esc(g.sym)) + '</td>' +
+              '<td class="n">bis ' + pt[0] + ' km/h</td>' +
+              '<td class="n">' + pt[1] + ' %</td></tr>';
+          }).join('');
+        }).join('') +
+        '</tbody></table></div>' +
+        '<p class="qnote">' + esc((p.traglast[0] || {}).n || '') + '</p>' +
+        '</div></div>';
+    }
+    return h + '</div></div>';
+  }
+
+  function quelleBlock(d) {
+    var url = EB.quelleFuer(d.brand);
+    return '<div class="blk"><h3>Quelle</h3>' +
+      '<dl class="quelle">' +
+      q('Gutachten', d.gut || '—') +
+      q(/abe/i.test(d.atype || '') ? 'ABE-Nummer' : 'Genehmigung', d.ano || '—') +
+      q('Anlage', d.annex || '—') +
+      q('Stand', d.date || '—') +
+      /* Die Registriernummer der Benennungsstelle beim Kraftfahrt-Bundesamt.
+         Sie steht in der Fusszeile jeder Gutachtenseite und belegt, dass die
+         ausstellende Stelle dafür benannt ist — die Angabe, nach der ein
+         Prüfingenieur fragt, wenn er das Gutachten anzweifelt.
+
+         Fehlt sie, steht hier NICHT der Strich, den die übrigen Felder
+         benutzen: ein Strich liest sich wie „nicht zutreffend". Wer das
+         Original selbst sucht, soll von Anfang an wissen, dass diese Nummer
+         im Gutachten nicht steht, statt sie dort zu suchen.
+
+         In 408 von 414 Dokumenten ist sie vorhanden; die sechs ohne sind
+         Beiblätter ohne Textschicht und zwei Einzelgutachten. */
+      q('Benennungsstelle',
+        d.kbap ? 'KBA-P ' + d.kbap : 'im Gutachten nicht genannt') +
+      q('Radhersteller', d.brand) +
+      q('Dateiname', d.file) +
+      '</dl>' +
+      '<div class="qlink">' +
+      (url
+        ? 'Original kostenlos beim Hersteller: <a class="selbstadresse" href="' + esc(url) +
+          '" target="_blank" rel="noopener">' + esc(url) + '</a>'
+        : 'Das Original liegt kostenlos auf der Gutachten-Seite von ' + esc(d.brand) +
+          ' zum Download bereit.') +
+      '<p class="qnote">Wir geben das Gutachten nicht selbst heraus — es ist urheberrechtlich ' +
+      'geschützt und beim Hersteller frei erhältlich. Zur Abnahme bringen Sie das Original ' +
+      'mit; dieses Blatt ist die Arbeitsvorbereitung dazu.</p>' +
+      '<button class="copybtn" type="button">Fundstelle kopieren</button>' +
+      '</div></div>';
+  }
+  function q(k, v) { return '<dt>' + esc(k) + '</dt><dd>' + esc(v) + '</dd>'; }
+
+  /* ----------------------------------------------------------- Kopieren */
+  function flash(btn, txt) {
+    var old = btn.textContent;
+    btn.textContent = txt;
+    setTimeout(function () { btn.textContent = old; }, 1800);
+  }
+  function toClipboard(text, btn, okTxt) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(
+        function () { flash(btn, okTxt); },
+        function () { flash(btn, 'Kopieren nicht möglich'); });
+    } else {
+      flash(btn, 'Kopieren nicht möglich');
+    }
+  }
+  function copyCite() {
+    var cur = current();
+    if (!cur) return;
+    var d = cur.d;
+    var url = EB.quelleFuer(d.brand);
+    var t = ['Gutachten: ' + (d.gut || '—'),
+             'Genehmigung: ' + (d.ano || '—'),
+             'Anlage: ' + (d.annex || '—'),
+             'Stand: ' + (d.date || '—'),
+             /* Dieselbe Zeile wie im Block darüber, mit demselben Wortlaut im
+                Fehlfall: was auf dem Blatt steht und was in der Zwischenablage
+                landet, muss sich decken — sonst sucht der Empfänger der E-Mail
+                eine Angabe, die der Absender vor sich sah. */
+             'Benennungsstelle: ' +
+               (d.kbap ? 'KBA-P ' + d.kbap : 'im Gutachten nicht genannt'),
+             'Radhersteller: ' + d.brand,
+             'Datei: ' + d.file];
+    if (url) t.push('Original: ' + url);
+    toClipboard(t.join('\n'), $('sheet').querySelector('.copybtn'), 'Kopiert');
+  }
+  function copyText() {
+    var cur = current();
+    if (!cur) return;
+    var d = cur.d, r = cur.r;
+    var L = [];
+    L.push('EINTRAGBAR — AUFTRAGSBLATT  ' + new Date().toLocaleDateString('de-DE') +
+      (EB.data.summary.datenstand ? '  ·  Datenstand ' + EB.data.summary.datenstand : '') +
+      (EB.data.summary.pruefsumme ? '  ·  ' + EB.data.summary.pruefsumme : ''));
+    L.push('');
+    L.push('Fahrzeug:        ' + fahrzeugName(r));
+    L.push('Fahrzeugtyp:     ' + (EB.row.chassis(r).join(', ') || '—'));
+    L.push('Betriebserlaub.: ' + (EB.row.approvals(r).join(', ') || '—'));
+    L.push('Radtyp:          ' + (d.wheel || d.gut || '—'));
+    L.push('Felge:           ' + (d.size || '—') + (d.et != null ? ' ET' + d.et : ''));
+    L.push('Lochkreis:       ' + (d.lk || '—'));
+    L.push('Reifen:          ' + (EB.row.tyre(r) || '—'));
+    L.push('Anzugsmoment:    ' + torqueFor(d, r, cur.codes));
+    L.push('Einstufung:      ' + EB.DE.stamp[r.v] + ' — ' + EB.de(r.v).titel);
+    L.push('');
+    L.push('AUFLAGEN AUS DEM GUTACHTEN');
+    (current().codes || []).forEach(function (code) {
+      var def = EB.def(code);
+      L.push('');
+      L.push('[' + EB.bare(code) + '] ' + (EB.DE.art[def.k] || def.k));
+      L.push(def.t || 'Wortlaut liegt noch nicht vor — im Originalgutachten nachschlagen.');
+    });
+    L.push('');
+    L.push('QUELLE');
+    L.push('Gutachten ' + (d.gut || '—') + ', Genehmigung ' + (d.ano || '—') +
+           ', Anlage ' + (d.annex || '—') + ', Stand ' + (d.date || '—'));
+    L.push('Radhersteller ' + d.brand + ', Datei ' + d.file);
+    var url = EB.quelleFuer(d.brand);
+    if (url) L.push('Original: ' + url);
+    L.push('');
+    L.push('Das Original ist beim Hersteller kostenlos erhältlich und zur Abnahme ' +
+           'mitzubringen. Dieses Blatt ist die Arbeitsvorbereitung, nicht das Gutachten.');
+    toClipboard(L.join('\n'), $('copy'), 'In die Zwischenablage kopiert');
+  }
+})();
+</script>
+
+
+</body>
+</html>

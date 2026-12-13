@@ -1,0 +1,801 @@
+# =====================================================================
+#  Eintragbar — Datenschema der Gutachten
+#  Teil 1 von 3: ERKENNUNG — zu welcher Familie gehört ein Gutachten?
+#
+#  Stand: 2026-10-26 · gemessen an 1.133 Gutachten
+#
+#  WIE DIESE DATEI ZU LESEN IST. Sie beschreibt nicht, was der Leser
+#  heute kann, sondern was in den Gutachten STEHT. Wo beides auseinander
+#  geht, ist das ein offener Punkt, kein Fehler der Datei.
+#
+#  DREI ACHSEN, und sie sind NICHT dasselbe:
+#    1. kopfform    — wie die Fahrzeugtabelle aufgebaut ist
+#    2. codeform    — wie die Auflagenschlüssel aussehen
+#    3. namensraum  — was ein Schlüssel BEDEUTET
+#  Achse 1 und 2 laufen fast parallel (877 von 888, 200 von 206, 11 von
+#  11). Achse 3 nicht: `A10` heisst im Raum ALPHA_RHEINLAND „nur
+#  feingliedrige Schneeketten", im Raum ALPHA_RA „nur an der Innenseite
+#  auswuchten". Zwei Räume zu verwechseln erzeugt eine FALSCHE Auflage
+#  auf dem Werkstattblatt — deshalb ist der Namensraum eigenständig.
+#
+#  WAS NICHT GEHT: nach Dateinamen zu gruppieren. Gemessen widerlegt:
+#  `2012-ABE-PSA-*` (507 Gutachten) trägt Kopfform A, `09-*` trägt
+#  Kopfform B — der Name sagt über die Form nichts.
+# =====================================================================
+
+erkennung:
+  reihenfolge: [rolle, kopfform, codeform, namensraum, pruefstelle]
+  grundsatz: >
+    Jedes Merkmal wird aus dem TEXT bestimmt, nie aus dem Dateinamen
+    und nie aus dem Ordner. Lässt sich eines nicht bestimmen, wird das
+    Gutachten als `unbestimmt` abgelegt und gemeldet — es wird nicht
+    geraten.
+
+# ---------------------------------------------------------------------
+# Achse 0: Rolle — hat das Dokument überhaupt eine Fahrzeugtabelle?
+# ---------------------------------------------------------------------
+rolle:
+  anlage:
+    bedeutung: Gutachten mit Fahrzeugtabelle. Der Normalfall.
+    erkennung: mindestens eine Kopfzeile aus `kopfform` gefunden
+    anzahl: 1105
+  allgemeiner_teil:
+    bedeutung: >
+      Der technische Teil eines Gutachtens. Die Fahrzeugtabellen liegen
+      in den Anlagen, die eigene Dateien sind. KEINE Fahrzeugzeilen zu
+      finden ist hier das RICHTIGE Ergebnis, keine Lücke.
+    erkennung: >
+      keine Kopfzeile, aber Raddaten und Ausführungstabelle vorhanden;
+      Dateiname endet typisch auf 100, 300, 400, 410, 610, 700
+    anzahl: 26
+    beispiele: [64396100, 66365400, 68764610]
+  reine_abe:
+    bedeutung: >
+      Allgemeine Betriebserlaubnis ohne Verwendungsbereich. Sagt selbst:
+      „Verwendungsbereichsgutachten zu entnehmen".
+    erkennung: Text enthält `Verwendungsbereichsgutachten zu entnehmen`
+    anzahl: 1
+    beispiele: [AX100.8020_20_abe]
+    falle: >
+      Trägt Reifengrössen in der IMPACT-Prüftabelle (`Radlast (kg) |
+      Reifengrösse | Datum | Ort`). Wer sie als Fahrzeugtabelle liest,
+      erfindet Freigaben.
+  fremd:
+    bedeutung: Gehört nicht in den Bestand.
+    erkennung: >
+      Dateiname beginnt mit `Eintragbar___` — das sind von UNS erzeugte
+      Werkstattblätter, die in den Gutachtenordner geraten sind.
+    anzahl: 1
+    regel: beim Einlesen aussortieren, nicht auswerten
+
+# ---------------------------------------------------------------------
+# Achse 1: Kopfform der Fahrzeugtabelle
+# ---------------------------------------------------------------------
+kopfform:
+  A_fahrzeugtyp:
+    name: Fahrzeugtyp | Betriebserlaubnis | kW | Reifen
+    anzahl: 888
+    anteil: 78 %
+    muster: '^(\s*)(Fahrzeugtyp)\s+(Betriebserlaubnis)\s+(kW)\s+(Reifen)'
+    spalten_aus_muster:
+      identitaet: gruppe 2
+      genehmigung: gruppe 3
+      leistung: gruppe 4
+      reifen: gruppe 5
+    kopfzeilen: 1
+    typisch_fuer: [ALCAR WHEELS, TÜV AUSTRIA, Dateinamen 366-*, 6xxxxxxx, 2012-ABE-PSA-*]
+  B_handelsbezeichnung:
+    name: Handelsbezeichnung | kW-Bereich | Reifen
+    anzahl: 206
+    anteil: 18 %
+    muster: '^(\s*)(Handelsbezeichnung)\s+(kW(?:[-\s]*Bereich)?-?)\s+(Reifen)'
+    spalten_aus_muster:
+      identitaet: gruppe 2
+      leistung: gruppe 3
+      reifen: gruppe 4
+    kopfzeilen: 3
+    weitere_kopfzeilen: ['Fahrzeug-Typ', 'ABE/EWG-Nr.', 'Hinweise']
+    falle: >
+      `kW-Bereich` bricht um: `kW-` in Zeile 1, `Bereich` in Zeile 2
+      unter `Fahrzeug-Typ`. Manche schreiben `kW Bereich` mit
+      Leerzeichen. Ein strenges Muster verliert 13 Gutachten, darunter
+      eines mit 71 Reifengrössen — und sie sehen aus wie eine eigene
+      Familie, die es nicht gibt.
+    typisch_fuer: [TÜV Rheinland, TZT Lambsheim, Dateinamen 55*, 09-*, 13-*]
+  C_motorleistung:
+    name: Motorleistung | Handelsbezeichnungen | zulässige Reifengrößen
+    anzahl: 11
+    anteil: 1 %
+    muster: '^(\s*)(Motorleistung)\s+(Handelsbezeichnungen)\s+(zulässige Reifengrößen)(\s+)(Auflagen)?'
+    spalten_aus_muster:
+      leistung: gruppe 2
+      handelsbezeichnung: gruppe 3
+      reifen: gruppe 4
+      auflagen: gruppe 6
+    kopfzeilen: 2
+    weitere_kopfzeilen: ['(kW)']
+    besonderheit: >
+      Die Fahrzeugtypen stehen NICHT in der Tabelle, sondern in einem
+      eigenen Block `Typ(en): / ABE / EG-Genehmigung(en):` darüber. Alle
+      Typen des Blocks gelten für alle Reifen der Tabelle.
+    typ_block:
+      beschreibung: >
+        Gemessen am 29.10. über alle 11 Gutachten: der Block steht in
+        ZWEI Formen — in `RZ-066314` in seitenbreiten ZELLEN über dem
+        Kopf, in `RA-001413` als freier TEXT NEBEN dem Rahmen, dessen
+        Zeilen TIEFER liegen als die Oberkante des Tabellenkopfes.
+      erkennung: >
+        An zwei gedruckten Marken, nicht an der Lage: die Zeile
+        `Typ(en):`, und dass jede Blockzeile eine Genehmigungsnummer
+        trägt. Die erste Zeile ohne eine beendet den Block.
+      falle: >
+        Die rechte Spalte des Blocks führt auch NATIONALE Nummern
+        (`L765`, `L766`). Sie sind Genehmigungen, keine zweite
+        Typspalte. Dieselbe Form hat der Bestand anderswo zum
+        Fahrzeugtyp gemacht: `L320`, `G363`, `G517`, `F772`.
+      wirkung: >
+        Vorher 0 Fahrzeugtypen aus 11 Gutachten mit 23 Tabellenseiten,
+        nachher 206 Paare. Der Bestand führt für diese Familie 6 Paare,
+        und alle 6 sind falsch (`W906`, `W907` — aus dem Fliesstext der
+        Handelsbezeichnung, nicht aus dem Block). FALLSTRICKE 6.61.
+    typisch_fuer: [Dateinamen RA-*, RZ-*]
+  unbestimmt:
+    anzahl: 28
+    regel: >
+      Keine der drei Kopfzeilen gefunden. Erst `rolle` prüfen: 27 davon
+      sind allgemeiner Teil oder reine ABE und haben RICHTIGERWEISE keine
+      Tabelle. Bleibt eines übrig, das Reifengrössen trägt, ist es eine
+      NEUE Kopfform — dann Abschnitt `neue_familie` unten.
+
+# ---------------------------------------------------------------------
+# Achse 2: Codeform — wie der Auflagenschlüssel aussieht
+# ---------------------------------------------------------------------
+codeform:
+  numerisch_klammer:
+    beispiel: '10B) Die mit „M+S" gekennzeichneten Reifen ...'
+    muster: '^\s*(\d{2,3}[A-Z]?)\)\s+[A-ZÄÖÜ]'
+    anzahl: 882
+    gehoert_zu_kopfform: [A_fahrzeugtyp, B_handelsbezeichnung]
+  numerisch_blank:
+    beispiel: '10B   Die  mindestens  erforderlichen ...'
+    muster: '^\s*(\d{2,3}[A-Z]?)\s{2,}[A-ZÄÖÜ][a-zäöü]'
+    anzahl: 9
+    hinweis: >
+      Dieselben Schlüssel wie `numerisch_klammer`, nur ohne Klammer —
+      das kommt von der verschobenen Schrift, die pdftotext anders
+      ausgibt. KEIN eigener Namensraum.
+  alpha_buchstabe_zahl:
+    beispiel: 'K1a Die Radabdeckung an Achse 1 ist durch Ausstellen ...'
+    muster: '^\s*([A-Z]\d{1,3}[a-z]?)\s+[A-ZÄÖÜ][a-zäöü]'
+    anzahl: 200
+    gehoert_zu_kopfform: [B_handelsbezeichnung]
+  alpha_klammer:
+    beispiel: 'A02) bis A10)'
+    muster: '^\s*([A-Z]{1,3}\d{1,3}[a-z]?)\)\s'
+    anzahl: 11
+    gehoert_zu_kopfform: [C_motorleistung]
+
+# ---------------------------------------------------------------------
+# Achse 3: Namensraum — was ein Schlüssel BEDEUTET
+# ---------------------------------------------------------------------
+namensraum:
+  grundsatz: >
+    Der Namensraum ist NICHT aus der Codeform ableitbar. `A10` gibt es
+    in zwei Räumen mit völlig verschiedener Bedeutung. Er wird aus der
+    Kopfform plus der Prüfstelle bestimmt und MUSS je Gutachten
+    festgehalten werden.
+  NUMERISCH:
+    codes: [10B, 11A, 24J, 247, 5ET, 76S]
+    umfang: 690 Schlüssel mit Wortlaut
+    kopfform: A_fahrzeugtyp
+  ALPHA_RHEINLAND:
+    codes: [A01, A12, K1a, K2b, T87, G01, M+S]
+    umfang: 270 Schlüssel mit Wortlaut
+    kopfform: B_handelsbezeichnung
+  ALPHA_RA:
+    codes: [A02, A93, A93a, T99, T103, GDX, K01, N255]
+    umfang: 23 Schlüssel mit Wortlaut
+    kopfform: C_motorleistung
+  bekannte_kollisionen:
+    - code: A10
+      ALPHA_RHEINLAND: nur feingliedrige Schneeketten zulässig
+      ALPHA_RA: Räder nur an der Innenseite mit Klebegewichten auswuchten
+    - code: A06
+      ALPHA_RHEINLAND: Mindesteinschraubtiefen der Radschrauben
+      ALPHA_RA: bei Ersatz-/Notrad die serienmässigen Befestigungsteile
+    - code: A07
+      ALPHA_RHEINLAND: nur die Befestigungsmittel aus der Tabelle
+      ALPHA_RA: Hinweis auf den vorgeschriebenen Reifendruck
+    - code: A11
+      ALPHA_RHEINLAND: nur feingliedrige Schneeketten
+      ALPHA_RA: auch zulässig an Fahrzeugen mit Hybridantrieb
+    - code: T98
+      ALPHA_RHEINLAND: Reifen (LI 98) nur bis zul. Achslast 1500 kg
+      ALPHA_RA: nur bis max. Achslast 1500 kg bei LI 98
+      hinweis: hier dieselbe Sache, anders formuliert — aber nicht verlassen darauf
+  im_bestand_falsch_geschnitten:
+    PSA_ALPHA:
+      befund: >
+        2 Gutachten. 92 Schlüssel mit ALPHA_RHEINLAND gemeinsam, 82
+        davon wortgleich, 8 blosse Formulierungsvarianten
+        (`Räder`/`Sonderräder`), 2 Varianten derselben Regel.
+      urteil: IST ALPHA_RHEINLAND — zusammenlegen
+    UNKNOWN:
+      befund: >
+        4 Gutachten. Mischt zwei Räume: `11B`, `11G` stimmen mit
+        NUMERISCH überein (32 von 57 wortgleich), `A01`, `A06` mit
+        ALPHA_RA (8 von 10 wortgleich).
+      urteil: je Gutachten auflösen, nicht als eigener Raum führen
+
+# ---------------------------------------------------------------------
+# Achse 4: Prüfstelle
+# ---------------------------------------------------------------------
+pruefstelle:
+  hinweis: >
+    Nur in 229 von 1.133 Gutachten im Text genannt. Als alleiniges
+    Merkmal untauglich, als Bestätigung nützlich — und für die Frage,
+    wessen Namensraum gilt, entscheidend, wenn Kopfform und Codeform
+    sich widersprechen.
+  erkennung:
+    TÜV Austria: 'T[ÜU]V\s*AUSTRIA'
+    TÜV Rheinland: 'T[ÜU]V\s*Rheinland'
+    TZT Lambsheim: 'TZT\s*Lambsheim'
+    TÜV SÜD: 'T[ÜU]V\s*S[ÜU]D'
+    DEKRA: '\bDEKRA\b'
+  gemessen:
+    nicht_genannt: 904
+    TÜV Rheinland: 175
+    TÜV Austria: 41
+    beide: 11
+    sonstige: 2
+
+# ---------------------------------------------------------------------
+# Eine neue Familie aufnehmen
+# ---------------------------------------------------------------------
+neue_familie:
+  wann: >
+    Ein Gutachten trägt Reifengrössen in einer Tabelle, aber keine der
+    drei Kopfzeilen trifft — UND es ist nach `rolle` weder allgemeiner
+    Teil noch reine ABE noch fremd.
+  schritte:
+    - 1: >
+        Seitenbild der Tabellenseite ansehen. Der Textauszug verliert die
+        Linien, die die Zugehörigkeit tragen; welcher Wert zu welcher
+        Zelle gehört, steht NUR im Bild.
+    - 2: >
+        Prüfen, ob es wirklich eine neue Form ist oder nur eine
+        umgebrochene Kopfzeile einer bekannten. Das war bei 13 von 41
+        Gutachten der Fall — sie sahen wie eine vierte Familie aus.
+    - 3: Kopfzeile als Muster aufnehmen, mit benannten Spaltengruppen.
+    - 4: >
+        Codeform bestimmen und PRÜFEN, ob ihre Schlüssel mit einem
+        bestehenden Namensraum kollidieren. Gleiche Schreibweise heisst
+        NICHT gleiche Bedeutung.
+    - 5: >
+        Teil 2 dieses Schemas je Angabe ergänzen: Ort, Vorkommen,
+        Schreibweise, Fallstricke.
+    - 6: >
+        An mindestens zwei Seitenbildern gegenprüfen, bevor die Regel
+        gilt.
+
+# =====================================================================
+#  UMBROCHENE KOPFZEILEN — gilt für ALLE Familien
+#
+#  Der häufigste Grund, eine Familie nicht zu erkennen, ist kein neues
+#  Format, sondern eine Überschrift, die über zwei Zeilen läuft. Die
+#  PDF-Textschicht gibt jede Zeile für sich aus; was im Bild EIN
+#  Spaltenkopf ist, sind im Text zwei Zeilen.
+#
+#  GEMESSEN über 1.133 Gutachten: 8 Schreibweisen in Familie A,
+#  8 in Familie B, 3 in Familie C. Alle sind unten aufgeführt; der
+#  Leser muss jede treffen.
+# =====================================================================
+
+umbrochene_kopfzeilen:
+  grundsatz: >
+    Ein Muster für eine Kopfzeile wird NIE auf den genauen Wortlaut
+    gebaut, sondern auf die Spaltennamen mit nachgiebigem Zwischenraum.
+    Jedes Wort, das umbrechen kann, wird im Muster als trennbar
+    behandelt.
+  warum_das_zaehlt: >
+    13 Gutachten galten als vierte Familie, weil `kW-Bereich` zwischen
+    die beiden Kopfzeilen umbrach. Eines davon trägt 71 Reifengrössen.
+    Ein Zeichen Unterschied im Muster, 95 Fahrzeugzeilen Verlust.
+
+  A_fahrzeugtyp:
+    gemessene_schreibweisen:
+      - 'Fahrzeugtyp Betriebserlaubnis | kW | Reifen | Auflagen zu Reifen | Auflagen   (13.963×)'
+      - 'Fahrzeugtyp | Betriebserlaubnis | kW | Reifen | Auflagen | zu Reifen | Auflagen   (351×)'
+      - 'Fahrzeugtyp Betriebserlaubnis | kW | Reifen | Auflagen zu Reifen Auflagen   (165×)'
+      - 'Fahrzeugtyp Betriebserlaubnis kW | Reifen | Auflagen zu Reifen | Auflagen   (56×)'
+      - 'Fahrzeugtyp Betriebserlaubnis | kW | Reifen | Auflagen   (11×)'
+      - 'Fahrzeugtyp Betriebserlaubnis | kW | Reifen | Auflagen zu ReifenAuflagen   (8×)'
+      - 'Fahrzeugtyp Betriebserlaubnis kW | Reifen | Radgröße | Radaus- Hinweise   (6×)'
+    umbrueche:
+      - was: '`Auflagen zu Reifen` bricht zwischen `Auflagen` und `zu Reifen`'
+        folge: die Spaltenkante verschiebt sich, das kW-Fenster wird falsch begrenzt
+      - was: '`Auflagen zu ReifenAuflagen` — zwei Spaltennamen ohne Trennzeichen'
+        folge: die letzte Spaltenkante ist aus dem Kopf nicht ablesbar
+    eigene_spalten_variante:
+      betrifft: 2 Gutachten (575125101, 575125170)
+      kopf: 'Fahrzeugtyp | Betriebserlaubnis | kW | Reifen | Radgröße | Radausführung | Hinweise'
+      am_seitenbild_geklaert: >
+        HIER STAND EINE FEHLDEUTUNG. Aus der Textschicht las ich
+        `205/65R15 ab  6 J X 15` als „diese Reifengrösse ab dieser
+        Felgenbreite" und nannte die verlorene „Felgenbindung" einen
+        offenen Punkt. Das Seitenbild (575125101, Seite 1) zeigt etwas
+        anderes: die Spalten liegen so nebeneinander, dass die
+        Textschicht zwei Zellen in eine Zeile legt.
+      spalten:
+        Radgröße: >
+          `6 J X 15` — dieselbe Angabe wie im Raddaten-Block oben, je
+          Zeile wiederholt. KEINE Bindung je Reifen.
+        Radausführung: >
+          `8125` — die Anlagennummer der Radausführung, kein
+          Auflagenschlüssel.
+        Hinweise: "`1); 2); 33)` — Verweise ins Hinweisverzeichnis."
+      die_echte_besonderheit: >
+        In der REIFEN-Zelle steht ein Gültigkeitsfenster auf die
+        Genehmigungsnummer: `205/65R15 ab e4*98/14*0032*04` und darunter
+        `205/60R15 nur bis e4*98/14*0032*03`. Dasselbe Fahrzeug darf je
+        nach Nachtragsstand seiner Betriebserlaubnis die eine Grösse
+        und die andere NICHT. Siehe `genehmigungsfenster` in Teil 3 —
+        das betrifft nicht zwei Gutachten, sondern 186.
+
+  B_handelsbezeichnung:
+    gemessene_schreibweisen:
+      - 'Handelsbezeichnung | kW-Bereich | Reifen | Reifenbezogene Auflagen und | Auflagen und   (1.089×)'
+      - 'Handelsbezeichnung | kW-Bereich | Reifen | Reifenbezogene Auflagen und Hin- | Auflagen und   (114×)'
+      - 'Handelsbezeichnung | kW Bereich | Reifen/ | Reifenbezogene Auflagen | Allgemeine   (12×)'
+      - 'Handelsbezeichnung | kW- | Reifen | Reifenbezogene | Auflagen und Hinweise   (7×)'
+      - 'Handelsbezeichnung | kW-Bereich Reifen | Reifenbezogene Auflagen und Hinweise   (6×)'
+      - 'Handelsbezeichnung kW-Bereich | Reifen | Reifenbezogene Auflagen und   (4×)'
+    umbrueche:
+      - was: '`kW-Bereich` bricht in `kW-` (Zeile 1) und `Bereich` (Zeile 2)'
+        folge: 13 Gutachten galten als unbekannte Familie
+        behoben: im Muster als `kW(?:[-\s]*Bereich)?-?`
+      - was: '`kW Bereich` mit Leerzeichen statt Bindestrich'
+        behoben: dasselbe Muster
+      - was: '`Hinweise` bricht in `Hin-` und `weise`'
+        folge: >
+          Die Folgezeile `weise` wurde zur DATENzeile. Sie steht in der
+          Auflagenspalte, nicht in der Identitätsspalte — deshalb blieb
+          es folgenlos. Im Muster für die Kopf-Folgezeilen trotzdem
+          aufgenommen.
+    zweisprachige_fassung:
+      betrifft: 6 Gutachten
+      kopfzeilen: 6 statt 3
+      aufbau: |
+        Handelsbezeichnung   kW-Bereich Reifen   Reifenbezogene Auflagen und Hinweise
+        Fahrzeug-Typ         Power range Tire size  Tire-referenced stipulations and notes
+        ABE/EWG-Nr.                                 Additional
+        Vehicle manufacturer/                       stipulations and
+        model name/ type/                           notes
+        approval number
+      folge: >
+        Ohne die englischen Zeilen wurden `Vehicle manufacturer/`,
+        `model name/ type/` und `approval number` zu Datenzeilen: der
+        erste Stapel bekam sie als Handelsbezeichnung. Statt Dutzender
+        Zeilen gaben die Gutachten zwei her.
+      behoben: >
+        Das Muster für die Kopf-Folgezeilen kennt jetzt die englischen
+        Namen. Siehe `KOPF_LAMB_ZEILE` in db/fahrzeugtabelle.py.
+
+  C_motorleistung:
+    gemessene_schreibweisen:
+      - 'Motorleistung | Handelsbezeichnungen zulässige Reifengrößen | Auflagen und Hinweise   (44×)'
+      - 'Motorleistung Handelsbezeichnungen zulässige Reifengrößen | Auflagen und Hinweise   (4×)'
+      - 'Motorleistung | Handelsbezeichnungen | zulässige Reifengrößen | Auflagen und Hinweise   (2×)'
+    umbrueche:
+      - was: 'die zweite Kopfzeile `(kW) | vorne und hinten, ggf. Auflagen`'
+        folge: >
+          Sie fehlt manchmal, und dann folgt direkt eine Datenzeile. Der
+          Leser darf NICHT blind zwei Kopfzeilen überspringen.
+
+  pruefregel: >
+    Wer ein Muster ändert, misst danach die Zahl der erkannten Gutachten
+    je Familie. Sie darf nur STEIGEN. Gemessen am 26.10.: A 888, B 206,
+    C 11, ohne Tabelle 27.
+
+# =====================================================================
+#  DOKUMENTE OHNE FAHRZEUGTABELLE — und wie sie zusammenhängen
+#
+#  27 Dateien tragen keine Tabelle. Sie sind trotzdem Teil des
+#  Gutachtens und tragen Angaben, die in den Anlagen NICHT stehen.
+#  Heute werden sie als `status != ok` abgelegt und nicht ausgewertet.
+# =====================================================================
+
+dokumente_ohne_tabelle:
+  bestand: 27
+  warum_sie_zaehlen: >
+    Der allgemeine Teil trägt die Raddaten, die Ausführungstabelle, die
+    allgemeinen Hinweise und die Prüfungen — und die gelten für ALLE
+    Anlagen desselben Gutachtens. Wer ihn verwirft, verliert sie.
+
+  allgemeiner_teil:
+    anzahl: 26
+    erkennung:
+      - keine der drei Kopfzeilen
+      - 'Raddaten-Block oder Ausführungstabelle vorhanden'
+      - 'höchstens drei Reifengrössen im ganzen Text'
+    traegt:
+      - Radgrösse, Einpresstiefe, Lochkreis, Zentrierart
+      - Ausführungstabelle mit Radlast, Abrollumfang, gültig ab Fertigdatum
+      - allgemeine Hinweise (TPMS, Nachziehen nach 50 km)
+      - Befestigungsteile und Anzugsmoment
+      - KBA-P Benennungsstelle
+    verknuepfung:
+      schluessel: >
+        Die Anlagen desselben Gutachtens teilen den STAMM des
+        Dateinamens: `64396100` ist der allgemeine Teil zu `64396545`,
+        `64396589`, `64396507` … — die ersten fünf Stellen sind gleich.
+      gemessene_staemme: [64396, 66364, 66365, 67884, 68764]
+      zweiter_beleg: >
+        Die Fussmarke `§22 <ABE>*<Nachtrag>` ist in allen Teilen
+        desselben Gutachtens dieselbe. Wo beide Wege zum selben Ergebnis
+        führen, ist die Zuordnung sicher; wo sie auseinandergehen, wird
+        gemeldet, nicht geraten.
+      heute: >
+        Die Spalte `document.bundle_key` ist dafür vorgesehen und zu
+        72 % (ALCAR) bzw. 75 % (W366) gefüllt, bei Lambsheim und RA/RZ
+        zu 0 %.
+    offen: >
+      Die Angaben des allgemeinen Teils werden heute NICHT auf seine
+      Anlagen übertragen. Jede Anlage trägt ihre eigenen Raddaten, aber
+      die allgemeinen Hinweise stehen nur im allgemeinen Teil — und der
+      ist nicht ausgewertet.
+
+  reine_abe:
+    anzahl: 1
+    erkennung: 'Text enthält `Verwendungsbereichsgutachten zu entnehmen`'
+    traegt:
+      - die ABE-Nummer selbst
+      - Impact-Prüfdaten (Radlast, Reifengrösse, Datum, Ort)
+      - Kennzeichnungsvorschriften
+    falle: >
+      Die Impact-Prüftabelle trägt Reifengrössen in der Form
+      `W1  5/108  45  785  215/45R20  11/2023  TZT Lambsheim`. Das ist
+      KEINE Freigabe, sondern die Prüfbedingung. Ein Leser, der die
+      Zeile nach Reifengrössen absucht, erfindet Freigaben.
+    verknuepfung: über die ABE-Nummer zu allen Gutachten, die sie nennen
+
+  fremd:
+    anzahl: 0
+    erkennung: siehe db/einlass.py
+    regel: >
+      Wird vor dem Einlesen ausgesondert, nicht als Gutachten geführt.
+
+# =====================================================================
+#  EINLASS — ist die Datei überhaupt ein Gutachten?
+#
+#  Im Bestand lag eine Datei, die WIR erzeugt haben: ein Werkstattblatt
+#  als PDF. Wer sie ausliest, extrahiert die eigene Ausgabe und nennt es
+#  Prüfung — ein Kreis, der sich selbst bestätigt und wie eine Quelle
+#  aussieht.
+#
+#  Gefunden wurde sie nur, weil der Leser in ihr keine Fahrzeugtabelle
+#  fand. Darauf ist kein Verlass: ein Werkstattblatt TRÄGT eine
+#  Fahrzeugzeile, eine Reifengrösse und eine Betriebserlaubnis — es
+#  sieht einem Gutachten ähnlicher als jede andere Datei.
+#
+#  Ausgeführt von `db/einlass.py`, VOR dem Einlesen.
+# =====================================================================
+
+einlass:
+  reihenfolge: [eigene_ausgabe, gutachten_merkmale, innere_stimmigkeit, rolle]
+
+  eigene_ausgabe:
+    regel: >
+      Trägt die Datei eine unserer Marken, wird sie ohne weitere Prüfung
+      abgewiesen. Eine eigene Ausgabe kann keine Quelle sein.
+    marken:
+      - muster: 'Eintragbar\s*[·|]\s*Auftragsblatt'
+        was: Kopfzeile des Werkstattblatts
+      - muster: '\beintragbar\.de\b'
+        was: unsere Netzadresse
+      - muster: 'Datenstand\s+\d{4}-\d{2}-\d{2}'
+        was: unsere Datenstandsmarke
+      - muster: 'Erfasst sind zurzeit die Räder von'
+        was: unser Einleitungstext
+    pflege: >
+      Wird die Ausgabe geändert, gehört die neue Marke HIER hinzu. Eine
+      Ausgabe ohne Marke ist von einer Quelle nicht zu unterscheiden.
+
+  gutachten_merkmale:
+    regel: >
+      Ein Gutachten nennt seine Rechtsgrundlage, seinen Prüfgegenstand
+      und seinen Hersteller oder Auftraggeber. Fehlen ALLE drei, ist es
+      keines. Fehlt eines, wird es angenommen und der Mangel vermerkt.
+    merkmale:
+      - 'Rechtsgrundlage: §22 oder §19 StVZO, oder die Fussmarke §22 <ABE>*<Nachtrag>'
+      - 'Prüfgegenstand: Prüfgegenstand, Teilegutachten, Sonderrad, Radtyp'
+      - 'Urheber: Hersteller, Auftraggeber, Fertiger'
+
+  innere_stimmigkeit:
+    regel: >
+      Nennt die Datei die ABE-Nummer zweimal — im Kopf und in der
+      Fussmarke —, müssen beide dieselbe sein.
+    gemessen: >
+      Über 1.132 Gutachten: 379 tragen beide Angaben, und in ALLEN 379
+      stimmen sie überein. Null Abweichungen. Eine Abweichung ist
+      deshalb ein Befund, kein Rauschen.
+    beispiel: 'Kopf „zur Erteilung eines Nachtrags zur ABE 53344" / Fuss „§22 53344*07"'
+
+  grenze:
+    was_es_nicht_kann: >
+      Eine FÄLSCHUNG erkennt dieser Schritt nicht. Wer ein echtes
+      Gutachten nachbaut und die Nummern stimmig setzt, kommt durch.
+      Dagegen hilft nur der Abgleich mit der Quelle beim Hersteller, und
+      den kann kein Skript leisten.
+    was_es_leistet: >
+      Nichts gelangt in den Bestand, von dem nicht feststeht, dass es
+      die Form eines Gutachtens hat und sich nicht selbst widerspricht.
+    naechster_schritt_offen: >
+      Ein Abgleich der ABE-Nummer gegen das KBA-Verzeichnis wäre der
+      erste echte Echtheitsnachweis. Noch nicht gebaut.
+
+# =====================================================================
+#  WIE EINE NICHT GEFÜHRTE ANGABE AUSGEGEBEN WIRD
+#
+#  Eine Angabe, die das Gutachten nicht macht, wird NICHT als leeres
+#  Feld ausgegeben. Ein leeres Feld liest sich als „wir wissen es
+#  nicht"; die Wahrheit ist „das Gutachten sagt dazu nichts", und das
+#  ist eine Angabe.
+# =====================================================================
+
+nicht_gefuehrt:
+  grundsatz: >
+    `vorkommen: nie` erzeugt im Blatt einen SATZ, kein leeres Feld. Die
+    Werkstatt erfährt damit, dass sie nicht weitersuchen muss — und wir
+    sagen nichts, was im Gutachten nicht steht.
+  unterscheidung:
+    nie: >
+      Diese Familie führt die Angabe nicht. Der Satz steht im Blatt, das
+      Feld bleibt in der Datenbank leer, und die Familie gehört NICHT in
+      den Nenner einer Kennzahl für diese Angabe.
+    meist_aber_hier_leer: >
+      Die Familie führt die Angabe, dieses Gutachten aber nicht. Ein
+      ANDERER Satz: „im Gutachten nicht angegeben" — und die Zeile zählt
+      sehr wohl in den Nenner.
+  wortlaut:
+    lastindex:
+      nie: Dieses Gutachten führt keine Tragfähigkeitsindizes.
+      leer: Tragfähigkeitsindex im Gutachten nicht angegeben.
+    geschwindigkeitsindex:
+      nie: Dieses Gutachten führt keine Geschwindigkeitsindizes.
+      leer: Geschwindigkeitsindex im Gutachten nicht angegeben.
+    nacharbeit:
+      nie: >
+        Dieses Gutachten beschreibt die Nacharbeit als Auflage, nicht als
+        Masstabelle — siehe die Auflagen zu dieser Zeile.
+      leer: Keine Nacharbeit erforderlich.
+    gueltig_ab_fertigdatum:
+      nie: Dieses Gutachten nennt kein Fertigungsdatum.
+      leer: Fertigungsdatum im Gutachten nicht angegeben.
+    benennungsstelle:
+      nie: Dieses Gutachten nennt keine Benennungsstelle.
+      leer: Benennungsstelle im Gutachten nicht angegeben.
+  regel_fuer_den_export: >
+    Der Wortlaut steht HIER, nicht im Blatt und nicht im Export. Wer ihn
+    ändert, ändert ihn an einer Stelle. Ein Feld ohne Eintrag in dieser
+    Liste wird bei `nie` NICHT ausgegeben — stillschweigend wegzulassen
+    ist besser als einen Satz zu erfinden.
+
+# =====================================================================
+#  DIE ABNAHME — JEDES DOKUMENT DURCH JEDE PRÜFUNG
+#
+#  Dieses Schema beschreibt, was in den Gutachten steht. Es kann nicht
+#  beschreiben, was darin steht und uns UNBEKANNT ist. Genau dort lagen
+#  bisher alle teuren Funde, und gefunden wurden sie durch Zufall: die
+#  Radgrössen-Spalte, weil ein Auszug bei Spalte 100 abgeschnitten war;
+#  die eigene Ausgabe im Quellordner, weil der Leser in ihr keine
+#  Tabelle fand.
+#
+#  `werkzeug/abnahme.py` macht daraus ein Verfahren. Es misst nicht nur
+#  das Gelesene, sondern den REST — und der Rest ist die einzige Stelle,
+#  an der sich Unbekanntes zeigen kann.
+# =====================================================================
+
+abnahme:
+  werkzeug: werkzeug/abnahme.py
+  befehle:
+    pruefen: "alle Dokumente eines Ordners, Bericht"
+    zeigen: "ein Dokument, alle ZEHN Prüfungen ausführlich"
+    lernen: "schreibt den Formenkatalog 04_abnahme.yaml aus dem Bestand"
+  schweren:
+    FEHLER: Ein Widerspruch. Etwas ist falsch.
+    FUND: >
+      Etwas, das dieses Schema nicht erklärt. NICHT falsch — unbekannt.
+      Jeder Fund gehört danach entweder ins Schema oder in die Liste der
+      offenen Punkte, aber nicht ins Schweigen.
+    HINWEIS: bekannt, benannt, offen.
+  pruefungen:
+    # Die Einstufung ist Prüfung 1 (Abschnitt `einstufung` weiter unten).
+    # Sie kam am 26.10. dazu; die Nummern hier waren seitdem um eins
+    # verschoben und sind am 29.10. richtiggestellt.
+    2_einlass:
+      frage: Ist es ein Gutachten — oder unsere eigene Ausgabe?
+      quelle: db/einlass.py
+    3_zuordnung:
+      frage: Familie bestimmbar, Rolle stimmig mit dem Befund?
+      meldet:
+        - Tabelle gelesen, aber keine Kopfform bestimmt
+        - zwei Kopfformen in einem Dokument
+        - als Anlage erkannt, aber keine Tabelle gelesen
+        - Blöcke gefunden, aber keine einzige Zeile daraus
+    4_kopfzone:
+      frage: Steht diese Kopfschreibweise im Katalog?
+      hinweis: >
+        Die Kopfzone ist Kopfzeile PLUS Fortsetzungen — Familie B
+        schreibt sie dreizeilig, sechs Gutachten zweisprachig auf sechs
+        Zeilen, die Radgrössen-Variante bricht `Radaus-/führung` um.
+      gemessen: 15 Kopfzonen über 1.132 Dateien (A 5, B 8, C 2)
+    5_wortschatz:
+      frage: Trägt der Kopf ein Wort, das die Familie nicht kennt?
+      grund: >
+        Eine neue SPALTE bringt fast immer ein neues Wort. Das ist das
+        Netz, das die Radgrössen-Variante gefangen hätte: lernt man den
+        Katalog ohne sie und prüft sie dann, meldet die Abnahme
+        `Radgröße, Radaus-, führung` als unbekannt. Nachgestellt und
+        belegt.
+    6_tabellenrest:
+      frage: >
+        Steht in der Reifenspalte eines Blocks eine Grösse, zu der keine
+        Zeile entstanden ist?
+      schranke: >
+        Nur die ERSTE Grösse ab `Reifenspalte - 6` zählt, genau wie beim
+        Leser. Über die ganze Zeilenbreite gesucht, meldete die Prüfung
+        14 Verluste, die keine waren: rechts in der Auflagenspalte
+        stehen Reifengrössen im WORTLAUT einer Auflage.
+      stand: >
+        27 Vorkommen in 11 Dokumenten bei der ersten Messung; nach zwei
+        Berichtigungen am Leser 5 in 3 Dokumenten; seit dem 26.10.
+        abends, mit den elf Seitenbildern, **0** (STAND 2j).
+    7_textrest:
+      frage: Stehen geordnete Daten AUSSERHALB jeder gelesenen Tabelle?
+      grund: >
+        Ein Leser, der eine ganze Tabelle nicht betritt, meldet keinen
+        Fehler — er schweigt, und der Bestand ist zu 100 % korrekt in
+        dem, was er zeigt. Diese Prüfung ist die einzige, die das sieht.
+      fund: >
+        Die Mischbereifungstabellen. 154 Gutachten, 3.408
+        Achspaarzeilen, alle in Familie B — siehe
+        `03_felder_familienabhaengig.yaml`, `mischbereifung`.
+    8_plausibel:
+      frage: Liegt ein Wert ausserhalb des physikalisch Möglichen?
+      grenzen:
+        kW: "15 bis 700"
+        Lastindex: "50 bis 130"
+        Reifenbreite: "125 bis 355"
+        Querschnitt: "20 bis 85"
+        Felgenzoll: "10 bis 24"
+      grund: >
+        Die Grenzen kommen aus der Sache, nicht aus dem Bestand — sonst
+        bestätigt die Prüfung den Fehler, den sie finden soll. Sie hat
+        zwei Spaltenfenster-Fehler aufgedeckt, die keine
+        Vergleichsmessung sah, weil beide Seiten dieselbe Quelle
+        falsch lasen (FALLSTRICKE 6.51).
+    9_stimmigkeit:
+      frage: ABE-Nummer im Kopf gegen die Fussmarke `§22 …*…`
+      quelle: db/einlass.py
+    10_nie_treue:
+      frage: >
+        Ist eine Angabe, die das Schema für diese Familie ausschliesst,
+        im Text doch belegt?
+      gemessen_am: >
+        TEXT, nicht am Bestand. Ein `nie`, das nur die 414 geladenen
+        Gutachten kennt, ist kein `nie` — drei Einträge sind daran
+        gefallen (siehe `02_felder_pflicht.yaml`, Kopf).
+  katalog:
+    datei: schema/04_abnahme.yaml
+    inhalt: Kopfzonen und Kopfwortschatz je Familie, gelernt aus dem Bestand
+    grenze: >
+      Gelernt wird aus dem Bestand. Ein Mangel, den ALLE 888 Dokumente
+      einer Familie teilen, steht damit als Normalform im Katalog. Die
+      Abnahme findet das ABWEICHENDE, nicht das Falsche. Gegen einen
+      einheitlichen Irrtum hilft nur das Seitenbild.
+  wenn_eine_neue_datei_kommt:
+    - "1. `abnahme.py zeigen <datei>` — neun Prüfungen, bevor etwas geladen wird."
+    - "2. Kein Befund: laden."
+    - >
+      3. [FUND] Kopfzone oder Wortschatz: entweder eine bekannte Familie
+      mit neuer Schreibweise — dann die Kopfzone in den Katalog — oder
+      eine neue Familie, dann `neue_familie` oben folgen.
+    - >
+      4. [FUND] Textrest: eine Struktur, die der Leser nicht betritt.
+      Erst ins Schema beschreiben, dann lesen.
+    - >
+      5. [FEHLER]: nicht laden, bis die Ursache benannt ist. Ein Fehler,
+      der mitgeladen wird, ist hinterher nicht mehr von den Daten zu
+      unterscheiden.
+  offene_funde:
+    tabellenrest_familie_b:
+      stand: GESCHLOSSEN am 26.10. — 0 Vorkommen. Der Eintrag bleibt als Beleg stehen.
+      stand_vorher: 5 Vorkommen in 3 Dokumenten
+      dokumente: ["09-TAAP-2257-CIN-BU-OA", "13-TAAP-1843-CIN-OA", "14-TARR-0275-CIN-4"]
+      form: >
+        Der Handelsname steht auf Zeile 1, der Fahrzeugtyp erst auf
+        Zeile 3 oder 4, und zwischen Typ und ABE-Nummer liegt eine LEERE
+        Zeile. Der Stapel ist an der ABE-Nummer verankert und liest die
+        Zeile darüber als Typ — dort steht nichts. Die Reifen auf Höhe
+        des Handelsnamens entstehen dadurch zu keiner Zeile.
+      warum_offen: >
+        Die Ankerregel zu ändern heisst, den Kern des Lambsheimer Lesers
+        zu ändern. Dieselbe Stelle hat schon einmal 30 Paare gekostet.
+        Fünf benannte Verluste sind besser als eine ungemessene
+        Umstellung — berichtigt wird mit dem Seitenbild in der Hand.
+
+# =====================================================================
+#  DIE EINSTUFUNG — die erste Frage, vor allem Lesen
+#
+#  Der Extraktor darf aus keinem Blatt etwas holen, dessen Bauart er
+#  nicht benannt hat. Sonst wendet er die Regeln einer Familie auf eine
+#  andere an — und genau das hat in Familie B 30 Paare gekostet
+#  (FALLSTRICKE 6.49).
+# =====================================================================
+
+einstufung:
+  werkzeug: "werkzeug/abnahme.py, Funktion `einstufen` — Prüfung 1"
+  ausgaenge:
+    familie: "bekannte Bauart, bekannte Regeln (A, B oder C)"
+    sonderfall: >
+      bekannte ABWEICHUNG, einzeln benannt und gemessen. Ein Sonderfall
+      wird NICHT ausgeschlossen: er wird gezählt und mit seinen eigenen
+      Regeln gelesen.
+    unbestimmt: >
+      nicht einzuordnen. NICHT laden. Auf die Liste, vor ein
+      menschliches Auge — und das Ergebnis ist entweder eine neue
+      Familie oder ein neuer Sonderfall.
+  warum_nicht_ausschliessen: >
+    Was ausgeschlossen wird, verschwindet aus jeder Kennzahl und damit
+    aus dem Blick. Genau so sind die 27 Dateien ohne Tabelle und die
+    eigene Ausgabe im Quellordner lange unbemerkt geblieben. Ein
+    Sonderfall ist eine BENANNTE Abweichung, kein Abfall.
+  gemessen_ueber_1132_dateien:
+    "familie:A_fahrzeugtyp": 886
+    "familie:B_handelsbezeichnung": 200
+    "familie:C_motorleistung": 11
+    "sonderfall:ohne_tabelle_allgemeiner_teil": 26
+    "sonderfall:B_zweisprachig": 6
+    "sonderfall:A_mit_radgroesse": 2
+    "sonderfall:ohne_tabelle_reine_abe": 1
+    unbestimmt: 0
+
+sonderfaelle:
+  A_mit_radgroesse:
+    anzahl: 2
+    dateien: ["575125101", "575125170"]
+    erkannt_an: "Kopfwörter `Radgröße` UND `Radaus-`"
+    was_anders_ist: >
+      Statt der beiden Auflagenspalten stehen `Radgröße`,
+      `Radausführung` und `Hinweise`. In der REIFEN-Zelle steht ein
+      Genehmigungsfenster (`205/65R15 ab e4*98/14*0032*04`).
+    regeln: "wie Familie A, zusätzlich `genehmigungsfenster` aus Teil 3"
+  B_zweisprachig:
+    anzahl: 6
+    erkannt_an: "Kopfwörter `Vehicle manufacturer/` oder `Power range`"
+    was_anders_ist: >
+      Der Kopf hat SECHS Zeilen statt drei: unter jeder deutschen
+      Überschrift steht die englische. Wer sie für Daten hält, bekommt
+      aus dem Gutachten zwei Fahrzeugzeilen.
+    regeln: wie Familie B; die englischen Zeilen gehören zum Kopf
+  ohne_tabelle_allgemeiner_teil:
+    anzahl: 26
+    erkannt_an: keine Fahrzeugtabelle und kein Verweis auf ein Verwendungsbereichsgutachten
+    was_anders_ist: >
+      Der allgemeine Teil einer mehrteiligen Unterlage. Die Tabelle
+      steht in den Anlagen; hier stehen Raddaten, Ausführungen,
+      Benennungsstelle und die allgemeinen Hinweise.
+    regeln: "siehe `dokumente_ohne_tabelle` weiter oben"
+  ohne_tabelle_reine_abe:
+    anzahl: 1
+    erkannt_an: "`Verwendungsbereichsgutachten zu entnehmen`"
+    regeln: "kein Fahrzeugteil; verweist auf ein anderes Dokument"
+
+  regel_fuer_einen_neuen_sonderfall: >
+    Kommt eine Datei als `unbestimmt` zurück, wird sie von Hand
+    angesehen und entweder einer Familie zugeschlagen (dann die
+    Kopfzone in `04_abnahme.yaml` lernen) oder als Sonderfall hier
+    eingetragen — mit Anzahl, Erkennungsmerkmal, dem was anders ist,
+    und den Regeln, die dafür gelten. Erst danach darf sie in den
+    Bestand.

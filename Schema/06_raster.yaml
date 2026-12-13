@@ -1,0 +1,141 @@
+# =====================================================================
+#  Teil 6 von 6: DAS GEZEICHNETE RASTER
+#
+#  Die Teile 1 bis 5 beschreiben, was im Gutachten STEHT, und sie
+#  mussten dabei eine Schwäche hinnehmen: `pdftotext -layout` liefert
+#  Buchstaben an Spalten, aber nicht die LINIEN des Gedruckten. Zwischen
+#  „Zellgrenze" und „Weissraum in der Zelle" steht im Text dasselbe —
+#  nichts. Daran hängen 171 Dokumente auf der Zweifelsliste und zwei
+#  Schalter im Leser (Teil 5).
+#
+#  Gemessen am 28.10.2026: die Linien SIND im PDF. Nicht als `lines`,
+#  sondern als sehr flache bzw. sehr schmale `rects`. Damit wird eine
+#  Zelle nicht mehr geraten, sondern von vier Strichen begrenzt.
+#
+#  Dieser Teil beschreibt deshalb nicht den TEXT, sondern die GEOMETRIE
+#  — und er ersetzt Teil 5 nicht, sondern beantwortet dessen Fragen.
+# =====================================================================
+
+zensus:
+  frage: Hat jede Seite mit einem Tabellenkopf ein gezeichnetes Raster?
+  werkzeug: Extractor/abdeckung.py
+  gemessen_am: 2026-10-29
+  vorrat: 1130
+  seiten_mit_tabellenkopf: 7273
+  davon_mit_raster: 7273
+  anteil: 100.00 %
+  ohne_raster: 0
+  dokumente_ohne_kopfseite: 26      # die allgemeinen Teile — richtig
+  je_familie:
+    A_fahrzeugtyp:        {dokumente: 887, kopfseiten: 5883, ohne_raster: 0}
+    B_handelsbezeichnung: {dokumente: 206, kopfseiten: 1227, ohne_raster: 0}
+    C_motorleistung:      {dokumente:  11, kopfseiten:   23, ohne_raster: 0}
+  gegenprobe: >
+    Die Aufteilung deckt sich mit der Einstufung der Abnahme: 885 + 2
+    (`A_mit_radgroesse`) = 887; 200 + 6 (`B_zweisprachig`) = 206; 11;
+    26. Zwei Werkzeuge, zwei Wege, dieselbe Aufteilung des Vorrats.
+  warnung: >
+    Ein Zensus beschreibt nur, was er betreten hat. Der erste
+    vollständige Lauf meldete 100 % von 7.133 Seiten und hatte SIEBEN
+    Dokumente nie angesehen — die mit der verschobenen Zeichentabelle,
+    weil zwei Werkzeuge desselben Ordners je eine eigene Fassung der
+    Entzifferung hatten und nur eine `(cid:43)` kannte. FALLSTRICKE
+    6.60. Zu jedem Zensus gehört die Frage, wer mit NULL dasteht.
+
+striche:
+  erkennung:
+    waagerecht: "rect mit height < 1.5 Punkt (gemessen: 0.72)"
+    senkrecht:  "rect mit width < 1.5 Punkt"
+    dazu: "echte `lines`, wo ein Erzeuger sie benutzt"
+  buendeln: >
+    Dieselbe Linie kommt als mehrere Segmente mit gleichem y. Werte,
+    die weniger als 1.5 Punkt auseinanderliegen, sind derselbe Strich.
+  zelle: >
+    Die vier Striche, die einen Punkt einschliessen — wobei ein Strich
+    nur zählt, wenn er den Punkt in seiner LÄNGE überdeckt. Sonst
+    gehörte ein Zeichen zu einem Rahmen, der ganz woanders liegt.
+
+zeilenmodell:
+  regel: >
+    JEDE ZELLE DER REIFENSPALTE IST EINE ZEILE. Was in den anderen
+    Spalten gilt, ist die Zelle, deren Höhenbereich den der Reifenzelle
+    ÜBERDECKT.
+  warum_keine_vermutung: >
+    Zwölf Zeilenmodelle sind vorher gescheitert (STAND 2b, 2c), alle
+    waren Vermutungen über den Aufbau. Dieses hier ist keine: die
+    Überdeckung steht als gezeichneter Rahmen im PDF.
+  damit_beantwortet:
+    LUECKE_TRENNT: >
+      Liegt ein Strich zwischen zwei Textzeilen? Dann sind es zwei
+      Zellen, sonst eine. 77 Zeilen der Zweifelsliste.
+    FENSTER_SCHNEIDET: >
+      Entfällt. Es gibt kein Spaltenfenster mehr; jedes Zeichen fällt
+      über sein x in genau eine Spalte. 157 Zeilen der Zweifelsliste.
+    sammelzelle: >
+      Eine Identitätszelle ohne inneren Strich neben mehreren
+      Reifenzeilen gilt für sie alle (Teil 2, `fahrzeugtyp`,
+      FALLSTRICKE 6.29). 959 Paare in 115 Dokumenten, dreizehn davon am
+      Seitenbild geprüft und dreizehn bestätigt.
+  grenze: >
+    Das Raster sagt, WO etwas steht — nicht, was es bedeutet. Und es
+    nimmt dem Block nicht seine Feinheit: in `366-0028-16` S. 3 wechselt
+    die kW-Spalte INNERHALB eines Blocks (`91` über zwei Reifenzeilen,
+    `145` über die dritte). Eine Regel „was oben im Block steht, gilt
+    für den ganzen Block" hätte 91 kW an ein 145-kW-Fahrzeug gegeben.
+    Die Überdeckung trifft es, der Block nicht.
+
+spaltenzuordnung:
+  regel: >
+    Die Rolle einer Spalte kommt aus dem Text ihrer KOPFZELLE. Die
+    Reihenfolge der Prüfung ist die eigentliche Regel, weil mehrere
+    Spaltennamen dasselbe Wort enthalten.
+  reihenfolge: [auflagen_reifen, radgroesse, leistung, genehmigung, identitaet, reifen, auflagen]
+  falle: >
+    `Reifenbezogene Auflagen und Hinweise` ist NICHT die Reifenspalte,
+    `Auflagen zu Reifen` NICHT die Auflagenspalte. Stand `reifen` oben,
+    gab Familie B vier Zeilen je Seite statt der ganzen Seite.
+  zwei_reifenspalten: >
+    Keine oder zwei Reifenspalten heisst: nicht raten, melden. Die
+    Tabelle wird NICHT gelesen (vgl. `einstufung`, FALLSTRICKE 6.56).
+    Über 426 Dokumente: 2 Tabellen.
+
+identitaetszelle:
+  A_fahrzeugtyp: >
+    Die Tabelle hat eine EIGENE Genehmigungsspalte; die Identitätszelle
+    trägt daher nur Fahrzeugtypen, und zwar ALLE ihre Zeilen. `JC` über
+    `JC-HME` sind zwei Typen, und beide gelten für jede Reifenzeile der
+    Zelle. Nur die letzte Zeile zu nehmen verliert den ersten Typ —
+    genau die falsche Verneinung, die behoben werden soll.
+  B_handelsbezeichnung: >
+    Handelsbezeichnung, Fahrzeug-Typ und ABE-Nummern stehen
+    UNTEREINANDER. Der Typ ist die letzte Zeile VOR der ersten
+    ABE-Nummer — nicht die letzte überhaupt: unter dem ABE-Block steht
+    oft eine Fortsetzung des Handelsnamens
+    (`Kia cee'd / ED / e4*… / e4*… / - pro_cee'd /-SW`). Mit „letzte
+    Zeile" wurde `- pro_cee'd /-SW` zum Fahrzeugtyp und `ED` fiel aus.
+  C_motorleistung: >
+    Die Identitätsspalte trägt nur den Handelsnamen. Die Typen stehen
+    im Block `Typ(en):` — siehe `01_erkennung.yaml`, `typ_block`.
+
+messung_gegen_den_bestand:
+  werkzeuge: [Extractor/vergleich.py, Extractor/unterschiede.py]
+  stand: 2026-10-29
+  dokumente: 426
+  paare: {raster: 18623, bestand: 16813, gemeinsam: 16265}
+  kw: {gleich: "93.3 %", nur_bestand: 0, widerspruch: 47}
+  unterschiede:
+    nur_raster:
+      typ_neu: 1438
+      sammelzelle: 959
+    nur_bestand:
+      anhang: 480        # `4F`/`4F1` — kein Urteil, das sagt das Blatt
+      fehlt: 58          # geprüft: KEIN Leseverlust, siehe unten
+      schreibweise: 10
+  fehlt_aufgeloest:
+    genehmigungsspalte: 15   # L320, G363, G517, F772 — vom Bestand zum Typ gemacht
+    auflagenschluessel: 2    # 77E, SB7
+    teil_eines_namens: 10    # GY in GG/GY
+    nicht_im_dokument: 31    # C3 (0× im Text), Z18XE, W906/W907, ZE1HE(S)(EU
+  folge: >
+    `kW nur im Bestand = 0` über 16.265 gemeinsame Paare: das Raster
+    verliert keine einzige Leistungsangabe, die der Bestand führt.

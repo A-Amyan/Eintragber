@@ -1,0 +1,82 @@
+{
+  "decisions": [
+    {
+      "kind": "native_line",
+      "review_state": "field_bound",
+      "items": 6663
+    },
+    {
+      "kind": "native_line",
+      "review_state": "layout_recorded",
+      "items": 63
+    },
+    {
+      "kind": "native_line",
+      "review_state": "open",
+      "items": 1286
+    },
+    {
+      "kind": "native_line",
+      "review_state": "partially_bound",
+      "items": 14
+    },
+    {
+      "kind": "ocr_line",
+      "review_state": "fragment_context_bound",
+      "items": 36
+    },
+    {
+      "kind": "ocr_line",
+      "review_state": "visual_mark",
+      "items": 1
+    },
+    {
+      "kind": "ocr_line",
+      "review_state": "visually_read",
+      "items": 131
+    },
+    {
+      "kind": "table_cell",
+      "review_state": "field_bound",
+      "items": 5960
+    },
+    {
+      "kind": "table_cell",
+      "review_state": "header_bound",
+      "items": 219
+    },
+    {
+      "kind": "table_cell",
+      "review_state": "layout_recorded",
+      "items": 116
+    }
+  ],
+  "cell_scopes": {
+    "application_annex_index_row_only": 3012,
+    "fastener_row_with_printed_selector": 23,
+    "illustrated_coverage_not_vehicle_assignment": 46,
+    "layout": 83,
+    "listed_supporting_document_only": 181,
+    "report_form_value_only": 64,
+    "report_reference_chart_only": 87,
+    "table_header": 62,
+    "wheel_variant_row": 2531,
+    "worked_example_chart_only": 165,
+    "worked_example_only": 41
+  },
+  "ocr_groups": 80,
+  "evidence_links": 25008,
+  "integrity_check": "ok",
+  "foreign_key_violations": 0,
+  "condition_paragraphs": 501,
+  "explicit_condition_row_references": 3427,
+  "conditions_with_physical_row_references": 326,
+  "source_catalog_sha256": "e00ac5517a69c2b76b3670a96681daedc45fcaa8d27c17c7a3625c7cde22215a",
+  "residual_reason_categories": {
+    "adjacent_context_required": 309,
+    "condition_scope_unverified": 52,
+    "isolated_fragment": 58,
+    "partial_table_line": 13,
+    "unassigned_text": 868
+  }
+}

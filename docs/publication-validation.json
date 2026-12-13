@@ -1,0 +1,76 @@
+{
+  "status": "passed",
+  "mode": "isolated local package and ephemeral loopback HTTP",
+  "checks": [
+    {
+      "id": "python_syntax",
+      "result": "passed",
+      "details": 140
+    },
+    {
+      "id": "runtime_isolation",
+      "result": "passed",
+      "details": "Wheel-only modules resolve inside the package; no mixed demo or component catalogues."
+    },
+    {
+      "id": "wheel_observation_helpers_import",
+      "result": "passed",
+      "details": 7
+    },
+    {
+      "id": "immutable_inputs",
+      "result": "passed",
+      "details": 8
+    },
+    {
+      "id": "wheel_dataset_scope",
+      "result": "passed",
+      "details": {
+        "documents": 54,
+        "pages": 422,
+        "applications": 2088
+      }
+    },
+    {
+      "id": "field_k_search",
+      "result": "passed",
+      "details": "The documented national approval L765 returns source-backed Mercedes results."
+    },
+    {
+      "id": "deep_link_restores_four_selectors",
+      "result": "passed",
+      "details": {
+        "marke": "AUDI",
+        "modell": "A4, AUDI S4",
+        "rad": "cec8618dd973ec66c66cfc81626e7f57cbfffd1ee6724bd933de1172a9bbad02",
+        "fall": "00096b7f0a3f830644f867079459629f875d41e6712d758a61f5d4aae24ff7aa"
+      }
+    },
+    {
+      "id": "signed_full_page_highlight",
+      "result": "passed",
+      "details": "Signed source page works; removing the proof token returns 404."
+    },
+    {
+      "id": "no_pdf_database_or_other_category_endpoints",
+      "result": "passed",
+      "details": 7
+    },
+    {
+      "id": "static_assets",
+      "result": "passed",
+      "details": 4
+    },
+    {
+      "id": "private_asset_restore_guards",
+      "result": "passed",
+      "details": "Traversal refused; hashes verified; local changes preserved; auth stripped on cross-host redirect."
+    },
+    {
+      "id": "english_documentation",
+      "result": "passed",
+      "details": 16
+    }
+  ],
+  "production_deployed": false
+}

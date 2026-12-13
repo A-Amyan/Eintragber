@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "resolved_worksheets": 176,
+  "evidence_records_checked": 4487,
+  "manufacturer_boundary_gold_cases": 14,
+  "worksheets": 363,
+  "unresolved_with_reason": 187,
+  "ql_qle_two_page_gold_cases": 2,
+  "cmax_kuga_gold_cases": 12,
+  "source_issues_with_visible_reasons": 20,
+  "conditions_with_source_screening": 5910,
+  "same_pdf_and_related_part_links": 9812,
+  "unchanged_pdf_hashes": 54,
+  "live_worksheets_checked": 6
+}

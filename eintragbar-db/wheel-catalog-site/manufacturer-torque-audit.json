@@ -1,0 +1,22 @@
+{
+  "reviewed_applications": 62,
+  "oem_referrals": 24,
+  "conflicting_applications": 38,
+  "results": {
+    "gutachten_conflict_remains": 38,
+    "oem_specification_conditional": 24
+  },
+  "numeric_pdf_pages_visually_checked": [
+    "sonata-ef:90",
+    "mazda3-bl:451",
+    "mazda3-bm:482",
+    "cx5-ke:437",
+    "cx5-kf:551"
+  ],
+  "mirror_text_evidence_image_review_pending": [
+    "audi-a4",
+    "audi-a6",
+    "vw-b5"
+  ],
+  "method": "OEM values remain separate from report values. All 38 report conflicts remain open. VIN/hardware matching is required."
+}

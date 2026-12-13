@@ -1,0 +1,53 @@
+{
+  "visually_reviewed": {
+    "diagram_annotation_fragment": 5,
+    "diagram_label": 27,
+    "diagram_stroke": 20,
+    "handwriting_partial": 1,
+    "handwriting_unreadable": 3,
+    "logo_fragment": 122,
+    "logo_text": 423
+  },
+  "application_scope": [
+    {
+      "field": "mounting_axle",
+      "state": "awd_mixed_tire_rule_axis_open",
+      "records": 137
+    },
+    {
+      "field": "mounting_axle",
+      "state": "axis_not_specified",
+      "records": 1344
+    },
+    {
+      "field": "mounting_axle",
+      "state": "paired_table_size_absent_axis_open",
+      "records": 8
+    },
+    {
+      "field": "mounting_axle",
+      "state": "vehicle_brake_exclusion_axis_open",
+      "records": 26
+    },
+    {
+      "field": "mounting_torque",
+      "state": "conflicting_printed_type_values",
+      "records": 38
+    },
+    {
+      "field": "mounting_torque",
+      "state": "manufacturer_torque_required",
+      "records": 24
+    },
+    {
+      "field": "mounting_torque",
+      "state": "type_specific_values_row_open",
+      "records": 83
+    }
+  ],
+  "unique_type_torque_cases": 83,
+  "application_evidence_links": 13154,
+  "original_pdfs_rehashed": 51,
+  "integrity_check": "ok",
+  "foreign_key_violations": 0
+}

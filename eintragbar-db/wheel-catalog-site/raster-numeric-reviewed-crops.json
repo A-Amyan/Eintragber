@@ -1,0 +1,82 @@
+[
+  [
+    "b3f274100ae61498fcdd483d468b90b01ba429100d187f16938fab45d514ac5b",
+    "906",
+    "A grid rule was read as an initial digit. The printed vehicle-type selector is 906."
+  ],
+  [
+    "34b7f7dc96ea6a5cd5164eefa1403d6c67c6500b7f01eab3c3de9cd6646f1443",
+    "210",
+    "The crop edge and chart rule obscured the printed zero. The reference chart shows 210."
+  ],
+  [
+    "3cd1090b7539fee3bfc6d7dc30ffa5a1e375539a998de3b2429aa907161cc84e",
+    "48",
+    "The printed offset is 48. The raster reading 28 misread the first digit."
+  ],
+  [
+    "d56416cb21bc4c7370e02028966f16a2a49465a2348f7a6ebdd90b7d157c093e",
+    "40",
+    "The printed offset is 40. The raster reading 20 misread the first digit."
+  ],
+  [
+    "38c55863c992bb939877821d81d1f6b8999665cc8b1a8fc3ad6608e696bb215d",
+    "71,6",
+    "The printed value contains a decimal comma."
+  ],
+  [
+    "2754a5611db5d861bc1f19f1b0c49e21bab7574896c1f0b664ca64e3341fd7df",
+    "48",
+    "The printed offset is 48. The raster reading 28 misread the first digit."
+  ],
+  [
+    "e587e40e971fa5cd4e638c6fa04bdf277c7e5b3fc1d7de269ed3c6848d95ce8d",
+    "46",
+    "The printed offset is 46. The raster reading 26 misread the first digit."
+  ],
+  [
+    "bc8d6efca3f7a4283c48bb72da65b1f68a192b2dcb7e875cdc82dce7ab810a2f",
+    "71,6",
+    "The printed value contains a decimal comma."
+  ],
+  [
+    "4fd2780d98e4e3c258f2a8cae61d2a44f4a30e6d895e8e617f5be1f7317a5045",
+    "1200/",
+    "The printed reference-chart entry ends in a slash and is overlaid by a guide arrow."
+  ],
+  [
+    "1dffd392344d99bf3516d44cef82b6861e58917dafba124c12ba3c50d807e2a0",
+    "104",
+    "The printed power range is 68 - 104. The native word geometry omitted the leading 1."
+  ],
+  [
+    "65fe2ee2065b3c4be4c270fffd7cb302955286b9efae2d4a3b7e7f39c8fee279",
+    "245",
+    "The source shows 245. The native comparison window cut off the first digit."
+  ],
+  [
+    "f6ebc9fa2b2fc9507a12bcaa9091970b03fecd015d916e205b5c5bbffa613811",
+    "937",
+    "The table rule to the left is separate from the printed number 937."
+  ],
+  [
+    "26dce9a3e067191161ef5cda421cb59ed8e64e2d0bf8d0495a116ab4700d6313",
+    "141",
+    "The table rule to the left is separate from the printed number 141."
+  ],
+  [
+    "915739022262c105a09648db06e2ad15dc57c8ee413fab464020cc4fc3589192",
+    "100",
+    "The bodywork table prints x = 100. The native word boundary clipped the leading 1."
+  ],
+  [
+    "c080d6c7373d74336ee2096245c2edbdbe36a7de7130cea9236daff1c3fb251c",
+    "150",
+    "The bodywork table prints x = 150. The native word boundary clipped the leading 1."
+  ],
+  [
+    "a4835fb2becf71022cf28636e68dfcc16b5fdfcbf6f2ef7cd3ec320ed1445d82",
+    "120",
+    "The printed power range begins at 120. The OCR merged the grid rule with the number."
+  ]
+]

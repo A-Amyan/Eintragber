@@ -1,0 +1,610 @@
+# =====================================================================
+#  Teil 3 von 3: FAMILIENABHÄNGIGE UND GELEGENTLICHE ANGABEN
+#
+#  Hier steht, was NICHT jede Familie führt. Der Wert `nie` ist eine
+#  Aussage über das Gutachten, nicht über den Leser: wo er steht, ist
+#  0 % das richtige Ergebnis, und eine Deckungszahl, die diese Familie
+#  im Nenner führt, misst das Falsche.
+#
+#  `kunde: nein` heisst: wird erfasst, aber nicht auf dem
+#  Werkstattblatt gezeigt. Erfasst wird trotzdem — damit eine spätere
+#  Verwendung kein erneutes Auslesen der Gutachten braucht.
+# =====================================================================
+
+lastindex:
+  bedeutung: Tragfähigkeitsindex des Reifens (LI 50 bis 130).
+  ziel: vehicle_row.load_index
+  kunde: ja
+  je_familie:
+    A_fahrzeugtyp:
+      ort: unmittelbar hinter der Reifengrösse in derselben Spalte
+      vorkommen: meist
+      gemessen: 89 % der Quellzeilen
+      schreibweise:
+        - "215/50R17 91"
+        - "mit Geschwindigkeitsindex: 225/35R18 87W"
+      fallstricke:
+        - >
+          Zwei Spalten weiter stehen die Auflagenschlüssel in derselben
+          Form (11A, 247, 684). Zwei Schranken nötig: höchstens zwei
+          Leerzeichen Abstand UND Wert zwischen 50 und 130.
+        - >
+          Im Bestand steckt er in 386 Zeilen IM Reifenfeld
+          (tire_size = '215/60R17 96', load_index leer), und in 46
+          Zeilen ist er ein Auflagenschlüssel (11 statt 91).
+    B_handelsbezeichnung:
+      ort: "unmittelbar hinter der Reifengrösse — aber nur in zwei Gutachten"
+      vorkommen: selten
+      beleg: >
+        14 Zeilen in 2 von 206 Gutachten, über alle 1.132 Dateien
+        gemessen: 09-TAAP-0606-CIN-AB_1K-OA und 10-TAAP-2200-CIN-AB-2.
+        Dort steht `235/30ZR20 88Y`, `245/30R20 90Y` — also die volle
+        Schreibweise der Familie A in einer Lambsheimer Tabelle.
+      fallstricke:
+        - >
+          FRÜHER STAND HIER `nie`, mit dem Beleg „0 von 6.246
+          Quellzeilen". Diese 6.246 waren die Zeilen der 414 GELADENEN
+          Gutachten; die beiden Ausnahmen liegen ausserhalb. Ein `nie`,
+          das nur am geladenen Teil gemessen ist, ist kein `nie`.
+      regel: >
+        Diese Familie gehört in den Nenner — mit der Erwartung, dass das
+        Feld fast immer leer ist. Leer heisst hier NICHT „die Familie
+        führt es nicht", sondern „dieses Gutachten führt es nicht".
+    C_motorleistung:
+      ort: "—"
+      vorkommen: nie
+      beleg: 0 von 57 Quellzeilen
+
+geschwindigkeitsindex:
+  bedeutung: Geschwindigkeitssymbol des Reifens (W, Y, ZR).
+  ziel: noch kein Feld — wird gelesen, aber nicht abgelegt
+  kunde: ja
+  offen: true
+  je_familie:
+    A_fahrzeugtyp:
+      ort: "als Buchstabe am Lastindex (`225/35R18 87W`)"
+      vorkommen: meist
+    B_handelsbezeichnung:
+      ort: "am Lastindex — in denselben 2 Gutachten wie dieser"
+      vorkommen: selten
+      beleg: "14 Zeilen in 2 von 206 Gutachten (`235/30ZR20 88Y`)"
+    C_motorleistung: {ort: "—", vorkommen: nie, beleg: "0 von 416 Quellzeilen"}
+
+nacharbeit:
+  bedeutung: >
+    Welche Karosseriearbeit nötig ist, damit die Kombination zulässig
+    wird — Radlaufkante ausstellen, aufweiten, Verbreiterung.
+  ziel: rework_profile ODER row_code + code_definition
+  kunde: ja
+  je_familie:
+    A_fahrzeugtyp:
+      ort: >
+        Eigene Blöcke `Nacharbeitsprofile Fahrzeug` hinter den Tabellen,
+        je Fahrzeug mit Hersteller / Fahrzeugtyp / Genehm.Nr. /
+        Handelsbez. / Variante(n), darunter die Tabellen
+        `Nacharbeit Radhausausschnittkantenbereich` und
+        `Aufweiten Radhausausschnittkantenbereich`
+      vorkommen: meist
+      gemessen: 58 % der Gutachten
+      spalten: [Auflagen, "von [mm]", "bis [mm]", Achse]
+      schreibweise:
+        - "Masse als x = 320 / y = 230"
+        - "Achse als VA oder HA"
+    B_handelsbezeichnung:
+      ort: NUR als Auflagenschlüssel, Wortlaut im Verzeichnis
+      vorkommen: nie
+      beleg: >
+        0 % der Gutachten haben einen Nacharbeitsblock. Stattdessen
+        tragen 6.020 von 6.280 Fahrzeugzeilen Codes wie `K1a`, deren
+        Wortlaut die Arbeit beschreibt: 5.754 Zeilen hängen an der
+        Definition „Die Radabdeckung an Achse 2 ist durch Ausstellen der
+        Heckschürze und des Kotflügels ...".
+      regel: >
+        Hier ist `rework_profile = 0` RICHTIG. Die Angabe steht in
+        code_definition, Kategorie bodywork_modification.
+    C_motorleistung:
+      ort: als Auflagenschlüssel
+      vorkommen: nie
+
+radlast:
+  bedeutung: Die zulässige bzw. geprüfte Radlast in kg.
+  ziel: wheel_variant.wheel_load_kg
+  kunde: nein
+  verwendung: >
+    Noch nicht auf dem Blatt. Nötig, sobald die Achslast des Fahrzeugs
+    gegen die Radlast geprüft werden soll — eine Frage, die bei
+    Nutzfahrzeugen und schweren SUV regelmässig auftritt.
+  je_familie:
+    A_fahrzeugtyp:
+      ort: "Ausführungstabelle, Spalte `zul. Rad-last in kg`"
+      vorkommen: immer
+      fallstricke:
+        - >
+          Die Spalte steht ganz rechts, hinter `Zentrierringwerkstoff`,
+          und die Überschrift bricht über vier Zeilen um. Wer die
+          Tabelle an einer schmalen Stelle ansieht, hält die Angabe für
+          nicht vorhanden — mir beim Aufstellen dieses Schemas passiert;
+          `schema_pruefen.py` hat es gemeldet (FALLSTRICKE 6.46).
+    B_handelsbezeichnung:
+      ort: "Ausführungstabelle, Spalte `Rad-last (kg)`"
+      vorkommen: immer
+    C_motorleistung:
+      ort: "Raddaten, Zeile `geprüfte Radlast: *) 1250 kg`"
+      vorkommen: immer
+      fallstricke:
+        - >
+          Die Fussnote `*)` sagt: „Die zulässige Radlast kann je nach
+          Reifengrösse vom angegebenen Wert abweichen." Der Wert ist
+          also eine Prüfangabe, keine Freigabe. Er gehört MIT der
+          Fussnote abgelegt.
+
+abrollumfang:
+  bedeutung: Reifenabrollumfang in mm — Grundlage der Tachoprüfung.
+  ziel: wheel_variant.rolling_circumference_mm
+  kunde: nein
+  je_familie:
+    A_fahrzeugtyp:
+      ort: "Ausführungstabelle, Spalte `zul. Abroll umf. in mm`"
+      vorkommen: immer
+    B_handelsbezeichnung:
+      ort: "Ausführungstabelle, Spalte `Abrollumfang (mm)`"
+      vorkommen: immer
+    C_motorleistung:
+      ort: "Raddaten, `Reifenabrollumfang: 2115 mm`"
+      vorkommen: immer
+
+gueltig_ab_fertigdatum:
+  bedeutung: >
+    Ab welchem Fertigungsdatum des Rades die Ausführung gilt. Eine
+    Freigabe, die für ein älteres Rad NICHT gilt.
+  ziel: wheel_variant.valid_from
+  kunde: ja
+  je_familie:
+    A_fahrzeugtyp:
+      ort: "Ausführungstabelle, letzte Spalte `gültig ab Fertigdatum`"
+      vorkommen: immer
+      schreibweise:
+        - "Monat/Jahr zweistellig: 08/20, 01/16"
+    B_handelsbezeichnung:
+      ort: "—"
+      vorkommen: nie
+    C_motorleistung:
+      ort: "—"
+      vorkommen: nie
+
+zentrierring:
+  bedeutung: Kennzeichnung und Werkstoff des Zentrierrings.
+  ziel: wheel_variant.centring_ring, centre_bore_mm
+  kunde: ja
+  je_familie:
+    A_fahrzeugtyp:
+      ort: "Ausführungstabelle: `Kennzeichnung Zentrierring`, `Mittenloch in mm`, `Zentrierringwerkstoff`"
+      vorkommen: immer
+      schreibweise:
+        - "Ø 64.1/Ø 71.6 — Mittenloch / Aussendurchmesser"
+    B_handelsbezeichnung:
+      ort: "Ausführungstabelle, zusammen mit Lochkreis: `5/112/57,1` plus `Ø66,6x57,1`"
+      vorkommen: immer
+    C_motorleistung:
+      ort: "Raddaten, eigene Zeilen `Mittenlochdurchmesser:` und `Zentrierring:`"
+      vorkommen: immer
+      schreibweise:
+        - "`ohne Ring` ist ein gültiger Wert"
+        - "keine Lücke"
+
+montageposition:
+  bedeutung: An welcher Achse das Rad zulässig ist.
+  ziel: noch kein Feld
+  kunde: ja
+  offen: true
+  je_familie:
+    A_fahrzeugtyp:
+      ort: als Auflagenschlüssel und im Auflagentext
+      vorkommen: meist
+    B_handelsbezeichnung:
+      ort: als Auflagenschlüssel
+      vorkommen: meist
+    C_motorleistung:
+      ort: "Raddaten, `Montageposition: Vorder-und Hinterachse`, und Spalte `Achse` der Radbefestigung"
+      vorkommen: immer
+
+mischbereifung:
+  bedeutung: >
+    Welche Grösse vorn und welche hinten gefahren werden darf, wenn sie
+    verschieden sind.
+  ziel: "noch kein Feld — die Paartabelle wird NICHT gelesen"
+  kunde: ja
+  offen: true
+  gefunden_durch: "werkzeug/abnahme.py, Prüfung 6 (Textrest)"
+  zwei_formen:
+    tabelle_familie_B: "`Nr. 1  <vorn>  <hinten>` — 154 Dokumente, 3.408 Zeilen"
+    vertikal_familie_A: "`Vorderachse: <x>` / `Hinterachse: <y>` — 418 Dokumente, 2.826 Paare"
+    ueberschneidung: "0 Dokumente tragen beide Formen"
+  je_familie:
+    A_fahrzeugtyp:
+      ort: >
+        VERTIKAL im Auflagen- oder Hinweisteil, nicht als Tabelle:
+        `Vorderachse:  225/45R17` und darunter
+        `Hinterachse:  245/40R17`, je Paar zwei Zeilen.
+      vorkommen: meist
+      beleg: >
+        418 von 888 Gutachten, 2.826 Paare, über alle 1.132 Dateien
+        gemessen.
+      fallstricke:
+        - >
+          HIER STAND ZWEIMAL ETWAS FALSCHES. Zuerst `meist` ohne
+          Messung; dann `nie` mit dem Beleg „0 von 888" — und dieser
+          Beleg war am `Nr. 1 …`-Muster der Familie B gemessen, das
+          diese Familie nicht benutzt. Gemessen wurde also mein
+          Muster, nicht das Gutachten. Aufgefallen ist es erst beim
+          Testen der Kombinationsseite: sie zeigt für den Mercedes
+          W204 eine Paarung, die mein Schema für unmöglich erklärte.
+        - >
+          Die beiden Formen schliessen einander AUS: kein einziges
+          Dokument trägt beide. Wer eine Form sucht, muss die andere
+          mitsuchen, sonst meldet er für die halbe Welt `nie`.
+        - >
+          `57F` ist der Schlüssel, der die Hinterachsgrösse begründet:
+          „Die Verwendung der angegebenen Reifengrösse ist auf dieser
+          Radgrösse nur an der HINTERACHSE zulässig. Sie kann jedoch im
+          Einzelfall auf einer anderen Radgrösse an der Vorderachse
+          kombiniert werden."
+      gegenprobe: >
+        66365550.pdf: `Vorderachse: 225/45R17` / `Hinterachse:
+        245/40R17` steht dreimal im Blatt. Die Paarung ist gedruckt,
+        nicht aus einer Vorderachs- und einer Hinterachszeile
+        zusammengesetzt.
+    B_handelsbezeichnung:
+      ort: >
+        EIGENE Tabelle im Auflagenverzeichnis, AUSSERHALB der
+        Fahrzeugtabelle. Eingeleitet vom Wortlaut einer Auflage; die
+        Zeilen der Fahrzeugtabelle verweisen nur über deren Schlüssel
+        darauf.
+      vorkommen: meist
+      beleg: >
+        154 von 206 Gutachten, 3.408 Achspaarzeilen, 185 Tabellen —
+        über alle 1.132 Dateien gemessen. Ein Gutachten kann MEHRERE
+        solcher Tabellen führen, jede mit eigenem Schlüssel (Seite 7
+        von 09-0358: `V18` mit 20 Zeilen und darunter `VL8` mit 2).
+      einleitende_schluessel:
+        gemessen: >
+          20 Schlüssel, 185 Tabellen in 154 Gutachten. Jede Tabelle
+          wird von einer Auflagenzeile eingeleitet; jedes dieser 154
+          Gutachten hat für jede seiner Tabellen eine.
+        liste: ["AV9", "V15", "V16", "V17", "V18", "V19", "V20", "V21",
+                "V22", "V9A", "V9B", "VB9", "VJ8", "VL0", "VL7", "VL8",
+                "VL9", "VM9", "VP0", "VS9"]
+        zwei_wortlaute:
+          - "<S>  Bei Verwendung verschiedener Reifengrössen an Vorder- und Hinterachse sind folgende Reifenkombinationen … möglich:"
+          - "<S>  Folgende Reifenkombinationen sind, sofern die Reifengrössen in der Spalte \"Reifen\" aufgeführt sind, möglich:"
+        warnung: >
+          Diese Liste ist zweimal zu kurz gewesen. Von Hand
+          zusammengestellt hatte sie SECHS Schlüssel; am ersten
+          Wortlaut gemessen SIEBZEHN; erst der zweite Wortlaut brachte
+          `V9B`, `VB9`, `VP0` dazu — 20. Wer die LISTE pflegt statt das
+          MUSTER, verliert Zeilen, ohne es zu merken. Und wer am SATZ
+          verankert, verliert den Schlüssel, der ihn anders schreibt.
+          Der verlässliche Anker ist die Kopfzeile
+          `Vorderachse … Hinterachse`.
+      schreibweise:
+        - "V18  Bei Verwendung verschiedener Reifengrössen an Vorder- und Hinterachse sind folgende Reifenkombinationen … möglich:"
+        - "         Vorderachse    Hinterachse"
+        - "Nr. 1    205/45R18      225/40R18"
+        - "Nr. 2    215/35R18      245/30R18, 255/30R18"
+      fallstricke:
+        - >
+          Die HINTERE Zelle kann MEHRERE Grössen führen, durch Komma
+          getrennt — ein `Nr.` ist dann nicht ein Paar, sondern mehrere.
+        - >
+          HIER STAND EIN FEHLER: „24 der 154 Gutachten tragen die
+          Kopfzeile `Vorderachse  Hinterachse` nicht". Das war kein
+          Befund am Blatt, sondern an meinem Muster: es verlangte ZWEI
+          Leerzeichen zwischen den beiden Wörtern, und in diesen 24
+          steht eines. Am Seitenbild (55-040924, Seite 21) steht die
+          Kopfzeile sehr wohl. Mit `\s+` gemessen: 0 Gutachten ohne
+          Kopfzeile. Die Variante gibt es nicht.
+        - >
+          Der Wortlaut nennt einen Vorbehalt, den die Tabelle nicht
+          wiedergibt: die Kombination gilt nur, „sofern die
+          Reifengrössen in der Spalte Reifen aufgeführt sind". Eine
+          ausgewertete Paarliste ersetzt den Wortlaut also NICHT.
+      wirkung: >
+        1.705 von 26.837 Bestandszeilen (6,4 %) in 19 Dokumenten tragen
+        einen dieser Schlüssel — mit der vollen Liste gemessen; mit der
+        ersten, von Hand zusammengestellten waren es 1.626 in 14. Für
+        sie beantwortet das Blatt die Frage „vorn 225/35R19, hinten
+        245/30R19 — erlaubt?" heute nicht, ohne das zu sagen.
+      vorbehalt_im_wortlaut: >
+        Unter jeder Tabelle steht derselbe Satz: „Es sind nur Reifen
+        EINES Herstellers und achsweise EINES Profiltyps zulässig, für
+        die der Reifen- oder Fahrzeughersteller die Eignung für das
+        jeweilige Fahrzeug bestätigt." Diese Bestätigung ist
+        mitzuführen. Eine ausgewertete Paarliste ohne diesen Satz
+        behauptet mehr, als das Gutachten erlaubt.
+    C_motorleistung:
+      ort: "Spaltentitel `vorne und hinten, ggf. Auflagen` — keine eigene Tabelle"
+      vorkommen: immer
+
+genehmigungsfenster:
+  bedeutung: >
+    Ab oder bis zu welchem NACHTRAGSSTAND der Betriebserlaubnis eine
+    Reifengrösse gilt. `205/65R15 ab e4*98/14*0032*04` neben
+    `205/60R15 nur bis e4*98/14*0032*03`: dasselbe Fahrzeug darf je
+    nach Stand seiner Betriebserlaubnis die eine Grösse und die andere
+    nicht.
+  ziel: "kein eigenes Feld — liegt als Freitext in row_qualifier"
+  kunde: ja
+  offen: true
+  gefunden_durch: "Seitenbild 575125101 S. 1, danach über den Vorrat gemessen"
+  je_familie:
+    A_fahrzeugtyp:
+      ort: in der Reifen- oder in der Hinweisspalte, am Zeilenende
+      vorkommen: meist
+      beleg: >
+        306 Zeilen in 186 von 888 Gutachten tragen `ab e…*` oder
+        `nur bis e…*`. Es ist also keine Eigenheit der beiden
+        Radgrössen-Gutachten, sondern ein Merkmal der Familie.
+      schreibweise:
+        - "205/65R15 ab e4*98/14*0032*04"
+        - "205/60R15 nur bis e4*98/14*0032*03"
+        - "ab e1*2001/116*0151*10;"
+    B_handelsbezeichnung: {ort: "—", vorkommen: nie, beleg: "0 Zeilen gemessen"}
+    C_motorleistung: {ort: "—", vorkommen: nie, beleg: "0 Zeilen gemessen"}
+  stand_im_bestand: >
+    269 Zeilen in 25 Dokumenten tragen den Text — aber als FREITEXT in
+    `row_qualifier`, und in 159 Fällen in demselben Text mit
+    Karosserieformen und Auflagenschlüsseln zusammen
+    (`ab e1*2001/116*0369*17; Allradantrieb; Frontantrieb; TT; TTS;
+    10B; 11B; …`). Daraus kann nichts entscheiden, ob der Nachtragsstand
+    eines bestimmten Fahrzeugs im Fenster liegt.
+  was_fehlt: >
+    Zwei Felder je Zeile — `gueltig_ab_genehmigung` und
+    `gueltig_bis_genehmigung` — und die Trennung des Freitexts. Solange
+    sie fehlen, darf das Blatt den Zusatz nicht verschweigen: er gehört
+    im Wortlaut neben die Reifengrösse.
+
+fahrzeughersteller:
+  bedeutung: Die Marke, nach der die Werkstatt zuerst sucht.
+  ziel: vehicle_row.raw_make, make_id, document_manufacturer
+  kunde: ja
+  je_familie:
+    A_fahrzeugtyp:
+      ort: >
+        Blocküberschrift `Verwendungsbereich/Fz-Hersteller : HONDA` und
+        Kopfzeile `ANLAGE: 89 HONDA`
+      vorkommen: immer
+    B_handelsbezeichnung:
+      ort: >
+        Abschnittsüberschrift `Hersteller  Audi` über der Tabelle, sonst
+        aus der Handelsbezeichnung ableitbar (`VW Golf (VII)`)
+      vorkommen: meist
+      gemessen: 25 % erreichen document_manufacturer
+      fallstricke:
+        - >
+          Die Marke wird heute zu 99 % erschlossen statt gelesen. Das
+          funktioniert, ist aber eine Ableitung — bei einem neuen
+          Handelsnamen ohne Vorbild fällt sie aus.
+    C_motorleistung:
+      ort: "`Verwendungsbereich / Fahrzeughersteller oder Marke: FORD`"
+      vorkommen: immer
+
+gutachten_nummer:
+  bedeutung: Die Nummer, unter der das Gutachten zitiert wird.
+  ziel: document.gutachten_number
+  kunde: ja
+  je_familie:
+    A_fahrzeugtyp:
+      ort: "erste Zeile, `Gutachten 366-0042-20-WIRD/N7`"
+      vorkommen: immer
+      gemessen: 99 % ALCAR, 87 % W366
+    B_handelsbezeichnung:
+      ort: "dritte Zeile, `Anlage 22 zum Prüfbericht Nr. 55060624 (1. Ausfertigung)`"
+      vorkommen: immer
+      gemessen: 0 % erreichen das Feld
+      fallstricke:
+        - >
+          Steht da und kommt nicht an. Über alle Familien: 30 Gutachten
+          nennen die Nummer im Kopftext bei leerem Feld.
+    C_motorleistung:
+      ort: "zweite Zeile, `Nr. : RA-001413-B0-473`"
+      vorkommen: immer
+      gemessen: 0 % erreichen das Feld
+
+abe_nummer:
+  bedeutung: Die ABE, zu der dieses Gutachten ein Nachtrag ist.
+  ziel: document.approval_number, approval_type
+  kunde: ja
+  je_familie:
+    A_fahrzeugtyp:
+      ort: "zweite Zeile `zur Erteilung eines Nachtrags zur ABE 53344`, bestätigt durch die Fussmarke `§22 53344*07`"
+      vorkommen: immer
+    B_handelsbezeichnung:
+      ort: "erste Zeile `GUTACHTEN zur ABE Nr. 55749 nach §22 StVZO`, zusätzlich `KBA-Nummer 55749` im Kennzeichnungsblock"
+      vorkommen: immer
+      gemessen: 0 % erreichen das Feld
+    C_motorleistung:
+      ort: "erste Zeile `zur Erteilung des Nachtrags 1 zur ABE-Nr. 55752`, Fussmarke `§22 55752*01`"
+      vorkommen: immer
+      gemessen: 0 % erreichen das Feld
+
+benennungsstelle:
+  bedeutung: Die Registriernummer der benennenden Stelle (KBA-P).
+  ziel: document.kba_p_registration
+  kunde: ja
+  je_familie:
+    A_fahrzeugtyp:
+      ort: "Fusszeile `Benannt unter der Registriernummer KBA-P 00126-00`"
+      vorkommen: immer
+    B_handelsbezeichnung:
+      ort: Kennzeichnungsblock oder Fussbereich
+      vorkommen: meist
+      gemessen: 100 % der eingespielten
+    C_motorleistung:
+      ort: "Fussbereich — aber nur in einem Gutachten"
+      vorkommen: selten
+      beleg: >
+        1 von 11 Gutachten nennt eine Benennungsstelle
+        (RZ-066314-473-A0-OA). Die übrigen 10 (alle `RA-*`) nennen
+        nachgeprüft KEINE — weder `KBA` noch `benannt` noch
+        `Technischer Dienst` steht in ihrem Text. Über alle 1.132
+        Dateien gemessen; vorher stand hier `nie`.
+      schreibweise:
+        - "Technischer Dienst: KBA – P 00004-96"
+        - "Benannt als Technischer Dienst vom Kraftfahrt Bundesamt: KBA – P 00004-96"
+      fallstricke:
+        - >
+          ANDERE SCHREIBWEISE ALS IN FAMILIE A. Dort steht `Benannt
+          unter der Registriernummer KBA-P 00126-00` mit Bindestrich;
+          hier `KBA – P` mit GEDANKENSTRICH und Leerzeichen. Ein
+          Muster, das nur `KBA-P` kennt, findet diese Stelle nicht und
+          meldet die Angabe als fehlend.
+
+stand:
+  bedeutung: Datum des Gutachtenstands.
+  ziel: document.document_date
+  kunde: ja
+  je_familie:
+    A_fahrzeugtyp: {ort: "Kopfzeile `Stand: 20.08.2024`", vorkommen: immer}
+    B_handelsbezeichnung:
+      ort: nicht im Kopf; nur über die Ausfertigungsnummer datierbar
+      vorkommen: meist
+      gemessen: 0 % erreichen das Feld, 25 von 48 tragen es auch im Text nicht
+    C_motorleistung: {ort: nicht im Kopf, vorkommen: meist}
+
+zubehoer:
+  bedeutung: Artikelnummer eines nötigen Zubehörteils (Zentrierring-Kit).
+  ziel: code_definition.part_number
+  kunde: ja
+  je_familie:
+    A_fahrzeugtyp: {ort: "`Zubehör : AEZ Artikel-Nr. ZJH5`", vorkommen: meist}
+    B_handelsbezeichnung: {ort: im Auflagentext, vorkommen: meist}
+    C_motorleistung: {ort: "Spalte `Zubehör-Kit` der Radbefestigung", vorkommen: immer}
+
+allgemeine_hinweise:
+  bedeutung: >
+    Text, der für das ganze Gutachten gilt — TPMS-Funktionsfähigkeit,
+    Nachziehen nach 50 km, Hinweispflicht an den Halter.
+  ziel: general_note
+  kunde: ja
+  je_familie:
+    A_fahrzeugtyp:
+      ort: zwischen Raddaten und erstem Verwendungsbereich
+      vorkommen: immer
+      gemessen: 1 % erreichen general_note
+      fallstricke:
+        - >
+          Praktisch vollständig unerfasst. Der Text ist für die
+          Werkstatt bindend und steht heute nirgends.
+    B_handelsbezeichnung: {ort: Abschnitt `Prüfungen` und Kopfbereich, vorkommen: immer}
+    C_motorleistung: {ort: "Abschnitt `Allgemeine Anforderungen`", vorkommen: immer}
+
+modelljahr:
+  bedeutung: Ab welchem Baujahr oder Facelift die Zeile gilt.
+  ziel: vehicle_row.year_from / row_qualifier kind=note
+  kunde: ja
+  je_familie:
+    A_fahrzeugtyp:
+      ort: im Auflagentext der Zeile
+      vorkommen: meist
+      gemessen: 10 % der Gutachten nennen eines
+      schreibweise:
+        - "`auch Facelift 2013`"
+        - "`ab MJ 2015 (8S)`"
+    B_handelsbezeichnung:
+      ort: als Stapelzeile unter dem Fahrzeug-Typ
+      vorkommen: meist
+      gemessen: 80 % der Gutachten
+      schreibweise:
+        - "`- incl. Facelift 2016`"
+        - "`- Limousine / Cabrio`"
+      fallstricke:
+        - >
+          Diese Zeilen stehen in der Identitätsspalte und sehen aus wie
+          Fahrzeugtypen. Sie beginnen meist mit `-`, aber nicht immer
+          (`Variant`, `Alltrack`, `Verbreiterungen`).
+    C_motorleistung:
+      ort: in Klammern in der Handelsbezeichnung
+      vorkommen: meist
+      schreibweise:
+        - "`(Baureihe W906, Modelljahr 2006-2017)`"
+      fallstricke:
+        - >
+          `2006-2017` sieht aus wie eine kW-Spanne. Ein Muster ohne
+          Ziffernschranken liest daraus 6 bis 201 kW.
+
+antriebsart:
+  bedeutung: Allrad, Front- oder Heckantrieb.
+  ziel: row_qualifier kind=body
+  kunde: ja
+  je_familie:
+    A_fahrzeugtyp: {ort: Auflagenspalte rechts, vorkommen: immer}
+    B_handelsbezeichnung: {ort: Auflagenspalte rechts, vorkommen: immer}
+    C_motorleistung: {ort: Spalte `Auflagen und Hinweise`, vorkommen: meist}
+  hinweis: >
+    Die Spalte diff_condition trägt etwas ANDERES als ihr Name sagt:
+    `mit Radhausverbreiterung (Flap) Serie`, `M+S`, `nicht für TDI V6` —
+    Ausstattungsvorbehalte. Die Antriebsart steht in row_qualifier.
+
+ausfuehrungen:
+  bedeutung: >
+    Die Radvarianten eines Gutachtens (Farbe, Zentrierring, ET), jede
+    mit eigener Kennzeichnung.
+  ziel: wheel_variant
+  kunde: ja
+  je_familie:
+    A_fahrzeugtyp:
+      ort: "Tabelle `Technische Daten, Kurzfassung`"
+      vorkommen: immer
+      spalten:
+        - "Ausführung"
+        - "Ausführungsbezeichnung"
+        - "Kennzeichnung Rad"
+        - "Kennzeichnung Zentrierring"
+        - "Mittenloch in mm"
+        - "Zentrierringwerkstoff"
+    B_handelsbezeichnung:
+      ort: Tabelle nach dem Kopfblock
+      vorkommen: immer
+      spalten:
+        - "Ausführung"
+        - "Kennzeichnung Rad/Zentrierring"
+        - "Lochzahl/Lochkreis/Mittenloch-ø"
+        - "Einpresstiefe"
+        - "Radlast"
+        - "Abrollumfang"
+    C_motorleistung:
+      ort: "Raddaten, Zeilen `Radausführung:` und `Radausführungskennz.:`"
+      vorkommen: immer
+      hinweis: keine Tabelle — je Gutachten genau eine Ausführung
+
+pruefungen:
+  bedeutung: Welche Prüfungen durchgeführt wurden und nach welcher Vorschrift.
+  ziel: noch kein Feld
+  kunde: nein
+  offen: true
+  verwendung: >
+    Für den Nachweis gegenüber einer Prüforganisation, und als Beleg
+    des Gutachtenstands bei einem Streitfall.
+  je_familie:
+    A_fahrzeugtyp: {ort: knapp im Kopfbereich, vorkommen: meist}
+    B_handelsbezeichnung: {ort: "eigener Abschnitt `Prüfungen`", vorkommen: immer}
+    C_motorleistung:
+      ort: "Abschnitte `Durchgeführte Prüfungen` und `Fahrwerksfestigkeit`"
+      vorkommen: immer
+      schreibweise:
+        - "nennt Merkblatt und Fassung: `VdTÜV Merkblatt 751 Anhang I, Fassung 01.2018`"
+
+auftraggeber:
+  bedeutung: Wer das Gutachten beauftragt hat (Radhersteller oder Händler).
+  ziel: noch kein Feld
+  kunde: nein
+  offen: true
+  je_familie:
+    A_fahrzeugtyp: {ort: "`Hersteller: ALCAR WHEELS GmbH`", vorkommen: immer}
+    B_handelsbezeichnung:
+      ort: "Block `Auftraggeber` mit Anschrift und QM-Nr."
+      vorkommen: immer
+      schreibweise:
+        - "mehrzeilig"
+        - "mit `QM-Nr.: 20110008817`"
+    C_motorleistung: {ort: "`Auftraggeber : AD Vimotion GmbH`", vorkommen: immer}

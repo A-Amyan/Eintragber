@@ -1,0 +1,11 @@
+{
+  "status": "planned_not_deployed",
+  "production_hostname": "www.eintragbar.de",
+  "frontend": "Pages or Workers static assets",
+  "api": "Workers",
+  "relational_projection": "D1",
+  "binary_evidence": "Private R2",
+  "extraction": "offline/local",
+  "original_pdf_downloads": false,
+  "dns_changed": false
+}

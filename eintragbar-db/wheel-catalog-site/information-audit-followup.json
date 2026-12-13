@@ -1,0 +1,87 @@
+{
+  "numeric_pages": {
+    "body_numeric_multiset_agrees_margin_glyphs_present": 291,
+    "same_numeric_multiset_after_range_separator_normalization": 18,
+    "visually_explained_residual": 6
+  },
+  "ocr": {
+    "native_glyph_corroboration": 873,
+    "visually_read_graphic_mark": 5,
+    "visually_read_literal": 36
+  },
+  "bound_cells": 14957,
+  "newly_bound_cells": 9279,
+  "lines_with_labeled_cells": 5054,
+  "previously_unbound_lines_now_fully_bound": 1405,
+  "font_decoding": {
+    "native_line": 1333,
+    "table_cell": 1643
+  },
+  "visually_screened_pages": 12,
+  "retained_drawing_readings": 39,
+  "open_by_kind": {
+    "native_line": 8026,
+    "ocr_line": 168,
+    "pdf_annotation": 12,
+    "table_cell": 6295
+  },
+  "integrity_check": "ok",
+  "foreign_key_violations": 0,
+  "graphic_classifications": {
+    "arch_diagram": 10,
+    "bodywork_illustration": 6,
+    "form": 43,
+    "logo": 40,
+    "qr": 18,
+    "seal_austria": 5,
+    "seal_nord": 1,
+    "seal_signature": 6,
+    "signature": 6,
+    "stroke": 203,
+    "watermark": 45,
+    "worked_example_annotation": 60
+  },
+  "graphic_verified_facts": 18,
+  "graphic_open_details": 36,
+  "source_database_sha256": "e00ac5517a69c2b76b3670a96681daedc45fcaa8d27c17c7a3625c7cde22215a",
+  "reference_chart_cells": 3954,
+  "source_role_dispositions": {
+    "abe_identifier": 32,
+    "centring_ring_material": 22,
+    "combined_vehicle_identity": 22,
+    "condition": 451,
+    "fastener": 8,
+    "fastener_seat": 4,
+    "fastener_shank": 4,
+    "inspection_axle": 206,
+    "issuing_body_registration": 319,
+    "manufacturing_date": 21,
+    "margin_fragment": 2541,
+    "offset": 9,
+    "power": 245,
+    "report_identifier": 342,
+    "report_page_number": 358,
+    "report_revision_date": 342,
+    "rework_range": 205,
+    "rework_widening": 101,
+    "rolling_circumference": 30,
+    "rule": 346,
+    "tire": 245,
+    "tire_conditions": 239,
+    "torque": 4,
+    "type_approval": 228,
+    "vehicle_type": 223,
+    "wheel_bore": 28,
+    "wheel_load": 30,
+    "wheel_manufacturer": 393,
+    "wheel_marking": 31,
+    "wheel_pcd": 5,
+    "wheel_type": 280,
+    "wheel_variant": 35
+  },
+  "collection": {
+    "documents": 54,
+    "pages": 422,
+    "pages_with_reconciled_reader_deltas": 315
+  }
+}

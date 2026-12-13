@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "mode": "offline_source_and_render",
+  "worksheets": 2088,
+  "visible_workshop_source_issues": 20,
+  "restored_physical_cell_checks": 1620,
+  "restored_worksheets": 270,
+  "typed_tire_values": 2106,
+  "complete_approval_windows": 437,
+  "type_approval_pairs": 15,
+  "parenthesized_type_scope_regression_checks": 3,
+  "volvo_nut_scope_checks": 35,
+  "approval_interval_torque_resolutions": 12,
+  "true_type_torque_resolutions": 2,
+  "source_bound_report_sections": 457,
+  "drive_source_fields": 1071,
+  "source_pdf_hashes_verified": 54
+}

@@ -1,0 +1,22 @@
+{
+  "review_version": "manufacturer-followup-2026-11-05",
+  "reviewed_previous_unresolved": 7,
+  "new_conditional_values": {
+    "Audi_C4": {
+      "rows": 4,
+      "nm": 120
+    },
+    "Kia_Magentis_GD": {
+      "rows": 3,
+      "nm": 103
+    }
+  },
+  "mazda_rows_reviewed": 38,
+  "mazda_conflicts_remaining": 38,
+  "current_exact_annexes_byte_identical": 3,
+  "results": {
+    "gutachten_conflict_remains": 38,
+    "oem_specification_conditional": 24
+  },
+  "scope": "Source values verified. Vehicle-specific VIN/year/market and hardware matching is conditional."
+}

@@ -1,0 +1,24 @@
+{
+  "ledger_rows": 1101,
+  "checks": 99,
+  "validation": "passed",
+  "statuses": {
+    "comment_contract_recorded": 30,
+    "data_contract_mapped": 89,
+    "extractor_contract_ready_display_integration_open": 12,
+    "implemented_source_scope_open": 18,
+    "legacy_open_flag_reassessed": 7,
+    "manual_workflow_not_triggered": 7,
+    "not_implemented_external_authority": 1,
+    "occurrence_measured_in_frozen_corpus": 80,
+    "partial_rule_test_coverage": 452,
+    "presentation_contract_not_reassessed": 33,
+    "reference_preserved_not_current_measurement": 244,
+    "schema_conflict_open": 8,
+    "semantic_textrest_review_open": 3,
+    "source_location_contract_checked": 106,
+    "typed_field_coverage_open": 11
+  },
+  "semantic_complete": false,
+  "scope": "wheel-only isolated package"
+}

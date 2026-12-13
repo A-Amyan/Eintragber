@@ -1,0 +1,327 @@
+{
+  "status": "passed",
+  "unmodified_optional_runtime_files": [
+    {
+      "path": "eintragbar-db/tools/ocr-runtime/tessdata/deu.traineddata",
+      "sha256": "8407331d6aa0229dc927685c01a7938fc5a641d1a9524f74838cdac599f0d06e"
+    },
+    {
+      "path": "eintragbar-db/tools/ocr-runtime/tessdata/eng.traineddata",
+      "sha256": "8280aed0782fe27257a68ea10fe7ef324ca0f8d85bd2fd145d1c2b560bcb66ba"
+    },
+    {
+      "path": "eintragbar-db/tools/ocr-runtime/tessdata/sources.json",
+      "sha256": "ddfb673b288e30e000e65a058dd23cc7a82a52cfdf526570d9e3e0c59e1a05ba"
+    },
+    {
+      "path": "eintragbar-db/tools/ocr-runtime/tesserocr/tesserocr.cp312-win_amd64.pyd",
+      "sha256": "ddc620769154623a15ac37f9e6fd720fe588a4609be125d37b564f85a4fbd387"
+    },
+    {
+      "path": "eintragbar-db/tools/ocr-runtime/tesserocr/__init__.py",
+      "sha256": "178b87ac1c9014db60447b3661a19b5ca3ce141a67276d8316ddeee0a9301e47"
+    },
+    {
+      "path": "eintragbar-db/tools/ocr-runtime/tesserocr/__init__.pyi",
+      "sha256": "93d77fac5411c9a5ecc6787d7e5e23cdb76f1a0d893816b06e2709c2aeef9ab0"
+    },
+    {
+      "path": "eintragbar-db/tools/ocr-runtime/tesserocr-2.12.0.dist-info/DELVEWHEEL",
+      "sha256": "85db339ef09ac76a99bab149e89de378060163a8a8d640167199706202d33e04"
+    },
+    {
+      "path": "eintragbar-db/tools/ocr-runtime/tesserocr-2.12.0.dist-info/INSTALLER",
+      "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508"
+    },
+    {
+      "path": "eintragbar-db/tools/ocr-runtime/tesserocr-2.12.0.dist-info/METADATA",
+      "sha256": "f4c1a79122a68e8a9fc67ae47c14383a4fb91ddce39c1684018c1d24a8bb9796"
+    },
+    {
+      "path": "eintragbar-db/tools/ocr-runtime/tesserocr-2.12.0.dist-info/RECORD",
+      "sha256": "f019db2d3a61b23b0ee6a983e694bae2f9172d89638bd134438a57e6304a0d30"
+    },
+    {
+      "path": "eintragbar-db/tools/ocr-runtime/tesserocr-2.12.0.dist-info/REQUESTED",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "eintragbar-db/tools/ocr-runtime/tesserocr-2.12.0.dist-info/top_level.txt",
+      "sha256": "76cdbc51ad1bb7541a9278e45a51f63e16e974190d721925862dd43fadfc7c84"
+    },
+    {
+      "path": "eintragbar-db/tools/ocr-runtime/tesserocr-2.12.0.dist-info/WHEEL",
+      "sha256": "b2601f60075ce318a1cf4b08f2b52cc397e708f776ca360504cd2ea7a3a21031"
+    },
+    {
+      "path": "eintragbar-db/tools/ocr-runtime/tesserocr.libs/archive-2c5d37ee59650bca6ffb19e93cbfe4e2.dll",
+      "sha256": "a8e4a681d474a5d6638749d40b6b962a3ec2d744c532b0f52028267a10778986"
+    },
+    {
+      "path": "eintragbar-db/tools/ocr-runtime/tesserocr.libs/charset-4983c202d0424ad6e271741fb9453b7a.dll",
+      "sha256": "4983c202d0424ad6e271741fb9453b7a833bb1697854bc37046db39618234f14"
+    },
+    {
+      "path": "eintragbar-db/tools/ocr-runtime/tesserocr.libs/deflate-6dd36dd208f18c6b44b3a78ae2c9462f.dll",
+      "sha256": "6dd36dd208f18c6b44b3a78ae2c9462f28430e39b7e5bdb00faaec22b495021b"
+    },
+    {
+      "path": "eintragbar-db/tools/ocr-runtime/tesserocr.libs/gif-7-3d84b3da03a4cdc1d6f30fc8ff362afc.dll",
+      "sha256": "3d84b3da03a4cdc1d6f30fc8ff362afc17f4e149ce60f4fa5fd77c4e9dfeb292"
+    },
+    {
+      "path": "eintragbar-db/tools/ocr-runtime/tesserocr.libs/iconv-c2d775a215adb752cf5ad8784a130aa6.dll",
+      "sha256": "2005b066f9281f1be2914faf44fac2d1c96ed6946cc4a42f3bcca00b23c5be06"
+    },
+    {
+      "path": "eintragbar-db/tools/ocr-runtime/tesserocr.libs/icudt78-18dd8e1881c5d378de868f8f2c2309d9.dll",
+      "sha256": "18dd8e1881c5d378de868f8f2c2309d95d3f6757ef40868b76657e7a1f061a51"
+    },
+    {
+      "path": "eintragbar-db/tools/ocr-runtime/tesserocr.libs/icuuc78-2213e2e9892056109adf9f0c530d8036.dll",
+      "sha256": "0b20f29eaeab8f736b7c954399560fc4c21696ccc33455860003dba84cb11c51"
+    },
+    {
+      "path": "eintragbar-db/tools/ocr-runtime/tesserocr.libs/jpeg8-c8ae4649b8bcf41ec8bfd359bd6239ff.dll",
+      "sha256": "c8ae4649b8bcf41ec8bfd359bd6239ff7622e2041554cee3e99f740698db848f"
+    },
+    {
+      "path": "eintragbar-db/tools/ocr-runtime/tesserocr.libs/leptonica-1.87.0-93b19905d72c53be194cd2b39d817f9b.dll",
+      "sha256": "c47d118ac99ce6ba97a777511845ee84b91ba5f2fd2bd1830890be39f88600bf"
+    },
+    {
+      "path": "eintragbar-db/tools/ocr-runtime/tesserocr.libs/Lerc-22a85a36f4a6a0a5b34eede8d466ade1.dll",
+      "sha256": "e282d85b6aee2b772cfe0cb3c3872ecac15367b11b1dca0d140db57eaf1c2363"
+    },
+    {
+      "path": "eintragbar-db/tools/ocr-runtime/tesserocr.libs/libbz2-7f3ddbb88b670d79ada028480067ccdf.dll",
+      "sha256": "7f3ddbb88b670d79ada028480067ccdf240601319128e40eec8dce1daf4a9238"
+    },
+    {
+      "path": "eintragbar-db/tools/ocr-runtime/tesserocr.libs/libcrypto-3-x64-7ff26fb03c914b87e22f55c6abed6eda.dll",
+      "sha256": "7ff26fb03c914b87e22f55c6abed6eda0bfbfc628f9c1f1fde67993ddf1f8d47"
+    },
+    {
+      "path": "eintragbar-db/tools/ocr-runtime/tesserocr.libs/libcurl-e0fdbb063f598a8667e1c1cab385f36f.dll",
+      "sha256": "7e8b18666e5ffe67b1434b293ffb096658e92e66526e310b6e54b2ed77323750"
+    },
+    {
+      "path": "eintragbar-db/tools/ocr-runtime/tesserocr.libs/liblzma-8439ed3564a8dbbf6355e29c92e88fdf.dll",
+      "sha256": "8439ed3564a8dbbf6355e29c92e88fdf1f6dee096504149fc051104155c868a9"
+    },
+    {
+      "path": "eintragbar-db/tools/ocr-runtime/tesserocr.libs/libpng16-0bb95036074bc1e2acf41fe8590e18d3.dll",
+      "sha256": "8c9e2d87978385030f310c48b81f5cd46608172263f570e06c1dca8b44e8b43c"
+    },
+    {
+      "path": "eintragbar-db/tools/ocr-runtime/tesserocr.libs/libsharpyuv-09e089c9ad5da983f04e98ccc8f41de1.dll",
+      "sha256": "09e089c9ad5da983f04e98ccc8f41de1750b0a351370a4d42b9080c3e68eac50"
+    },
+    {
+      "path": "eintragbar-db/tools/ocr-runtime/tesserocr.libs/libssh2-8cd554a07fc36f18dfba4f0a358e9a54.dll",
+      "sha256": "c7bba7a075c796ae0f91dd8be8d180e8e1746a30194c304cf3216f1e87b3163d"
+    },
+    {
+      "path": "eintragbar-db/tools/ocr-runtime/tesserocr.libs/libwebp-d3840055b4660e579d94d60722c712b7.dll",
+      "sha256": "c8e3097cc849cc7f65139c309c783986c274fcce6b390f9ec7d00e0a3dadaf06"
+    },
+    {
+      "path": "eintragbar-db/tools/ocr-runtime/tesserocr.libs/libwebpmux-e5dee9448ea8f8f080bb950f4004014d.dll",
+      "sha256": "a3900210c40c3b3fc486639e5cf001ccac0dceb678e2b81fae788786329362fd"
+    },
+    {
+      "path": "eintragbar-db/tools/ocr-runtime/tesserocr.libs/libxml2-65bbbd4e4c08dcb99590375fdca3ba17.dll",
+      "sha256": "5dbb17f9ecbe45523f3686df4d82c4fd4ab775ec16b04dd2387fd010eb47a776"
+    },
+    {
+      "path": "eintragbar-db/tools/ocr-runtime/tesserocr.libs/lz4-4d747c9c0d4ad4d5d3b205da03920dc3.dll",
+      "sha256": "4d747c9c0d4ad4d5d3b205da03920dc304719f0a4f12e1ea83c2b5cbde27a89f"
+    },
+    {
+      "path": "eintragbar-db/tools/ocr-runtime/tesserocr.libs/msvcp140-7c26614e1d733892c2deac7e245ce115.dll",
+      "sha256": "7c26614e1d733892c2deac7e245ce115504b1d80592dd0a01b08e3e5a55f89ca"
+    },
+    {
+      "path": "eintragbar-db/tools/ocr-runtime/tesserocr.libs/openjp2-5d11a0abfa2b679c22f0d91df66bd2ab.dll",
+      "sha256": "5d11a0abfa2b679c22f0d91df66bd2abc83acb6988b050ad9e75ea0b0025e2b0"
+    },
+    {
+      "path": "eintragbar-db/tools/ocr-runtime/tesserocr.libs/psl-5-425501677e4dfd6bb21ed49337032ba8.dll",
+      "sha256": "9cbcf0dedd7b37cf2ba79e1522782eb2a5697cae8307a0cc7a0c6a83c9bcd11f"
+    },
+    {
+      "path": "eintragbar-db/tools/ocr-runtime/tesserocr.libs/tesseract55-bef6710f582c2a69fb5512b116d431d6.dll",
+      "sha256": "b8f5db29105fcfd98ab8ab09c27850b2d8f48ec2ef58424c258f9e8b5219589c"
+    },
+    {
+      "path": "eintragbar-db/tools/ocr-runtime/tesserocr.libs/tiff-c9f1d4bd42b46208492c347254c25d5c.dll",
+      "sha256": "4094a90c2752b0ed41435a866aa0216d22bc4110bf9087659a4367b7b7d6eae5"
+    },
+    {
+      "path": "eintragbar-db/tools/ocr-runtime/tesserocr.libs/zlib-f4f26ea6300c8449daad4650915e01ac.dll",
+      "sha256": "f4f26ea6300c8449daad4650915e01ac80aafc6ca8b73a50be450f1fb66cdd63"
+    },
+    {
+      "path": "eintragbar-db/tools/ocr-runtime/tesserocr.libs/zstd-fcc1dc71b7df5489e37a78abab9c31d7.dll",
+      "sha256": "fcc1dc71b7df5489e37a78abab9c31d763570d55e93c67f388058c41c0d7b8df"
+    },
+    {
+      "path": "eintragbar-db/tools/ocr-runtime/tesserocr-2.12.0.dist-info/licenses/LICENSE",
+      "sha256": "95b20d0a2c0d31eb4895945cb7fc5e5944a63beab451869513f933a1043b8ec5"
+    },
+    {
+      "path": "eintragbar-db/tools/ocr-runtime/tesserocr-2.12.0.dist-info/licenses/.wheel-licenses/bzip2/LICENSE",
+      "sha256": "c6dbbf828498be844a89eaa3b84adbab3199e342eb5cb2ed2f0d4ba7ec0f38a3"
+    },
+    {
+      "path": "eintragbar-db/tools/ocr-runtime/tesserocr-2.12.0.dist-info/licenses/.wheel-licenses/ca-certificates/LICENSE",
+      "sha256": "e93716da6b9c0d5a4a1df60fe695b370f0695603d21f6f83f053e42cfc10caf7"
+    },
+    {
+      "path": "eintragbar-db/tools/ocr-runtime/tesserocr-2.12.0.dist-info/licenses/.wheel-licenses/giflib/COPYING",
+      "sha256": "0c9b7990ecdca88b676db232c226548ac408b279f550d424d996f0d83591dd8e"
+    },
+    {
+      "path": "eintragbar-db/tools/ocr-runtime/tesserocr-2.12.0.dist-info/licenses/.wheel-licenses/giflib/getopt_LICENSE.txt",
+      "sha256": "fe73146296e90e2079d2cba94192ffe44887d92821bd2e59267503720cfee68f"
+    },
+    {
+      "path": "eintragbar-db/tools/ocr-runtime/tesserocr-2.12.0.dist-info/licenses/.wheel-licenses/icu/LICENSE",
+      "sha256": "e55522d81edc687a341a4411e0776e54ca654e90147f354a90458aaced4116af"
+    },
+    {
+      "path": "eintragbar-db/tools/ocr-runtime/tesserocr-2.12.0.dist-info/licenses/.wheel-licenses/leptonica/leptonica-license.txt",
+      "sha256": "87829abb5bbb00b55a107365da89e9a33f86c4250169e5a1e5588505be7d5806"
+    },
+    {
+      "path": "eintragbar-db/tools/ocr-runtime/tesserocr-2.12.0.dist-info/licenses/.wheel-licenses/lerc/LICENSE",
+      "sha256": "77a8b761727c75e2167b15bfdf61b2c0bcf8792271228bebe80779106ad00671"
+    },
+    {
+      "path": "eintragbar-db/tools/ocr-runtime/tesserocr-2.12.0.dist-info/licenses/.wheel-licenses/libarchive/COPYING",
+      "sha256": "30e556b3959e3985d66efefec5eaac51d4995053caa1d3cffe6eb916f146f229"
+    },
+    {
+      "path": "eintragbar-db/tools/ocr-runtime/tesserocr-2.12.0.dist-info/licenses/.wheel-licenses/libcurl/COPYING",
+      "sha256": "82f2f4427d6545ee5aaac4f0b80428da6cc8ba41c2cf5da3a03680ec327b9681"
+    },
+    {
+      "path": "eintragbar-db/tools/ocr-runtime/tesserocr-2.12.0.dist-info/licenses/.wheel-licenses/libdeflate/COPYING",
+      "sha256": "4ad69099cb4374836fd27583d9991e2838cd86b6e4666ab26b2d32582c91e73a"
+    },
+    {
+      "path": "eintragbar-db/tools/ocr-runtime/tesserocr-2.12.0.dist-info/licenses/.wheel-licenses/libiconv/COPYING.LIB",
+      "sha256": "20e50fe7aae3e56378ebf0417d9de904f55a0e61e4df315333e632a4d3555d95"
+    },
+    {
+      "path": "eintragbar-db/tools/ocr-runtime/tesserocr-2.12.0.dist-info/licenses/.wheel-licenses/libjpeg-turbo/LICENSE.md",
+      "sha256": "ba6bceebcba0fdd35488477c2cca8c4632ce82c74dbfbc87d886ce6fc4433579"
+    },
+    {
+      "path": "eintragbar-db/tools/ocr-runtime/tesserocr-2.12.0.dist-info/licenses/.wheel-licenses/liblzma/COPYING",
+      "sha256": "616a3ad264ce29b8f1cb97e53037b139d406899ca8d1f799651e17bfa09830b8"
+    },
+    {
+      "path": "eintragbar-db/tools/ocr-runtime/tesserocr-2.12.0.dist-info/licenses/.wheel-licenses/liblzma/COPYING.0BSD",
+      "sha256": "0b01625d853911cd0e2e088dcfb743261034a091bb379246cb25a14cc4c74bf1"
+    },
+    {
+      "path": "eintragbar-db/tools/ocr-runtime/tesserocr-2.12.0.dist-info/licenses/.wheel-licenses/libpng/LICENSE",
+      "sha256": "bdb0a645ea18c60507d0368379b1ac5474b92255fcc2d115e07486a7672ba526"
+    },
+    {
+      "path": "eintragbar-db/tools/ocr-runtime/tesserocr-2.12.0.dist-info/licenses/.wheel-licenses/libpsl/LICENSE",
+      "sha256": "e7c9f0d8498d28a360a7e8293ea70fd7bd952955b636938322c13d60a03b5a45"
+    },
+    {
+      "path": "eintragbar-db/tools/ocr-runtime/tesserocr-2.12.0.dist-info/licenses/.wheel-licenses/libssh2/COPYING",
+      "sha256": "f7f9633cf9ff2f1333f3d7ce46973a8716a4d2a2815ad56f30d437d5fea7bafe"
+    },
+    {
+      "path": "eintragbar-db/tools/ocr-runtime/tesserocr-2.12.0.dist-info/licenses/.wheel-licenses/libtiff/LICENSE.md",
+      "sha256": "0e27c2382d7b8147972bbb746e04059a1152c8d0fda9d03ef1399d1a433c4ade"
+    },
+    {
+      "path": "eintragbar-db/tools/ocr-runtime/tesserocr-2.12.0.dist-info/licenses/.wheel-licenses/libwebp-base/COPYING",
+      "sha256": "5aec868f669e384a22372a4e8a1a6cd7d44c64cd451f960ca69cc170d1e13acf"
+    },
+    {
+      "path": "eintragbar-db/tools/ocr-runtime/tesserocr-2.12.0.dist-info/licenses/.wheel-licenses/libxml2/Copyright",
+      "sha256": "5d4873884a890122a4b9b20ad56ac6f7da1d796a5bfcf04a427970ac96217626"
+    },
+    {
+      "path": "eintragbar-db/tools/ocr-runtime/tesserocr-2.12.0.dist-info/licenses/.wheel-licenses/libxml2-16/Copyright",
+      "sha256": "5d4873884a890122a4b9b20ad56ac6f7da1d796a5bfcf04a427970ac96217626"
+    },
+    {
+      "path": "eintragbar-db/tools/ocr-runtime/tesserocr-2.12.0.dist-info/licenses/.wheel-licenses/libzlib/LICENSE",
+      "sha256": "e32ff4e00d9d94930537635291da39e7e612703334bf6fde8c7f1686fe8a45a2"
+    },
+    {
+      "path": "eintragbar-db/tools/ocr-runtime/tesserocr-2.12.0.dist-info/licenses/.wheel-licenses/openjpeg/LICENSE",
+      "sha256": "a6af136f3e15038a666b61f376612a07d9a4e48cb7c01adbf3e33b3f14ab49b6"
+    },
+    {
+      "path": "eintragbar-db/tools/ocr-runtime/tesserocr-2.12.0.dist-info/licenses/.wheel-licenses/openssl/LICENSE.txt",
+      "sha256": "7d5450cb2d142651b8afa315b5f238efc805dad827d91ba367d8516bc9d49e7a"
+    },
+    {
+      "path": "eintragbar-db/tools/ocr-runtime/tesserocr-2.12.0.dist-info/licenses/.wheel-licenses/ucrt/LICENSE.txt",
+      "sha256": "f4589c739597890dd40bccb6bf20632a99c228bdd20cfbf585b5b30c9e61b3fb"
+    },
+    {
+      "path": "eintragbar-db/tools/ocr-runtime/tesserocr-2.12.0.dist-info/licenses/.wheel-licenses/vc14_runtime/LICENSE.DOCX",
+      "sha256": "08651651a7602fc7c0e2763de0fde1ff9f868df2780597cd1775ee9d6441c783"
+    },
+    {
+      "path": "eintragbar-db/tools/ocr-runtime/tesserocr-2.12.0.dist-info/licenses/.wheel-licenses/vc14_runtime/LICENSE.RTF",
+      "sha256": "9020a331682370e8359e02c5e51762d375896d62f42e33aef331be83255036bc"
+    },
+    {
+      "path": "eintragbar-db/tools/ocr-runtime/tesserocr-2.12.0.dist-info/licenses/.wheel-licenses/vc14_runtime/LICENSE.TXT",
+      "sha256": "cf89b37107c22cf8ce21043da1da143087b86ce7fd4556f91c25bc429533807e"
+    },
+    {
+      "path": "eintragbar-db/tools/ocr-runtime/tesserocr-2.12.0.dist-info/licenses/.wheel-licenses/vcomp14/LICENSE.DOCX",
+      "sha256": "08651651a7602fc7c0e2763de0fde1ff9f868df2780597cd1775ee9d6441c783"
+    },
+    {
+      "path": "eintragbar-db/tools/ocr-runtime/tesserocr-2.12.0.dist-info/licenses/.wheel-licenses/vcomp14/LICENSE.RTF",
+      "sha256": "9020a331682370e8359e02c5e51762d375896d62f42e33aef331be83255036bc"
+    },
+    {
+      "path": "eintragbar-db/tools/ocr-runtime/tesserocr-2.12.0.dist-info/licenses/.wheel-licenses/vcomp14/LICENSE.TXT",
+      "sha256": "cf89b37107c22cf8ce21043da1da143087b86ce7fd4556f91c25bc429533807e"
+    },
+    {
+      "path": "eintragbar-db/tools/ocr-runtime/tesserocr-2.12.0.dist-info/licenses/.wheel-licenses/zstd/LICENSE",
+      "sha256": "7055266497633c9025b777c78eb7235af13922117480ed5c674677adc381c9d8"
+    },
+    {
+      "path": "eintragbar-db/tools/ocr-runtime/tesserocr-2.12.0.dist-info/licenses/.wheel-licenses/krb5/doc/notice.rst",
+      "sha256": "35a540e57bd0c22f1a5c8262dac9f80b1b440ce249db8d2d02604c800149b52e"
+    },
+    {
+      "path": "eintragbar-db/tools/ocr-runtime/tesserocr-2.12.0.dist-info/licenses/.wheel-licenses/lz4-c/lib/LICENSE",
+      "sha256": "8b58c446121a109ccf32edc094bba3010a3d85e4ee3702950db55e4d3e87736c"
+    },
+    {
+      "path": "eintragbar-db/tools/ocr-runtime/tesserocr-2.12.0.dist-info/licenses/.wheel-licenses/tesseract/tesseract/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    }
+  ],
+  "derived_generic_primitives": [
+    {
+      "upstream": "eintragbar-db/extraktor/category_parse.py",
+      "upstream_sha256": "fa1aef68a80dd5ac1bd5801e858e13a50662bc63dafd3c4aadeb3cb060bee704",
+      "publication": "eintragbar-db/extraktor/wheel_tables.py",
+      "method": "Selected generic physical-source primitives only; no category product readers."
+    },
+    {
+      "upstream": "eintragbar-db/extraktor/category_capture.py",
+      "upstream_sha256": "97c7effcf3a22926e9dafd53c58e570b5fb12b49b52d1ff0130585b220967d7d",
+      "publication": "eintragbar-db/extraktor/wheel_capture.py",
+      "method": "Selected generic physical-source primitives only; no category product readers."
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "source_sha256": "9e8aa24a8eeb4c3acae91bc2c0d05c995688a347a556fb9b808fc0f0103a5cb1",
+  "scoped_reference_decision": {
+    "explicit_vehicle_text_qualifier": 61,
+    "same_document_definition_bound": 1631,
+    "typed_axle_load_ceiling_axle_unspecified": 5,
+    "typed_torque_qualifier": 155,
+    "vehicle_text_qualifier": 227
+  },
+  "scoped_row_axis": {
+    "axis_only_inside_cited_conditional_combination": 288,
+    "both_axes_heading_per_size_conditions_preserved": 4,
+    "explicit_same_pdf_tire_condition": 10,
+    "explicit_table_header": 1,
+    "no_explicit_mounting_axis_in_row_or_bound_pair": 1514
+  },
+  "scoped_drawing_screen": {
+    "technical_drawing_read": 11,
+    "thumbnail_screen_text_or_table_no_large_technical_drawing": 118
+  },
+  "scoped_definition": {
+    "end_verified_next_code_no_terminal_punctuation": 3,
+    "end_verified_next_page_and_next_code": 1,
+    "source_body_complete_same_page": 87
+  },
+  "scoped_inline_tire": {
+    "axis_heading_and_inline_codes_retained": 23
+  },
+  "rework_profile_value": 438,
+  "rework_profile_binding": 126,
+  "rework_profile_row_issue": 19,
+  "rework_coordinate_range": 19,
+  "rework_coordinate_binding": 13,
+  "scoped_definition_continuation": 1,
+  "verified_source_links": true,
+  "reviewed_original_unlocated_references": 2079,
+  "workshop_axis_note_rows": 1817
+}

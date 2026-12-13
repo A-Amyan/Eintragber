@@ -1,0 +1,6 @@
+{
+  "detail_and_source_document_checks": 29,
+  "cases": 1817,
+  "browser": "passed root, old API, tire filter, case detail, source line, page image, PDF, and missing case",
+  "production_published": false
+}

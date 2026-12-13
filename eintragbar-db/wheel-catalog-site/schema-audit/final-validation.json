@@ -1,0 +1,52 @@
+{
+  "status": "passed",
+  "scope": "portable wheel-only package; no production deployment or legal approval",
+  "checks": [
+    {
+      "id": "immutable_original_and_source_inputs",
+      "result": "passed",
+      "details": 8
+    },
+    {
+      "id": "complete_schema_inventory",
+      "result": "passed",
+      "details": {
+        "files": 6,
+        "scalar_values": 1069,
+        "comment_blocks": 25,
+        "inline_comments": 7,
+        "records": 1101
+      }
+    },
+    {
+      "id": "rule_reasons_test_references_and_code_hashes",
+      "result": "passed",
+      "details": {
+        "rules": 1101,
+        "checks": 99,
+        "code_files": 13
+      }
+    },
+    {
+      "id": "sqlite_json_consistency",
+      "result": "passed",
+      "details": 1101
+    },
+    {
+      "id": "original_schema_bytes_preserved",
+      "result": "passed",
+      "details": 6
+    },
+    {
+      "id": "schema_line_coverage",
+      "result": "passed",
+      "details": 2330
+    },
+    {
+      "id": "sqlite_integrity",
+      "result": "passed",
+      "details": "quick_check=ok; Schema and torque-followup foreign keys valid"
+    }
+  ],
+  "semantic_complete": false
+}

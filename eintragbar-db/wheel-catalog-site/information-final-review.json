@@ -1,0 +1,134 @@
+{
+  "workshop": [
+    {
+      "field": "mounting_axle",
+      "state": "scope_open",
+      "items": 1514
+    },
+    {
+      "field": "mounting_torque",
+      "state": "conditional_value_bound",
+      "items": 35
+    },
+    {
+      "field": "mounting_torque",
+      "state": "scope_open",
+      "items": 144
+    },
+    {
+      "field": "mounting_torque",
+      "state": "value_bound",
+      "items": 140
+    }
+  ],
+  "workshop_anchors": 14991,
+  "ocr": {
+    "native_exact_token": 455,
+    "native_word_alignment_supported": 1892,
+    "source_condition_code_supported": 316,
+    "source_grid_boundary_supported": 3440,
+    "source_spelling_supported": 1298,
+    "two_source_readers_agree": 2618,
+    "visually_confirmed": 789
+  },
+  "ocr_open_reasons": {},
+  "native_lines": {
+    "bound": 1231,
+    "open": 5
+  },
+  "visual_watermark_pages": 4,
+  "final_visual_group_occurrences": 418,
+  "axle_pair_comparisons": 453,
+  "axle_pair_applications": 17,
+  "integrity_check": "ok",
+  "foreign_key_violations": 0,
+  "final_report_section_bindings": {
+    "printed_branding": 1,
+    "report_title": 2,
+    "report_application_identity": 3,
+    "vehicle_owner_instructions": 7,
+    "wheel_specifications_heading": 1,
+    "laboratory_metadata": 2,
+    "test_result_scope": 3,
+    "condition_E120": 6,
+    "condition_E120a": 3,
+    "condition_GDX": 3,
+    "condition_GGG": 3,
+    "condition_GGS": 3,
+    "condition_N255": 4,
+    "condition_N265": 4,
+    "condition_N275": 4,
+    "condition_N285": 4,
+    "condition_T101": 2,
+    "condition_T103": 2,
+    "condition_T104": 2,
+    "condition_T105": 2,
+    "condition_T106": 2,
+    "other_report_conditions": 13,
+    "printed_issuer_metadata": 6,
+    "general_tire_load_instructions": 19,
+    "load_index_chart_heading": 3,
+    "load_index_chart_method": 23,
+    "worked_example_only": 9,
+    "load_index_chart_context": 4,
+    "report_reference_scope": 6,
+    "vehicle_manufacturers": 3,
+    "wheel_dimensions_and_offset": 1,
+    "bolt_pattern_and_centring": 1,
+    "fastener_specification": 9,
+    "torque_table_entry": 16
+  },
+  "torque_open_reasons": {
+    "The printed type selectors overlap with differing torques. The row has no explicit qualifier that chooses a value.": 121,
+    "The report requires the vehicle manufacturer specifications for the original fastening hardware. It supplies no printed numerical torque for this row.": 23
+  },
+  "second_visual_pass_occurrences": 243,
+  "additional_printed_section_bindings": 139,
+  "oxigin_printed_section_bindings": 115,
+  "remaining_466_review": {
+    "items": 466,
+    "documents": 48,
+    "pages": 119,
+    "decisions": {
+      "bound": 461,
+      "open": 5
+    },
+    "scope_kinds": {
+      "printed_annex_or_report_instruction": 107,
+      "condition_definition": 138,
+      "printed_section_or_table_structure": 32,
+      "printed_vehicle_or_hardware_selector": 40,
+      "report_or_annex_metadata": 141,
+      "exact_physical_tire_cell": 1,
+      "non_data_layout": 2,
+      "unexpanded_printed_marker": 5
+    },
+    "cross_page_anchors": 35,
+    "open_reasons": {
+      "KUB is printed beneath the Vienna place and date in the issuer block. Additional TÜV Austria reports show it with named experts Abel and Fleischer. These sources establish its placement and reuse. They do not state its expansion or internal function.": 5
+    },
+    "application_links": 1156
+  },
+  "audi_b5_restoration": {
+    "id": "46bcb7966cba05baa24a84c7b6930d7ed895895bfe1530b789fecb497f2c7e82",
+    "document": "575125170.pdf",
+    "page": 1,
+    "tire_lines": [
+      28,
+      30
+    ],
+    "condition_page": 2,
+    "condition_codes": [
+      "*",
+      "1",
+      "2",
+      "33"
+    ],
+    "total_application_rows": 1818,
+    "mounting_torque_and_axle": "unresolved_from_report"
+  },
+  "kub_external_review": {
+    "reports": 4,
+    "state": "unexpanded_issuer_block_marker"
+  }
+}

@@ -1,0 +1,43 @@
+# Köpfe der Beiblätter, die keine Auswertung haben.
+#
+# ERZEUGT von `annex.py lesen <verzeichnis>`. Von Hand geändert wird hier nur
+# eine Zeile mit quelle = bild; alles andere überschreibt der nächste Lauf.
+#
+# Spalten: Datei · Art · Titel · Gutachten · Radtyp · Stand · Seiten ·
+#          Auflagen (;) · Quelle
+#
+# Art:  skizze        Anhang „Nacharbeitsprofile - Skizze Radhaus"
+#       radabdeckung  Anlage „Radabdeckung"
+#       unterlagen    Anlage „Technische Unterlagen" (Zeilen in anhang_unterlagen.tsv)
+#       formular      Vordruck der Anbauabnahme
+#
+# Quelle: text = aus der Textschicht gelesen und am Seitenbild bestätigt
+#         bild = nur am Seitenbild lesbar, die Datei hat keine Textschicht.
+#                Solche Zeilen lässt `lesen` stehen, statt sie zu löschen.
+#
+# WOZU: die Nacharbeitsauflagen verweisen im Wortlaut auf „den beigefügten
+# Anhang / das Hinweisblatt ‚Nacharbeitsprofile Fahrzeug'", die
+# Radabdeckungsauflagen auf die Anlage „Radabdeckung". Ohne diese Datei kennt
+# das Werkstattblatt diese Sätze, aber nicht die Blätter, die sie meinen.
+#
+# ACHTUNG, nicht ableitbar: welche Auflagennummern auf einem Blatt stehen, lässt
+# sich NICHT aus der Datenbank errechnen. Im Gutachten 366-0191-22-WIRD/N9
+# tragen die Fahrzeugzeilen zwölf Auflagen, die auf ein Hinweisblatt verweisen;
+# die Skizze „Radhaus" nennt davon acht, und die übrigen vier stehen auf
+# keinem der beiden Beiblätter des Bündels.
+#
+# Wird in run.sh nach dem Laden eingespielt und überlebt damit jedes Neuladen,
+# so wie overrides.tsv und momente.tsv.
+#
+64396700.pdf	formular	Anbauabnahme nach § 19 Abs. 3 StVZO — Nachweis gemäß § 19 Abs. 4 Satz 1 StVZO		OSA7	20.08.2024			text
+64396610.pdf	radabdeckung	Radabdeckung	366-0042-20-WIRD/N7	OSA7	20.08.2024	1 von 1	241;242;243;244;245;246;247;248;24C;24D;24J;24M	text
+66365610.pdf	radabdeckung	Radabdeckung	366-0009-25-WIRD	OBIS	12.11.2025	1 von 1	241;242;243;244;245;246;247;248;24C;24D;24J;24M	text
+67884610.pdf	radabdeckung	Radabdeckung	366-0016-22-WIRD/N4	AMO1	12.02.2026	1 von 1	241;242;243;244;245;246;247;248;24C;24D;24J;24M	text
+68764610.pdf	radabdeckung	Radabdeckung	366-0191-22-WIRD/N9	TKBY	03.08.2026	1 von 1	241;242;243;244;245;246;247;248;24C;24D;24J;24M	text
+64396410.pdf	skizze	Nacharbeitsprofile - Skizze Radhaus	366-0042-20-WIRD/N7	OSA7	20.08.2024	1 von 1	26B;26P;27B;27I;26N;26J;27F;27H	text
+66365410.pdf	skizze	Nacharbeitsprofile - Skizze Radhaus	366-0009-25-WIRD	OBIS	12.11.2025	1 von 1	26B;26P;27B;27I;26N;26J;27F;27H	text
+67884410.pdf	skizze	Nacharbeitsprofile - Skizze Radhaus	366-0016-22-WIRD/N4	AMO1	12.02.2026	1 von 1	26B;26P;27B;27I;26N;26J;27F;27H	text
+68764410.pdf	skizze	Nacharbeitsprofile - Skizze Radhaus	366-0191-22-WIRD/N9	TKBY	03.08.2026	1 von 1	26B;26P;27B;27I;26N;26J;27F;27H	text
+64396300.pdf	unterlagen	Technische Unterlagen	366-0042-20-WIRD/N7	OSA7	20.08.2024	1 von 1		text
+66365300.pdf	unterlagen	Technische Unterlagen	366-0009-25-WIRD	OBIS	12.11.2025	1 von 1		text
+67884300.pdf	unterlagen	Technische Unterlagen	366-0016-22-WIRD/N4	AMO1	12.02.2026	1 von 1		text

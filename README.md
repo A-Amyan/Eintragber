@@ -1,0 +1,65 @@
+# Eintragber
+
+Wheel, rim and tyre approval extraction with source-traceable workshop worksheets.
+
+Eintragber is the private repository for the wheel/tyre part of the Eintragbar project. The intended production hostname is https://www.eintragbar.de/. This repository does not change the existing website or its DNS.
+
+## What this project does
+
+The local application lets a workshop search by vehicle approval number (registration field K), or select a make, model, wheel and tyre. It presents the extracted installation conditions, tyre information, wheel variants, fastening hardware, torque evidence, abbreviations, general instructions and explicitly unresolved items. A Quelle link points to a source page with the relevant text/value highlighted. Manufacturer links remain available; the application does not offer original-PDF downloads.
+
+The current working view is based on 54 source documents, 422 pages and 2,088 application rows. The larger original database and document archive are separate inputs, not evidence that every archived document has passed the same audit.
+
+## Scope
+
+Included: wheel/rim and tyre extraction, wheel-specific clearance/bodywork conditions, wheel fastening and torque research, source preservation, local worksheet and verification code.
+
+Not included: independent suspension, lighting, spacer, brake or bodywork product catalogues; cross-category combination software; Salad/cloud credentials; unrelated projects or backups. References to those modifications inside a wheel approval remain part of the wheel document's conditions.
+
+All project documentation is in English. German technical quotations, the workshop interface and the six original Schema files retain their original wording. See [the source-language policy](docs/PROVENANCE.md).
+
+## Quick start
+
+Use Python 3.12 or newer. The publication copy was tested using a clean Python 3.12 virtual environment.
+
+```text
+python -m venv .venv
+.venv/Scripts/python -m pip install -r requirements.txt
+.venv/Scripts/python tools/fetch_data.py --group core
+.venv/Scripts/python run.py
+```
+
+On Linux/macOS, replace .venv/Scripts/python with .venv/bin/python. Data downloads require access to this private GitHub repository. The downloader reads GITHUB_TOKEN from the environment, or uses Git's existing credential helper; it never asks you to put a token in a command argument.
+
+Open http://127.0.0.1:8795/. On Windows, Start-Eintragber.ps1 is also available. An alternative port can be passed using --port. The server binds to loopback and does not start a cloud service.
+
+## Evidence status
+
+- 99 Schema checks pass; 1,101 audit entries cover the six files, including definitions, examples and comments.
+- All 2,088 current worksheets pass the local rendering regression.
+- The 363-case torque follow-up retains 176 resolved cases and 187 cases still open with source reasons.
+- 452 entries are only partially proven at full-clause level; eight Schema/source conflicts and 20 reviewed workshop source notices remain explicit.
+
+This is a research/workshop preparation preview, not a 100% semantic-completeness or legal-fitment declaration. Raw-text coverage, typed extraction, semantic scope, physical inspection and legal acceptance are different checks.
+
+## Cloudflare deployment
+
+A Cloudflare deployment architecture and the www.eintragbar.de domain plan are documented in [CLOUDFLARE.md](docs/CLOUDFLARE.md). The current runnable application is a local Python/SQLite service. Its Workers/D1/R2 production adapter is a future milestone; merely connecting the repository to Cloudflare Pages will not run this Python server.
+
+## Documentation
+
+- [Current status](docs/CURRENT_STATUS.md)
+- [Setup and datasets](docs/SETUP.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Extraction and review method](docs/EXTRACTION_METHOD.md)
+- [Database guide](docs/DATABASE.md)
+- [Provenance and source language](docs/PROVENANCE.md)
+- [Schema audit](docs/SCHEMA_AUDIT.md)
+- [Known issues](docs/KNOWN_ISSUES.md)
+- [Validation](docs/VALIDATION.md)
+- [Roadmap](ROADMAP.md)
+- [Changelog](CHANGELOG.md)
+- [Data and document policy](docs/DATA_POLICY.md)
+- [Publication manifest](data/source-origins.json)
+
+Large databases, original approval PDFs and review images are distributed only as checksummed assets of the private repository release. They are intentionally absent from ordinary source-code history.

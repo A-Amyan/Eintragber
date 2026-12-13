@@ -1,0 +1,53 @@
+{
+  "sample_file": 56,
+  "source_pdf": 54,
+  "page": 422,
+  "page_image": 422,
+  "block": 24753,
+  "fact": 4017,
+  "fact_block": 4017,
+  "visual_region": 110128,
+  "category_table": 569,
+  "category_cell": 24049,
+  "category_table_slot": 29692,
+  "category_ocr_page": 11,
+  "category_ocr_second": 11,
+  "category_page_issue": 0,
+  "finding": 447,
+  "category_clause": 1682,
+  "category_reference": 129,
+  "category_literal_check": 1391,
+  "visual_review_example": 2,
+  "native_characters_accounted_for": 950310,
+  "archive_groups": {
+    "006_oxigin": 10,
+    "009_01_aez": 9,
+    "009_02_dotz_obis_ttg100327": 6,
+    "009_02_dotz_osa7_abe": 10,
+    "009_03_dezent": 9,
+    "009_4_dotz4x4": 6,
+    "009_5_stahlrad": 6
+  },
+  "page_review_states": {
+    "image_text_review_required": 403,
+    "literal_and_semantic_review_pending": 19
+  },
+  "ocr_comparison_states": {
+    "character_disagreement": 119,
+    "missing_in_secondary": 8,
+    "new_in_secondary": 350,
+    "two_engine_exact_agreement": 914
+  },
+  "reference_states": {
+    "ambiguous": 2,
+    "linked_same_document": 126,
+    "missing_target": 1
+  },
+  "application_review_states": {
+    "application_or_prose_review_pending": 118,
+    "vehicle_variant_axle_and_conditions_pending": 1817
+  },
+  "meaning_complete": false,
+  "scope_complete": false,
+  "legacy_sha256_verified_unchanged": "97d9c3ad9b5525fb2e88979414153a42d2b742cef2d269906f9650ba624284f6"
+}

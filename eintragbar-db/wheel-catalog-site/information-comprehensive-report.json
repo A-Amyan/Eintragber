@@ -1,0 +1,117 @@
+{
+  "documents": 54,
+  "pages": 422,
+  "glyphs_and_anchors": [
+    950310,
+    950310
+  ],
+  "components": {
+    "drawing_reading": 39,
+    "native_line": 24585,
+    "ocr_comparison": 1391,
+    "ocr_line": 168,
+    "pdf_annotation": 12,
+    "table_cell": 24049,
+    "table_slot": 29692,
+    "visual_curve": 66,
+    "visual_image": 747,
+    "visual_line": 48,
+    "visual_rect": 109267
+  },
+  "unassigned_table_glyphs": 0,
+  "watermark_annotations": 12,
+  "image_bindings": 41,
+  "application_fields": {
+    "axis_header": 1,
+    "axle_condition_57F": 10,
+    "power": 1817,
+    "row_conditions": 1817,
+    "tire": 1812,
+    "tire_conditions": 1789,
+    "tire_with_conditions": 5,
+    "trade_name": 5,
+    "type_approval": 1153,
+    "vehicle_group": 659,
+    "vehicle_type": 1153,
+    "wheel_size": 23,
+    "wheel_variant": 23
+  },
+  "application_conditions": {
+    "cited_same_pdf_paragraph": 9614,
+    "cited_table_with_conditional_scope": 301,
+    "cited_typed_qualifier": 448,
+    "verified_physical_row_and_literal": 17248
+  },
+  "torque_observations": 1017,
+  "open_workshop_fields": {
+    "mounting_axle": 1514,
+    "mounting_torque": 319
+  },
+  "open_native_lines": 1236,
+  "open_graphic_details": {
+    "qr": 18,
+    "seal_austria": 5,
+    "seal_nord": 1,
+    "seal_signature": 6,
+    "signature": 6
+  },
+  "integrity_check": "ok",
+  "foreign_key_violations": 0,
+  "semantic_exhaustiveness_proven": false,
+  "new_clause_checks": {
+    "confirmed": 13821
+  },
+  "unresolved_clause_reasons": {},
+  "logo_literals": 672,
+  "geometric_clause_segments": 4202,
+  "visual_clause_continuation_rows": 473,
+  "qr_status": {
+    "decoded": 18
+  },
+  "qr_distinct_payloads": 7,
+  "new_native_clause_line_links": 64,
+  "seal_and_signature_status": {
+    "handwriting_unresolved": 6,
+    "seal_literal_read": 6,
+    "seal_read_handwriting_open": 6
+  },
+  "condition_anchor_count": 260112,
+  "condition_records_without_source_anchor": 0,
+  "raster_pages": 422,
+  "raster_raw_states": {
+    "native_geometry_agrees": 108231,
+    "native_geometry_disagrees": 10891,
+    "no_native_glyph_in_region": 3890
+  },
+  "raster_assessments": {
+    "existing_visual_literal": 586,
+    "image_only_candidate": 27,
+    "native_crop_edge_agrees": 59,
+    "native_readers_disagree": 10832,
+    "possible_layout_mark": 2676,
+    "reviewed_image_region": 601
+  },
+  "raster_open_priority": {
+    "numeric_or_scope_sensitive": 6734,
+    "ordinary": 7351
+  },
+  "native_to_raster_geometry": {
+    "all_glyph_centers_in_raster_words": 16672,
+    "native_only": 3006,
+    "partial_geometry": 1068,
+    "spacing": 3839
+  },
+  "native_nonspace_glyphs_and_raster_covered": [
+    800766,
+    753674
+  ],
+  "numeric_raster_visual_review": {
+    "resolved": 26
+  },
+  "raster_image_only_visual_reviews": 27,
+  "raster_open_categories": {
+    "native_readers_disagree": 10808,
+    "possible_layout_mark": 2676,
+    "reviewed_image_region": 601
+  }
+}

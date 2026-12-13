@@ -1,0 +1,141 @@
+{
+  "source_database": "wheel-catalog.sqlite",
+  "source_sha256": "e00ac5517a69c2b76b3670a96681daedc45fcaa8d27c17c7a3625c7cde22215a",
+  "documents": 54,
+  "pages": 422,
+  "native_glyphs": 950310,
+  "tokens": 126976,
+  "links": 118120,
+  "ocr_pages": 11,
+  "numeric_delta_pages": 315,
+  "statuses": [
+    {
+      "kind": "drawing_reading",
+      "status": "visually_read_region",
+      "count": 39
+    },
+    {
+      "kind": "native_line",
+      "status": "blank_or_spacing",
+      "count": 3839
+    },
+    {
+      "kind": "native_line",
+      "status": "linked_to_extraction",
+      "count": 6982
+    },
+    {
+      "kind": "native_line",
+      "status": "semantic_review_required",
+      "count": 13764
+    },
+    {
+      "kind": "ocr_comparison",
+      "status": "blank_or_spacing",
+      "count": 136
+    },
+    {
+      "kind": "ocr_comparison",
+      "status": "native_reading_supported",
+      "count": 198
+    },
+    {
+      "kind": "ocr_comparison",
+      "status": "readings_not_certified",
+      "count": 914
+    },
+    {
+      "kind": "ocr_comparison",
+      "status": "visual_disposition_recorded",
+      "count": 143
+    },
+    {
+      "kind": "ocr_line",
+      "status": "readings_not_certified",
+      "count": 168
+    },
+    {
+      "kind": "pdf_annotation",
+      "status": "annotation_review_required",
+      "count": 12
+    },
+    {
+      "kind": "table_cell",
+      "status": "blank_or_spacing",
+      "count": 389
+    },
+    {
+      "kind": "table_cell",
+      "status": "linked_to_extraction",
+      "count": 5690
+    },
+    {
+      "kind": "table_cell",
+      "status": "semantic_review_required",
+      "count": 17970
+    },
+    {
+      "kind": "table_slot",
+      "status": "grid_geometry_recorded",
+      "count": 29692
+    },
+    {
+      "kind": "visual_curve",
+      "status": "visual_read_required",
+      "count": 66
+    },
+    {
+      "kind": "visual_image",
+      "status": "visual_brand_read",
+      "count": 672
+    },
+    {
+      "kind": "visual_image",
+      "status": "visual_illustration_classified",
+      "count": 41
+    },
+    {
+      "kind": "visual_image",
+      "status": "visual_read_required",
+      "count": 34
+    },
+    {
+      "kind": "visual_line",
+      "status": "graphic_stroke_recorded",
+      "count": 48
+    },
+    {
+      "kind": "visual_rect",
+      "status": "graphic_stroke_recorded",
+      "count": 108924
+    },
+    {
+      "kind": "visual_rect",
+      "status": "visual_read_required",
+      "count": 343
+    }
+  ],
+  "torque": {
+    "torque_scope_open": 319,
+    "torque_with_source_context": 1498
+  },
+  "axis": {
+    "axis_only_inside_cited_conditional_combination": 288,
+    "both_axes_heading_per_size_conditions_preserved": 4,
+    "explicit_same_pdf_tire_condition": 10,
+    "explicit_table_header": 1,
+    "no_explicit_mounting_axis_in_row_or_bound_pair": 1514
+  },
+  "semantic_exhaustiveness_proven": false,
+  "integrity_check": "ok",
+  "visually_classified_raster_groups": 46,
+  "literal_quantity_observations": 835,
+  "document_label_candidates": 972,
+  "inventoried_tables": 569,
+  "open_workshop_fields": {
+    "mounting_axle": 1514,
+    "mounting_torque": 319
+  },
+  "numeric_token_difference_records": 1042,
+  "verified_source_line_anchors": true
+}

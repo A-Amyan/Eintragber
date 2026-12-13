@@ -1,0 +1,23 @@
+name: Wheel-only audit
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - name: Restore private core datasets
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python tools/fetch_data.py --group core
+      - run: python eintragbar-db/wheel-catalog-site/schema_rule_audit.py check
+      - run: python eintragbar-db/wheel-catalog-site/schema_rule_final_report.py
+      - run: python eintragbar-db/wheel-catalog-site/audit_schema_alignment.py --offline
+      - run: python eintragbar-db/wheel-catalog-site/audit_torque_followup.py --offline
+      - run: python tools/validate_package.py

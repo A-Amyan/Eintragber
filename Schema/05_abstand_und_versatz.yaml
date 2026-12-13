@@ -1,0 +1,204 @@
+# =====================================================================
+#  Teil 5 von 5: ABSTAND UND VERSATZ
+#
+#  Dieser Teil gehört zu KEINER Angabe und zu ALLEN. Er beschreibt
+#  nicht, WAS im Gutachten steht, sondern was die Textschicht aus dem
+#  Gedruckten macht — und was sie dabei verliert.
+#
+#  Jede Angabe in Teil 2 und 3 wird aus einer Textzeile geholt, und
+#  jede dieser Zeilen ist durch dieselbe Enge gegangen. Wer eine Angabe
+#  liest, ohne diesen Teil gelesen zu haben, liest sie auf Verdacht.
+# =====================================================================
+
+grundsatz:
+  was_pdftotext_liefert: >
+    `pdftotext -layout` legt Zeichen auf Spalten eines Rasters. Es
+    liefert Buchstaben an Positionen.
+  was_es_nicht_liefert: >
+    Die LINIEN des Gedruckten. Rahmen, Zellgrenzen und Spaltenstriche
+    sind im Text nicht vorhanden — an ihrer Stelle steht Leerraum, und
+    derselbe Leerraum entsteht auch INNERHALB einer Zelle.
+  folge: >
+    Ein Leerraum ist zweideutig, und zwar jedes Mal. Der Leser muss
+    sich entscheiden, und jede Entscheidung ist eine BEHAUPTUNG über
+    das Blatt — keine Ablesung. Welche Lesart stimmt, sagt allein das
+    Seitenbild.
+  regel: >
+    Jede Regel, die an Leerraum hängt, gehört hier beschrieben, im
+    Leser als SCHALTER geführt (`db/fahrzeugtabelle.py`,
+    `ZWEIFELSSCHALTER`) und von `werkzeug/zweifel.py` gemessen. Was
+    nicht als Schalter geführt wird, lässt sich später nicht mehr
+    befragen.
+
+# ---------------------------------------------------------------------
+#  A. ABSTAND — wie viel Leerraum eine Grenze ist
+# ---------------------------------------------------------------------
+
+abstand:
+  frage: Ab wie vielen Leerzeichen beginnt eine neue Spalte?
+  antwort: >
+    Es gibt keine feste Zahl. Derselbe Spaltenstrich erscheint je nach
+    Satzspiegel mit einem, zwei oder zehn Leerzeichen.
+  gemessene_faelle:
+    - fall: "`Vorderachse  Hinterachse` in der Mischbereifungstabelle"
+      muster_war: '`Vorderachse\s{2,}Hinterachse`'
+      meldete: 24 Gutachten ohne diese Kopfzeile
+      am_blatt: >
+        55-040924, Seite 21 — die Kopfzeile steht dort. In der
+        Textschicht dieser 24 trennt sie EIN Leerzeichen.
+      wahrheit: 0 Gutachten ohne Kopfzeile. Die Variante gibt es nicht.
+      lehre: >
+        Ein zu enges Abstandsmuster ERFINDET eine Dokumentenvariante.
+        Sie wäre beinahe ins Schema gekommen.
+    - fall: "`Auflagen zu ReifenAuflagen` — zwei Spaltennamen ohne Abstand"
+      meldete: die letzte Spaltenkante ist aus dem Kopf nicht ablesbar
+      betrifft: 8 Gutachten der Familie A
+      umgang: >
+        Die Kante wird aus den DATEN genommen, nicht aus dem Kopf.
+    - fall: Lastindex gegen Auflagenschlüssel
+      beschreibung: >
+        `215/50R17 91` und zwei Spalten weiter `11A; 247; 684` — beide
+        zwei- bis dreistellig, beide hinter der Reifengrösse.
+      umgang: >
+        ZWEI Schranken: höchstens zwei Leerzeichen Abstand UND Wert
+        zwischen 50 und 130. Eine allein genügt nicht.
+  regel_fuer_neue_muster: >
+    Ein Abstandsmuster wird nie enger geschrieben als nötig, und sein
+    Ergebnis gilt erst, wenn EIN Seitenbild es bestätigt hat. Eine
+    Zahl, die aus einem selbstgeschriebenen Muster kommt, ist eine
+    Aussage über das Muster.
+
+# ---------------------------------------------------------------------
+#  B. VERSATZ — Werte stehen nicht an ihrer Überschrift
+# ---------------------------------------------------------------------
+
+versatz:
+  frage: Steht ein Wert in der Spalte seines Spaltennamens?
+  antwort: >
+    Nein. Werte sind in ihrer Zelle rechtsbündig, zentriert oder
+    eingerückt gesetzt; `81-110` beginnt zwei Zeichen links von
+    `kW-Bereich`. Gemessen über den Vorrat: bis zu ACHT Zeichen
+    Abweichung in beide Richtungen.
+  folge: >
+    Jedes Spaltenfenster muss breiter sein als die Spalte — und ragt
+    damit in die Nachbarn.
+  gemessene_faelle:
+    - fall: "`GA` wurde `GA                    8`"
+      ursache: das Identitätsfenster nahm den Anfang der kW-Zelle mit
+      beleg: 55037924-1N-6-3-001
+    - fall: "`245G AMG` wurde `245G AMG e1`"
+      ursache: das Identitätsfenster nahm den Anfang der Genehmigung mit
+    - fall: "`32` verschwand hinter `2*..`"
+      ursache: >
+        das kW-Fenster enthielt den Rest der Genehmigungsnummer, und
+        die Erkennung eines einzelnen Wertes verlangt ein leeres Umfeld
+      beleg: 366-0028-16, NEXO
+    - fall: "`46` aus `2007/46` wurde eine Leistung"
+      umgang: "`RE_GEN_REST` wirft weg, was Stern oder Schrägstrich trägt"
+    - fall: "`247` aus der Auflagenspalte wurde eine Leistung"
+      ursache: >
+        ohne Reifen auf der Zeile reichte das kW-Fenster bis ans
+        Zeilenende
+      umgang: das Fenster endet bei `Reifenspalte + 6`
+      beleg: 366-0028-16, MITSUBISHI ASX
+
+# ---------------------------------------------------------------------
+#  C. DER SCHNITT — ein Fenster, das ein Wort zerteilt
+# ---------------------------------------------------------------------
+
+schnitt:
+  grundsatz: >
+    Ein Fenster, das ein Wort zerschneidet, liest das Wort des
+    NACHBARN. Lieber keine Angabe als eine halbe.
+  gemessene_faelle:
+    - fall: "`101W` wurde `10` kW"
+      wie: >
+        Der Lastindex bricht auf die nächste Zeile um; diese Zeile
+        trägt keine Reifengrösse, das kW-Fenster endet daher bei
+        `Reifenspalte + 6` — und das liegt zwischen `10` und `1W`.
+      zweite_folge: >
+        Eine neue kW-Angabe eröffnet eine neue Zelle. Die Zelle zerfiel
+        zusätzlich in zwei.
+      betraf: 10 Dokumente
+      beleg: 366-0062-14-WIRD-TG-N5-1
+    - fall: "`03-` wurde die Untergrenze einer Spanne 3 bis 85 kW"
+      wie: >
+        Die acht Zeichen nach links holten das Ende von
+        `e24*2007/46*0022*03-` herein. `RE_GEN_REST` greift nicht: es
+        sucht Stern oder Schrägstrich, der Schnitt liegt hinter beiden.
+      betraf: 1 Dokument
+      beleg: 55056224-1N-19-3-001
+  umgang: >
+    Das Fenster wird an beiden Enden aus dem Wort herausgeschoben:
+    beginnt es zwischen zwei Nicht-Leerzeichen, rückt der Anfang nach
+    rechts; endet es dort, rückt das Ende nach links.
+  schalter: FENSTER_SCHNEIDET
+  gefunden_durch: >
+    Keine Vergleichsmessung. Der Vergleich stellt Quelle und Bestand
+    gegenüber — und hier lasen BEIDE SEITEN dieselbe Stelle gleich
+    falsch. Gefunden hat es die Plausibilitätsprobe der Abnahme: 10 kW
+    fährt kein Serienwagen.
+  wirkung: >
+    deckungsgleiche Paare 92,3 % -> 93,3 %, Familie Lambsheim
+    91,1 % -> 96,0 %, erfundene Paare in `kw_pruefen` 35 -> 11.
+
+# ---------------------------------------------------------------------
+#  D. DIE LÜCKE — Weissraum in der Zelle oder Zellgrenze?
+# ---------------------------------------------------------------------
+
+luecke:
+  frage: >
+    Eine leere Identitätszelle zwischen zwei gefüllten: Grenze oder
+    Weissraum?
+  am_blatt_entschieden:
+    beleg: 13-TAAP-1843, Seite 6 (dazu 09-TAAP-2257 S. 6, 14-TARR-0275 S. 7)
+    was_dort_steht: |
+      NISSAN                 243   235/30R20
+                                   245/30R20
+      370Z                         305/25R20
+      Z34
+
+      e13*2001/116*1006*..
+    deutung: >
+      EINE Identitätszelle, EINE kW-Zelle, DREI Reifenzeilen. Die
+      Leerzeilen stehen INNERHALB der Zelle und trennen dort
+      Handelsbezeichnung, Fahrzeug-Typ und ABE-Nummer — genau wie der
+      dreistöckige Spaltenkopf es ansagt.
+  falsche_lesart_kostete: >
+    Der Typ wurde als leer gelesen, und die Reifen auf Höhe des
+    Handelsnamens entstanden zu keiner Zeile. 5 Verluste in 3
+    Gutachten, gefunden von `abnahme.py`, Prüfung Tabellenrest.
+  schalter: LUECKE_TRENNT
+  preis_der_berichtigung: >
+    Gegen den Bestand gemessen kostete die Umstellung 3 Paare
+    (Lambsheim 96,0 % -> 95,6 % deckungsgleich), brachte aber
+    gleichzeitig weniger erfundene Paare (`kw_pruefen` 35 -> 11) und
+    schloss den Tabellenrest auf 0. Die drei Paare sind NICHT erklärt
+    und stehen auf der Liste zum Nachsehen.
+
+# ---------------------------------------------------------------------
+#  E. DIE LISTE ZUM NACHSEHEN
+# ---------------------------------------------------------------------
+
+nachsehen:
+  werkzeug: werkzeug/zweifel.py
+  verfahren: >
+    Die Mehrdeutigkeit zu ZÄHLEN hilft nicht: leere Zellen stehen in
+    381 Dokumenten, am Fensterrand geschnittene Wörter in 1.097. Eine
+    Liste mit 1.097 Einträgen ist keine Liste.
+    Darum wird VERGLICHEN: der Vorrat wird einmal je Lesart gelesen,
+    gemeldet wird nur, wo die beiden auseinandergehen. Nur dort hat die
+    Mehrdeutigkeit eine Folge.
+  ergebnis:
+    LUECKE_TRENNT: 77 Dokumente lesen sich verschieden
+    FENSTER_SCHNEIDET: 157 Dokumente lesen sich verschieden
+    zusammen: 171 Dokumente, 15,1 % des Vorrats
+  ausgabe: >
+    `nachsehen.tsv` — Datei, Frage, SEITENZAHLEN, wie viele Paare
+    weg/neu/anders, ein Beispiel und der Satz, was am Blatt zu prüfen
+    ist. Sie entsteht bei jedem Lauf neu und gehört NICHT ins Archiv
+    (FALLSTRICKE 4.6).
+  pflicht: >
+    Eine Angabe aus einem Dokument dieser Liste wird ausgeliefert, aber
+    sie ist nicht nachgeprüft. Wer die Liste führt und nicht abarbeitet,
+    hat die Unsicherheit nur umbenannt.

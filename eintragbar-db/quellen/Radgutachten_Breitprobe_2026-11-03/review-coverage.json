@@ -1,0 +1,38 @@
+{
+  "source_sha256": "6ed7c03a324507f443835a63c12b67d285906dad2fba43292822f9390c4a6189",
+  "application_decision.vehicle_state": {
+    "source_identity_group_bound": 1817
+  },
+  "application_decision.axle_state": {
+    "explicit_same_pdf_tire_condition": 10,
+    "explicit_table_header": 1,
+    "not_explicitly_assigned": 1806
+  },
+  "application_decision.condition_state": {
+    "source_columns_bound": 46,
+    "source_columns_bound_definitions_review_pending": 1771
+  },
+  "application_decision.state": {
+    "source_row_bound_axis_or_scope_pending": 1817
+  },
+  "application_condition_review.state": {
+    "definition_unlocated": 10618,
+    "unique_same_pdf_candidate": 16993
+  },
+  "ocr_visual_queue.state": {
+    "native_glyph_corroboration": 198,
+    "ocr_agreement_unverified": 914,
+    "visual_read_required": 269,
+    "visually_read_crop": 10
+  },
+  "drawing_review.state": {
+    "drawing_or_reference_visual_review_required": 123,
+    "visual_panels_read_scope_by_code": 6
+  },
+  "evidence": 10257,
+  "application_evidence": 10267,
+  "drawing_fact": 21,
+  "drawing_application_reference": 1179,
+  "ocr_native_resolution": 198,
+  "ocr_visual_decision": 10
+}

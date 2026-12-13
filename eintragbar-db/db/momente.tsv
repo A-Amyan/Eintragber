@@ -1,0 +1,51 @@
+# Anzugsmomente, die aus der Momentzeile des Gutachtens zurueckgeholt wurden.
+#
+# Jede Zeile: Dateiname <TAB> Nm <TAB> Fahrzeugtypen (;) <TAB> Bedingung
+#
+# Die erste Auswertung las die Zahl aus der Spalte RECHTS vom Moment, dem
+# Fahrzeugtyp: aus "110 Nm fuer Typ : B5" wurde 5, aus "120 Nm fuer Typ : AS23"
+# wurde 23. Eine Radschraube M14 mit 5 Nm ist handfest.
+#
+# Jeder Wert hier wurde am SEITENBILD des Gutachtens geprueft, nicht nur in der
+# Textschicht — die Textschicht ist dasselbe Orakel, das den Fehler verursacht
+# hat. 14 von 14 stimmten ueberein.
+#
+# Diese Datei wird in run.sh nach load.py eingespielt und ueberlebt damit jedes
+# Neuladen, so wie overrides.tsv. Wer sie entfernt, bekommt die falschen Werte
+# zurueck — der Waechter im Export verschweigt sie dann, und das Blatt sagt
+# wieder "im Gutachten nachschlagen".
+64396558.pdf	110	B5	
+64396558.pdf	120	4B;4E;4F;4F1;8E;8H;8J;8P;8PA;8PB;8V	
+64396558.pdf	140	F3;GA;GY;8U;8U1	
+64396562.pdf	110	B5	
+64396562.pdf	120	4B;4E;4F;4F1;8E;8H;8J;8P;8PA;8PB;8V	
+64396562.pdf	140	F3;GA;GY;8U;8U1	
+64396565.pdf	120	8J;8P;8PA;8PB;8V	
+64396565.pdf	140	GY	
+64396566.pdf	120	NX;1Z;3T;5E;5L	
+64396566.pdf	140	NU	
+64396570.pdf	120	4G2	
+64396570.pdf	140	B8;B81;4G;4G1	erhöhtes Anzugsmoment
+66365509.pdf	110	1H	
+66365509.pdf	120	CS;C1;1J;1Y;6R;9C;9N	
+66365509.pdf	130	AW	
+66365523.pdf	120	AS23;AS23P-L;EP22-L	
+66365523.pdf	130	ZP2A;ZS3A	
+66365523.pdf	140	SEH3	
+66365525.pdf	110	B5	
+66365525.pdf	120	D2;4B;4E;4F;4F1;8E;8H;8V	
+66365525.pdf	140	F3;GA;GY;8U;8U1	
+66365540.pdf	120	NX;1Z;3T;5E	
+66365540.pdf	140	NU	
+66365570.pdf	108	ZE1	
+66365570.pdf	113	C13;J12	
+66365570.pdf	118	F15	
+66365570.pdf	120	V37	
+68764511.pdf	120	NX;1Z;3T;5E;5L	
+68764511.pdf	140	NS;NU;NZ;PS;3T	
+68764530.pdf	120	KL;1P;1PN;5F;5P;5PN	
+68764530.pdf	140	5FP	
+68764531.pdf	120	NX;1Z;3T;5E;5L	
+68764531.pdf	140	NU	
+68764535.pdf	120	B8;B81	
+68764535.pdf	140	F2	

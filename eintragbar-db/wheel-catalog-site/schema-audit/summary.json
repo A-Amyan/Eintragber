@@ -1,0 +1,1024 @@
+{
+  "source_files": 6,
+  "yaml_scalars": 1069,
+  "comment_blocks": 25,
+  "inline_comments": 7,
+  "ledger_rows": 1101,
+  "statuses": {
+    "comment_contract_recorded": 30,
+    "data_contract_mapped": 89,
+    "extractor_contract_ready_display_integration_open": 12,
+    "implemented_source_scope_open": 18,
+    "legacy_open_flag_reassessed": 7,
+    "manual_workflow_not_triggered": 7,
+    "not_implemented_external_authority": 1,
+    "occurrence_measured_in_frozen_corpus": 80,
+    "partial_rule_test_coverage": 452,
+    "presentation_contract_not_reassessed": 33,
+    "reference_preserved_not_current_measurement": 244,
+    "schema_conflict_open": 8,
+    "semantic_textrest_review_open": 3,
+    "source_location_contract_checked": 106,
+    "typed_field_coverage_open": 11
+  },
+  "checks": 99,
+  "source_findings": 35,
+  "field_presence": [
+    {
+      "field": "fahrzeugtyp",
+      "family": "A_fahrzeugtyp",
+      "documents": 24,
+      "present": 24,
+      "expected": "immer",
+      "sources": "[\"schema_value:vehicle_type_set\",\"schema_type_approval\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "fahrzeugtyp",
+      "family": "B_handelsbezeichnung",
+      "documents": 4,
+      "present": 4,
+      "expected": "immer",
+      "sources": "[\"schema_value:vehicle_type_set\",\"schema_type_approval\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "fahrzeugtyp",
+      "family": "C_motorleistung",
+      "documents": 2,
+      "present": 2,
+      "expected": "immer",
+      "sources": "[\"schema_value:vehicle_type_set\",\"schema_type_approval\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "reifengroesse",
+      "family": "A_fahrzeugtyp",
+      "documents": 24,
+      "present": 24,
+      "expected": "immer",
+      "sources": "[\"schema_value:tire_specification\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "reifengroesse",
+      "family": "B_handelsbezeichnung",
+      "documents": 4,
+      "present": 4,
+      "expected": "immer",
+      "sources": "[\"schema_value:tire_specification\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "reifengroesse",
+      "family": "C_motorleistung",
+      "documents": 2,
+      "present": 2,
+      "expected": "immer",
+      "sources": "[\"schema_value:tire_specification\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "betriebserlaubnis",
+      "family": "A_fahrzeugtyp",
+      "documents": 24,
+      "present": 24,
+      "expected": "immer",
+      "sources": "[\"schema_value:approval_set\",\"schema_type_approval\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "betriebserlaubnis",
+      "family": "B_handelsbezeichnung",
+      "documents": 4,
+      "present": 4,
+      "expected": "immer",
+      "sources": "[\"schema_value:approval_set\",\"schema_type_approval\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "betriebserlaubnis",
+      "family": "C_motorleistung",
+      "documents": 2,
+      "present": 2,
+      "expected": "immer",
+      "sources": "[\"schema_value:approval_set\",\"schema_type_approval\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "verkaufsbezeichnung",
+      "family": "A_fahrzeugtyp",
+      "documents": 24,
+      "present": 24,
+      "expected": "immer",
+      "sources": "[\"schema_value:trade_name\",\"schema_case:model\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "verkaufsbezeichnung",
+      "family": "B_handelsbezeichnung",
+      "documents": 4,
+      "present": 4,
+      "expected": "immer",
+      "sources": "[\"schema_value:trade_name\",\"schema_case:model\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "verkaufsbezeichnung",
+      "family": "C_motorleistung",
+      "documents": 2,
+      "present": 2,
+      "expected": "immer",
+      "sources": "[\"schema_value:trade_name\",\"schema_case:model\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "leistung",
+      "family": "A_fahrzeugtyp",
+      "documents": 24,
+      "present": 24,
+      "expected": "meist",
+      "sources": "[\"schema_value:engine_power_kw\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "leistung",
+      "family": "B_handelsbezeichnung",
+      "documents": 4,
+      "present": 4,
+      "expected": "immer",
+      "sources": "[\"schema_value:engine_power_kw\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "leistung",
+      "family": "C_motorleistung",
+      "documents": 2,
+      "present": 2,
+      "expected": "immer",
+      "sources": "[\"schema_value:engine_power_kw\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "auflagen",
+      "family": "A_fahrzeugtyp",
+      "documents": 24,
+      "present": 24,
+      "expected": "immer",
+      "sources": "[\"schema_condition\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "auflagen",
+      "family": "B_handelsbezeichnung",
+      "documents": 4,
+      "present": 4,
+      "expected": "immer",
+      "sources": "[\"schema_condition\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "auflagen",
+      "family": "C_motorleistung",
+      "documents": 2,
+      "present": 2,
+      "expected": "immer",
+      "sources": "[\"schema_condition\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "radgroesse",
+      "family": "A_fahrzeugtyp",
+      "documents": 24,
+      "present": 24,
+      "expected": "immer",
+      "sources": "[\"schema_document_dimension:rim_dimensions\",\"schema_technical_value:rim_size\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "radgroesse",
+      "family": "B_handelsbezeichnung",
+      "documents": 4,
+      "present": 4,
+      "expected": "immer",
+      "sources": "[\"schema_document_dimension:rim_dimensions\",\"schema_technical_value:rim_size\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "radgroesse",
+      "family": "C_motorleistung",
+      "documents": 2,
+      "present": 2,
+      "expected": "immer",
+      "sources": "[\"schema_document_dimension:rim_dimensions\",\"schema_technical_value:rim_size\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "einpresstiefe",
+      "family": "A_fahrzeugtyp",
+      "documents": 24,
+      "present": 24,
+      "expected": "immer",
+      "sources": "[\"schema_document_dimension:offset_mm\",\"schema_technical_value:offset\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "einpresstiefe",
+      "family": "B_handelsbezeichnung",
+      "documents": 4,
+      "present": 4,
+      "expected": "immer",
+      "sources": "[\"schema_document_dimension:offset_mm\",\"schema_technical_value:offset\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "einpresstiefe",
+      "family": "C_motorleistung",
+      "documents": 2,
+      "present": 2,
+      "expected": "immer",
+      "sources": "[\"schema_document_dimension:offset_mm\",\"schema_technical_value:offset\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "lochkreis",
+      "family": "A_fahrzeugtyp",
+      "documents": 24,
+      "present": 24,
+      "expected": "immer",
+      "sources": "[\"schema_document_dimension:bolt_pattern\",\"schema_technical_value:wheel_pcd\",\"schema_technical_value:wheel_pcd_bore\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "lochkreis",
+      "family": "B_handelsbezeichnung",
+      "documents": 4,
+      "present": 4,
+      "expected": "immer",
+      "sources": "[\"schema_document_dimension:bolt_pattern\",\"schema_technical_value:wheel_pcd\",\"schema_technical_value:wheel_pcd_bore\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "lochkreis",
+      "family": "C_motorleistung",
+      "documents": 2,
+      "present": 2,
+      "expected": "immer",
+      "sources": "[\"schema_document_dimension:bolt_pattern\",\"schema_technical_value:wheel_pcd\",\"schema_technical_value:wheel_pcd_bore\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "befestigungsmittel",
+      "family": "A_fahrzeugtyp",
+      "documents": 24,
+      "present": 22,
+      "expected": "immer",
+      "sources": "[\"schema_fastener_option\",\"schema_rule_c_fastener\",\"schema_rule_hardware_statement\"]",
+      "state": "required_field_coverage_gap",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "befestigungsmittel",
+      "family": "B_handelsbezeichnung",
+      "documents": 4,
+      "present": 4,
+      "expected": "immer",
+      "sources": "[\"schema_fastener_option\",\"schema_rule_c_fastener\",\"schema_rule_hardware_statement\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "befestigungsmittel",
+      "family": "C_motorleistung",
+      "documents": 2,
+      "present": 2,
+      "expected": "immer",
+      "sources": "[\"schema_fastener_option\",\"schema_rule_c_fastener\",\"schema_rule_hardware_statement\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "anzugsmoment",
+      "family": "A_fahrzeugtyp",
+      "documents": 24,
+      "present": 21,
+      "expected": "meist",
+      "sources": "[\"torque_followup_review\",\"schema_torque_candidate\",\"schema_fastener_option\",\"schema_rule_c_fastener\",\"full_mounting_torque\",\"schema_exact_torque\",\"application_type_torque\",\"manufacturer_torque_review\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "anzugsmoment",
+      "family": "B_handelsbezeichnung",
+      "documents": 4,
+      "present": 4,
+      "expected": "immer",
+      "sources": "[\"torque_followup_review\",\"schema_torque_candidate\",\"schema_fastener_option\",\"schema_rule_c_fastener\",\"full_mounting_torque\",\"schema_exact_torque\",\"application_type_torque\",\"manufacturer_torque_review\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "anzugsmoment",
+      "family": "C_motorleistung",
+      "documents": 2,
+      "present": 2,
+      "expected": "immer",
+      "sources": "[\"torque_followup_review\",\"schema_torque_candidate\",\"schema_fastener_option\",\"schema_rule_c_fastener\",\"full_mounting_torque\",\"schema_exact_torque\",\"application_type_torque\",\"manufacturer_torque_review\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "lastindex",
+      "family": "A_fahrzeugtyp",
+      "documents": 24,
+      "present": 23,
+      "expected": "meist",
+      "sources": "[\"schema_value:tire_specification.load_index\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "lastindex",
+      "family": "B_handelsbezeichnung",
+      "documents": 4,
+      "present": 0,
+      "expected": "selten",
+      "sources": "[\"schema_value:tire_specification.load_index\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "lastindex",
+      "family": "C_motorleistung",
+      "documents": 2,
+      "present": 0,
+      "expected": "nie",
+      "sources": "[\"schema_value:tire_specification.load_index\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "geschwindigkeitsindex",
+      "family": "A_fahrzeugtyp",
+      "documents": 24,
+      "present": 14,
+      "expected": "meist",
+      "sources": "[\"schema_value:tire_specification.speed\",\"schema_value:tire_specification.construction\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "geschwindigkeitsindex",
+      "family": "B_handelsbezeichnung",
+      "documents": 4,
+      "present": 0,
+      "expected": "selten",
+      "sources": "[\"schema_value:tire_specification.speed\",\"schema_value:tire_specification.construction\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "geschwindigkeitsindex",
+      "family": "C_motorleistung",
+      "documents": 2,
+      "present": 0,
+      "expected": "nie",
+      "sources": "[\"schema_value:tire_specification.speed\",\"schema_value:tire_specification.construction\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "nacharbeit",
+      "family": "A_fahrzeugtyp",
+      "documents": 24,
+      "present": 14,
+      "expected": "meist",
+      "sources": "[\"schema_profile_value\",\"schema_profile_link\",\"schema_condition\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "nacharbeit",
+      "family": "B_handelsbezeichnung",
+      "documents": 4,
+      "present": 0,
+      "expected": "nie",
+      "sources": "[\"schema_profile_value\",\"schema_profile_link\",\"schema_condition\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "nacharbeit",
+      "family": "C_motorleistung",
+      "documents": 2,
+      "present": 0,
+      "expected": "nie",
+      "sources": "[\"schema_profile_value\",\"schema_profile_link\",\"schema_condition\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "radlast",
+      "family": "A_fahrzeugtyp",
+      "documents": 24,
+      "present": 22,
+      "expected": "immer",
+      "sources": "[\"schema_technical_value:wheel_load\",\"schema_technical_value:tested_wheel_load\"]",
+      "state": "required_field_coverage_gap",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "radlast",
+      "family": "B_handelsbezeichnung",
+      "documents": 4,
+      "present": 4,
+      "expected": "immer",
+      "sources": "[\"schema_technical_value:wheel_load\",\"schema_technical_value:tested_wheel_load\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "radlast",
+      "family": "C_motorleistung",
+      "documents": 2,
+      "present": 2,
+      "expected": "immer",
+      "sources": "[\"schema_technical_value:wheel_load\",\"schema_technical_value:tested_wheel_load\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "abrollumfang",
+      "family": "A_fahrzeugtyp",
+      "documents": 24,
+      "present": 22,
+      "expected": "immer",
+      "sources": "[\"schema_technical_value:rolling_circumference\",\"schema_technical_value:test_rolling_circumference\"]",
+      "state": "required_field_coverage_gap",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "abrollumfang",
+      "family": "B_handelsbezeichnung",
+      "documents": 4,
+      "present": 4,
+      "expected": "immer",
+      "sources": "[\"schema_technical_value:rolling_circumference\",\"schema_technical_value:test_rolling_circumference\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "abrollumfang",
+      "family": "C_motorleistung",
+      "documents": 2,
+      "present": 2,
+      "expected": "immer",
+      "sources": "[\"schema_technical_value:rolling_circumference\",\"schema_technical_value:test_rolling_circumference\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "gueltig_ab_fertigdatum",
+      "family": "A_fahrzeugtyp",
+      "documents": 24,
+      "present": 22,
+      "expected": "immer",
+      "sources": "[\"schema_technical_value:manufacturing_date\",\"schema_rule_technical_cell:manufacturing_date\"]",
+      "state": "required_field_coverage_gap",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "gueltig_ab_fertigdatum",
+      "family": "B_handelsbezeichnung",
+      "documents": 4,
+      "present": 0,
+      "expected": "nie",
+      "sources": "[\"schema_technical_value:manufacturing_date\",\"schema_rule_technical_cell:manufacturing_date\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "gueltig_ab_fertigdatum",
+      "family": "C_motorleistung",
+      "documents": 2,
+      "present": 1,
+      "expected": "nie",
+      "sources": "[\"schema_technical_value:manufacturing_date\",\"schema_rule_technical_cell:manufacturing_date\"]",
+      "state": "source_counterexample_to_never",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "zentrierring",
+      "family": "A_fahrzeugtyp",
+      "documents": 24,
+      "present": 22,
+      "expected": "immer",
+      "sources": "[\"schema_technical_value:centring_ring\",\"schema_rule_technical_cell:centring_ring\"]",
+      "state": "required_field_coverage_gap",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "zentrierring",
+      "family": "B_handelsbezeichnung",
+      "documents": 4,
+      "present": 4,
+      "expected": "immer",
+      "sources": "[\"schema_technical_value:centring_ring\",\"schema_rule_technical_cell:centring_ring\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "zentrierring",
+      "family": "C_motorleistung",
+      "documents": 2,
+      "present": 2,
+      "expected": "immer",
+      "sources": "[\"schema_technical_value:centring_ring\",\"schema_rule_technical_cell:centring_ring\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "montageposition",
+      "family": "A_fahrzeugtyp",
+      "documents": 24,
+      "present": 3,
+      "expected": "meist",
+      "sources": "[\"schema_value:mounting_position_statement\",\"application_scope_recheck:mounting_axle\",\"schema_rule_c_fastener:axles\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "montageposition",
+      "family": "B_handelsbezeichnung",
+      "documents": 4,
+      "present": 0,
+      "expected": "meist",
+      "sources": "[\"schema_value:mounting_position_statement\",\"application_scope_recheck:mounting_axle\",\"schema_rule_c_fastener:axles\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "montageposition",
+      "family": "C_motorleistung",
+      "documents": 2,
+      "present": 2,
+      "expected": "immer",
+      "sources": "[\"schema_value:mounting_position_statement\",\"application_scope_recheck:mounting_axle\",\"schema_rule_c_fastener:axles\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "mischbereifung",
+      "family": "A_fahrzeugtyp",
+      "documents": 24,
+      "present": 6,
+      "expected": "meist",
+      "sources": "[\"schema_pair_link\",\"staggered_tire_row\",\"labelled_tire_pair\",\"schema_inline_tire\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "mischbereifung",
+      "family": "B_handelsbezeichnung",
+      "documents": 4,
+      "present": 3,
+      "expected": "meist",
+      "sources": "[\"schema_pair_link\",\"staggered_tire_row\",\"labelled_tire_pair\",\"schema_inline_tire\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "mischbereifung",
+      "family": "C_motorleistung",
+      "documents": 2,
+      "present": 2,
+      "expected": "immer",
+      "sources": "[\"schema_pair_link\",\"staggered_tire_row\",\"labelled_tire_pair\",\"schema_inline_tire\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "genehmigungsfenster",
+      "family": "A_fahrzeugtyp",
+      "documents": 24,
+      "present": 11,
+      "expected": "meist",
+      "sources": "[\"schema_value:approval_extension_window\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "genehmigungsfenster",
+      "family": "B_handelsbezeichnung",
+      "documents": 4,
+      "present": 0,
+      "expected": "nie",
+      "sources": "[\"schema_value:approval_extension_window\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "genehmigungsfenster",
+      "family": "C_motorleistung",
+      "documents": 2,
+      "present": 0,
+      "expected": "nie",
+      "sources": "[\"schema_value:approval_extension_window\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "fahrzeughersteller",
+      "family": "A_fahrzeugtyp",
+      "documents": 24,
+      "present": 24,
+      "expected": "immer",
+      "sources": "[\"schema_value:vehicle_make\",\"schema_case:make\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "fahrzeughersteller",
+      "family": "B_handelsbezeichnung",
+      "documents": 4,
+      "present": 4,
+      "expected": "meist",
+      "sources": "[\"schema_value:vehicle_make\",\"schema_case:make\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "fahrzeughersteller",
+      "family": "C_motorleistung",
+      "documents": 2,
+      "present": 2,
+      "expected": "immer",
+      "sources": "[\"schema_value:vehicle_make\",\"schema_case:make\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "gutachten_nummer",
+      "family": "A_fahrzeugtyp",
+      "documents": 24,
+      "present": 24,
+      "expected": "immer",
+      "sources": "[\"schema_rule_document_metadata:report_number\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "gutachten_nummer",
+      "family": "B_handelsbezeichnung",
+      "documents": 4,
+      "present": 4,
+      "expected": "immer",
+      "sources": "[\"schema_rule_document_metadata:report_number\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "gutachten_nummer",
+      "family": "C_motorleistung",
+      "documents": 2,
+      "present": 2,
+      "expected": "immer",
+      "sources": "[\"schema_rule_document_metadata:report_number\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "abe_nummer",
+      "family": "A_fahrzeugtyp",
+      "documents": 24,
+      "present": 24,
+      "expected": "immer",
+      "sources": "[\"schema_rule_document_metadata:wheel_approval_number\",\"schema_document_admission\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "abe_nummer",
+      "family": "B_handelsbezeichnung",
+      "documents": 4,
+      "present": 4,
+      "expected": "immer",
+      "sources": "[\"schema_rule_document_metadata:wheel_approval_number\",\"schema_document_admission\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "abe_nummer",
+      "family": "C_motorleistung",
+      "documents": 2,
+      "present": 2,
+      "expected": "immer",
+      "sources": "[\"schema_rule_document_metadata:wheel_approval_number\",\"schema_document_admission\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "benennungsstelle",
+      "family": "A_fahrzeugtyp",
+      "documents": 24,
+      "present": 24,
+      "expected": "immer",
+      "sources": "[\"schema_rule_document_metadata:kba_p_registration\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "benennungsstelle",
+      "family": "B_handelsbezeichnung",
+      "documents": 4,
+      "present": 4,
+      "expected": "meist",
+      "sources": "[\"schema_rule_document_metadata:kba_p_registration\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "benennungsstelle",
+      "family": "C_motorleistung",
+      "documents": 2,
+      "present": 1,
+      "expected": "selten",
+      "sources": "[\"schema_rule_document_metadata:kba_p_registration\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "stand",
+      "family": "A_fahrzeugtyp",
+      "documents": 24,
+      "present": 24,
+      "expected": "immer",
+      "sources": "[\"schema_rule_document_metadata:report_date\",\"schema_document_fact:report_date\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "stand",
+      "family": "B_handelsbezeichnung",
+      "documents": 4,
+      "present": 0,
+      "expected": "meist",
+      "sources": "[\"schema_rule_document_metadata:report_date\",\"schema_document_fact:report_date\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "stand",
+      "family": "C_motorleistung",
+      "documents": 2,
+      "present": 0,
+      "expected": "meist",
+      "sources": "[\"schema_rule_document_metadata:report_date\",\"schema_document_fact:report_date\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "zubehoer",
+      "family": "A_fahrzeugtyp",
+      "documents": 24,
+      "present": 23,
+      "expected": "meist",
+      "sources": "[\"schema_rule_document_metadata:accessory_statement\",\"schema_rule_c_fastener:kit\",\"schema_condition\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "zubehoer",
+      "family": "B_handelsbezeichnung",
+      "documents": 4,
+      "present": 0,
+      "expected": "meist",
+      "sources": "[\"schema_rule_document_metadata:accessory_statement\",\"schema_rule_c_fastener:kit\",\"schema_condition\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "zubehoer",
+      "family": "C_motorleistung",
+      "documents": 2,
+      "present": 1,
+      "expected": "immer",
+      "sources": "[\"schema_rule_document_metadata:accessory_statement\",\"schema_rule_c_fastener:kit\",\"schema_condition\"]",
+      "state": "required_field_coverage_gap",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "allgemeine_hinweise",
+      "family": "A_fahrzeugtyp",
+      "documents": 24,
+      "present": 22,
+      "expected": "immer",
+      "sources": "[\"schema_general_note\"]",
+      "state": "required_field_coverage_gap",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "allgemeine_hinweise",
+      "family": "B_handelsbezeichnung",
+      "documents": 4,
+      "present": 2,
+      "expected": "immer",
+      "sources": "[\"schema_general_note\"]",
+      "state": "required_field_coverage_gap",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "allgemeine_hinweise",
+      "family": "C_motorleistung",
+      "documents": 2,
+      "present": 2,
+      "expected": "immer",
+      "sources": "[\"schema_general_note\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "modelljahr",
+      "family": "A_fahrzeugtyp",
+      "documents": 24,
+      "present": 6,
+      "expected": "meist",
+      "sources": "[\"schema_value:model_year_qualifier\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "modelljahr",
+      "family": "B_handelsbezeichnung",
+      "documents": 4,
+      "present": 3,
+      "expected": "meist",
+      "sources": "[\"schema_value:model_year_qualifier\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "modelljahr",
+      "family": "C_motorleistung",
+      "documents": 2,
+      "present": 1,
+      "expected": "meist",
+      "sources": "[\"schema_value:model_year_qualifier\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "antriebsart",
+      "family": "A_fahrzeugtyp",
+      "documents": 24,
+      "present": 18,
+      "expected": "immer",
+      "sources": "[\"schema_drive_note\"]",
+      "state": "required_field_coverage_gap",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "antriebsart",
+      "family": "B_handelsbezeichnung",
+      "documents": 4,
+      "present": 1,
+      "expected": "immer",
+      "sources": "[\"schema_drive_note\"]",
+      "state": "required_field_coverage_gap",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "antriebsart",
+      "family": "C_motorleistung",
+      "documents": 2,
+      "present": 0,
+      "expected": "meist",
+      "sources": "[\"schema_drive_note\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "ausfuehrungen",
+      "family": "A_fahrzeugtyp",
+      "documents": 24,
+      "present": 24,
+      "expected": "immer",
+      "sources": "[\"schema_technical_value\",\"schema_rule_technical_cell\",\"schema_value:source_wheel_variant\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "ausfuehrungen",
+      "family": "B_handelsbezeichnung",
+      "documents": 4,
+      "present": 4,
+      "expected": "immer",
+      "sources": "[\"schema_technical_value\",\"schema_rule_technical_cell\",\"schema_value:source_wheel_variant\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "ausfuehrungen",
+      "family": "C_motorleistung",
+      "documents": 2,
+      "present": 2,
+      "expected": "immer",
+      "sources": "[\"schema_technical_value\",\"schema_rule_technical_cell\",\"schema_value:source_wheel_variant\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "pruefungen",
+      "family": "A_fahrzeugtyp",
+      "documents": 24,
+      "present": 0,
+      "expected": "meist",
+      "sources": "[\"schema_document_section:performed_tests\",\"schema_document_section:chassis_strength_tests\",\"schema_rule_document_metadata:test_standard_statement\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "pruefungen",
+      "family": "B_handelsbezeichnung",
+      "documents": 4,
+      "present": 4,
+      "expected": "immer",
+      "sources": "[\"schema_document_section:performed_tests\",\"schema_document_section:chassis_strength_tests\",\"schema_rule_document_metadata:test_standard_statement\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "pruefungen",
+      "family": "C_motorleistung",
+      "documents": 2,
+      "present": 1,
+      "expected": "immer",
+      "sources": "[\"schema_document_section:performed_tests\",\"schema_document_section:chassis_strength_tests\",\"schema_rule_document_metadata:test_standard_statement\"]",
+      "state": "required_field_coverage_gap",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "auftraggeber",
+      "family": "A_fahrzeugtyp",
+      "documents": 24,
+      "present": 24,
+      "expected": "immer",
+      "sources": "[\"schema_document_section:commissioning_party\",\"schema_document_section:manufacturer_label\",\"schema_rule_document_metadata:commissioning_party\",\"schema_rule_document_metadata:wheel_manufacturer_label\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "auftraggeber",
+      "family": "B_handelsbezeichnung",
+      "documents": 4,
+      "present": 4,
+      "expected": "immer",
+      "sources": "[\"schema_document_section:commissioning_party\",\"schema_document_section:manufacturer_label\",\"schema_rule_document_metadata:commissioning_party\",\"schema_rule_document_metadata:wheel_manufacturer_label\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    },
+    {
+      "field": "auftraggeber",
+      "family": "C_motorleistung",
+      "documents": 2,
+      "present": 2,
+      "expected": "immer",
+      "sources": "[\"schema_document_section:commissioning_party\",\"schema_document_section:manufacturer_label\",\"schema_rule_document_metadata:commissioning_party\",\"schema_rule_document_metadata:wheel_manufacturer_label\"]",
+      "state": "sample_presence_recorded",
+      "reason": "Presence counts are table-level typed-or-literal coverage, not semantic fitment completeness; source-table qualifiers and absent data remain explicit."
+    }
+  ],
+  "application_geometry": {
+    "application_cells": 6748,
+    "conflicts": []
+  },
+  "non_application_geometry_differences": 248,
+  "scope_note": "Complete source inventory and explicit statuses; not a claim that every Schema rule or every source scope is closed."
+}

@@ -1,0 +1,106 @@
+# Der Abnahme-Katalog: die FORMEN des heutigen Bestands.
+#
+# Geschrieben von `werkzeug/abnahme.py lernen`, gelesen von
+# `werkzeug/abnahme.py pruefen`. Ein Dokument, dessen Kopfzone oder
+# dessen Kopfwörter hier fehlen, wird als [FUND] gemeldet — nicht
+# als Fehler: es ist unbekannt, nicht falsch.
+#
+# GRENZE. Gelernt wird aus dem Bestand. Ein Mangel, den alle
+# Dokumente einer Familie teilen, steht damit hier als Normalform.
+# Der Katalog findet das Abweichende, nicht das Falsche.
+#
+# Gelernt aus 1130 Textdateien.
+
+kopfzonen:
+  A_fahrzeugtyp:
+    - "Fahrzeugtyp Betriebserlaubnis kW Reifen Auflagen / Auflagen zu Reifen"
+    - "Fahrzeugtyp Betriebserlaubnis kW Reifen Auflagen zu Reifen Auflagen"
+    - "Fahrzeugtyp Betriebserlaubnis kW Reifen Auflagen zu Reifen Auflagen / ÃNN QNOSLFLO"
+    - "Fahrzeugtyp Betriebserlaubnis kW Reifen Auflagen zu ReifenAuflagen"
+    - "Fahrzeugtyp Betriebserlaubnis kW Reifen Radgröße Radaus- Hinweise / führung"
+  B_handelsbezeichnung:
+    - "Handelsbezeichnung kW Bereich Reifen/ Reifenbezogene Auflagen Allgemeine / Fahrzeug-Typ Zusatz und Hinweise Auflagen und / ABE/EWG-Nr. Hinweise"
+    - "Handelsbezeichnung kW- Reifen Reifenbezogene Auflagen und Auflagen und / Fahrzeug-Typ Bereich Hinweise Hinweise / ABE/EWG-Nr."
+    - "Handelsbezeichnung kW- Reifen Reifenbezogene Auflagen und Hinweise / Fahrzeug-Typ Bereich Auflagen und / ABE/EWG-Nr. Hinweise"
+    - "Handelsbezeichnung kW-Bereich Reifen Reifenbezogene Auflagen und / Fahrzeug-Typ Auflagen und Hinweise Hinweise / ABE/EWG-Nr."
+    - "Handelsbezeichnung kW-Bereich Reifen Reifenbezogene Auflagen und Auflagen und / Fahrzeug-Typ Hinweise Hinweise / ABE/EWG-Nr."
+    - "Handelsbezeichnung kW-Bereich Reifen Reifenbezogene Auflagen und Auflagen und / Fahrzeug-Typ Hinweise Hinweise / ABE/EWG-Nr. / Seat Leon / Cupra Leon K8e R09 T87 T91 A01 A12 A14"
+    - "Handelsbezeichnung kW-Bereich Reifen Reifenbezogene Auflagen und Hin- Auflagen und / Fahrzeug-Typ weise Hinweise / ABE/EWG-Nr."
+    - "Handelsbezeichnung kW-Bereich Reifen Reifenbezogene Auflagen und Hinweise Auflagen und / Fahrzeug-Typ Power range Tire size Tire-referenced stipulations and notes Hinweise/ / ABE/EWG-Nr. Additional / Vehicle manufacturer/ stipulations and / model name/ type/ notes / approval number"
+  C_motorleistung:
+    - "Motorleistung Handelsbezeichnungen zulässige Reifengrößen Auflagen und Hinweise"
+    - "Motorleistung Handelsbezeichnungen zulässige Reifengrößen Auflagen und Hinweise / (kW) vorne und hinten, ggf. Auflagen"
+
+wortschatz:
+  A_fahrzeugtyp:
+    - "Auflagen"
+    - "Betriebserlaubnis"
+    - "Fahrzeugtyp"
+    - "Hinweise"
+    - "QNOSLFLO"
+    - "Radaus-"
+    - "Radgröße"
+    - "Reifen"
+    - "ReifenAuflagen"
+    - "führung"
+    - "kW"
+    - "zu"
+    - "ÃNN"
+  B_handelsbezeichnung:
+    - "/"
+    - "A01"
+    - "A12"
+    - "A14"
+    - "ABE/EWG-Nr."
+    - "Additional"
+    - "Allgemeine"
+    - "Auflagen"
+    - "Bereich"
+    - "Cupra"
+    - "Fahrzeug-Typ"
+    - "Handelsbezeichnung"
+    - "Hin-"
+    - "Hinweise"
+    - "Hinweise/"
+    - "K8e"
+    - "Leon"
+    - "Power"
+    - "R09"
+    - "Reifen"
+    - "Reifen/"
+    - "Reifenbezogene"
+    - "Seat"
+    - "T87"
+    - "T91"
+    - "Tire"
+    - "Tire-referenced"
+    - "Vehicle"
+    - "Zusatz"
+    - "and"
+    - "approval"
+    - "kW"
+    - "kW-"
+    - "kW-Bereich"
+    - "manufacturer/"
+    - "model"
+    - "name/"
+    - "notes"
+    - "number"
+    - "range"
+    - "size"
+    - "stipulations"
+    - "type/"
+    - "und"
+    - "weise"
+  C_motorleistung:
+    - "(kW)"
+    - "Auflagen"
+    - "Handelsbezeichnungen"
+    - "Hinweise"
+    - "Motorleistung"
+    - "Reifengrößen"
+    - "ggf."
+    - "hinten,"
+    - "und"
+    - "vorne"
+    - "zulässige"

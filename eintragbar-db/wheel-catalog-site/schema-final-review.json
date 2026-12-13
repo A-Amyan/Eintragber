@@ -1,0 +1,14 @@
+{
+  "documents": 54,
+  "worksheets": 2088,
+  "general_note_paragraphs": 74,
+  "open_issues": {
+    "manufacturer_group_not_single_brand": 2,
+    "multiple_values_under_same_profile_code": 4,
+    "profile_code_not_on_matching_vehicle_sheet": 10,
+    "unparsed_printed_approval_token": 4
+  },
+  "source_pdf_hashes_verified": 54,
+  "rules": 26,
+  "caveat": "Source contradictions and remaining documented torque/axle/graphic uncertainties are preserved, not claimed resolved."
+}

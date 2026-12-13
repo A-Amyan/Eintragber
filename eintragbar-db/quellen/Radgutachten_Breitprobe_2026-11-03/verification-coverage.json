@@ -1,0 +1,72 @@
+{
+  "source_sha256": "454938a5714afea1e787a4f83b9ba5ab5a9e7adb66f11eab1e869a4e5a9c6c75",
+  "table_cell_verification": {
+    "empty_native_cell": 389,
+    "geometry_and_native_glyph_membership_verified": 23660
+  },
+  "table_slot_verification": {
+    "covered_by_physical_cell": 5643,
+    "physical_cell_verified": 24049
+  },
+  "application_condition_review": {
+    "cross_page_source_candidate": 255,
+    "definition_unlocated": 2079,
+    "same_pdf_explicit_axle_table": 301,
+    "same_pdf_glossary_paragraph": 7983,
+    "unique_same_pdf_candidate": 16993
+  },
+  "category_table": 569,
+  "table_unassigned_glyph": 0,
+  "glossary_recovery": 306,
+  "glossary_row_binding": 7983,
+  "ocr_visual_queue": {
+    "engine_output_whitespace_only": 136,
+    "native_glyph_corroboration": 198,
+    "ocr_agreement_unverified": 914,
+    "visually_classified_exact_crop": 122,
+    "visually_read_crop": 11,
+    "visually_read_with_context": 10
+  },
+  "drawing_review": {
+    "drawing_or_reference_visual_review_required": 118,
+    "visual_panels_read_scope_by_code": 11
+  },
+  "application_decision": {
+    "explicit_same_pdf_tire_condition": 10,
+    "explicit_table_header": 1,
+    "not_explicitly_assigned": 1806
+  },
+  "drawing_fact": 39,
+  "ocr_visually_compared_crop_groups": 43,
+  "cross_page_condition": 3,
+  "staggered_tire_row": 73,
+  "staggered_condition_reference": 7820,
+  "drawing_application_reference": 1380,
+  "fastener_source_row": 15,
+  "fastener_row_binding": 659,
+  "labelled_tire_pair": 11,
+  "labelled_tire_pair_reference": 16,
+  "tire_line_disposition": {
+    "explicit_axis_pair": 22,
+    "unruled_staggered_table": 73,
+    "prose_source_retained": 23
+  },
+  "checks": {
+    "source_cells_without_audit": 0,
+    "source_slots_without_audit": 0,
+    "cell_lines_missing": 0,
+    "cropped_image_sha_mismatch": 0,
+    "untriaged_tire_mentions": 0
+  },
+  "tire_prose_evidence": 23,
+  "unresolved_condition_source_status": {
+    "no_sibling_source_candidate_found": {
+      "document_code_pairs": 69,
+      "row_references": 1123
+    },
+    "sibling_revision_candidate_check_scope": {
+      "document_code_pairs": 21,
+      "row_references": 956
+    }
+  }
+}

@@ -1,0 +1,2 @@
+"""Source registration schema used by the wheel sample only."""
+SCHEMA='\nCREATE TABLE IF NOT EXISTS category_source(\n source_id TEXT PRIMARY KEY,document TEXT NOT NULL REFERENCES document(hash),\n category TEXT NOT NULL,provider TEXT,url TEXT,source_kind TEXT,sha256 TEXT NOT NULL);\nCREATE TABLE IF NOT EXISTS category_capture_run(\n id INTEGER PRIMARY KEY,started REAL NOT NULL,finished REAL,attempted INTEGER,status TEXT NOT NULL);\n'

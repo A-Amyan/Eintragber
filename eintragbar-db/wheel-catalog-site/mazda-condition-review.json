@@ -1,0 +1,17 @@
+{
+  "profile_pages_checked": 26,
+  "row_conditions": 603,
+  "tire_conditions": 137,
+  "generic_drawing_bindings": 74,
+  "bodywork_profile_bindings": 44,
+  "applications": 38,
+  "corrected_condition_bindings": 16,
+  "corrected_bd836484_10B": 4,
+  "corrected_0e35494a_74P": 5,
+  "corrected_0e35494a_11A": 5,
+  "corrected_a372fabb_27H": 1,
+  "corrected_bd836484_12T": 1,
+  "numeric_torque_assignments_resolved": 0,
+  "numeric_torque_assignments_open": 38,
+  "verification": "native glyph/column/paragraph and appendix selector checks; critical boundaries and relevant profile pages visually reviewed"
+}

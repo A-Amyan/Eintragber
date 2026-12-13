@@ -1,0 +1,28 @@
+# Von Hand geprüfte Korrekturen der Herstellerzuordnung.
+#
+# Jede Zeile: Verkaufsbezeichnung <TAB> Marke <TAB> Begründung
+# Die Bezeichnung wird normalisiert verglichen (Gross-/Kleinschreibung und
+# Sonderzeichen spielen keine Rolle). Eine Korrektur gilt korpusweit und gewinnt
+# gegen jede automatische Methode. Sie überlebt jedes Neuladen und jede
+# Neu-Extraktion.
+#
+# Eintragen mit:   python3 override.py --load overrides.tsv
+# Finden mit:      python3 audit_leaks.py
+#
+# Die hier eingetragenen Fälle stammen alle aus derselben Ursache: Anhänge, deren
+# Herstellerspalte nur mit dem ersten Eintrag extrahiert wurde. Nach der
+# Neu-Extraktion dieser Dokumente werden die meisten dieser Zeilen überflüssig —
+# sie schaden dann aber nicht, weil sie dasselbe sagen wie die Quelle.
+
+CAYENNE	Porsche	Der Porsche Cayenne steht in einem AUDI-Anhang; Kopfzeile unvollständig extrahiert
+CAYENNE S HYBRID	Porsche	wie CAYENNE
+CAYENNE S, CAYENNE TURBO	Porsche	wie CAYENNE
+MACAN S, MACAN TURBO, MACAN S DIESEL, MACAN	Porsche	Der Macan ist ein Porsche, kein Audi
+MACAN S, MACAN TURBO, MACAN S DIESEL, MACAN, MACAN GTS	Porsche	wie MACAN
+VENGA	Kia	Der Venga ist ein Kia; der Anhang nennt nur HYUNDAI
+ix35,TUCSON, LM	Hyundai	ix35 und Tucson sind Hyundai; der Anhang nennt nur KIA
+ix35, TUCSON, LM	Hyundai	wie oben, andere Schreibweise im Dokument
+S-Klasse	Mercedes-Benz	Die S-Klasse ist ein Mercedes; der Anhang nennt nur AUDI
+CADILLAC BLS	Cadillac	Baut auf dem SAAB 9-3 auf und steht daher in einem SAAB-Anhang
+FREELANDER	Jaguar Land Rover	Der Land Rover Freelander, nicht die Marke Rover
+FREELANDER 2	Jaguar Land Rover	wie FREELANDER

@@ -1,0 +1,91 @@
+{
+  "status": "passed",
+  "scope": "Scientific/application/review tables unchanged; only publication audit metadata and paths may be regenerated.",
+  "tables": [
+    {
+      "table": "schema_case",
+      "rows": 2088,
+      "sha256": "3f04731bfa2e1dd180c000748f8c32c715496db02594b84b3c80fee78c372c64"
+    },
+    {
+      "table": "schema_value",
+      "rows": 23830,
+      "sha256": "279a9c6debedd56fe461934a29275009d460d60f18f002256fa550b2df6b4073"
+    },
+    {
+      "table": "schema_type_approval",
+      "rows": 15,
+      "sha256": "c88a352d9c40a7c5a634e4224255a4b56428e3470ebfa3472255dfe00eb71df2"
+    },
+    {
+      "table": "schema_condition",
+      "rows": 31999,
+      "sha256": "0c0b75fe60717aee31e783d75c84b57b2790e066eedde452c17180b43b9e8fba"
+    },
+    {
+      "table": "schema_technical_value",
+      "rows": 1552,
+      "sha256": "3f5958da67ddd4bae516cb839a7cf435e0ead2d0622074744c1ac455eee06117"
+    },
+    {
+      "table": "schema_fastener_option",
+      "rows": 938,
+      "sha256": "e137da27af8b3a401bbdc82cf0f618b294243998a2125af954b03c7555f0e18c"
+    },
+    {
+      "table": "schema_profile_value",
+      "rows": 702,
+      "sha256": "7a0e0ff25cc1d5cc48264ff0971ed593e000f03c3c6333cfa38b8b71cb5c60cd"
+    },
+    {
+      "table": "schema_profile_link",
+      "rows": 858,
+      "sha256": "49da47150ba5f281d85f4d55dda0f61b745dfa9979f0f424b45bdfb7a3d6b96b"
+    },
+    {
+      "table": "schema_pair_link",
+      "rows": 7836,
+      "sha256": "dd90f6b82be6902c23c3e60f4b45df53fcb382a1a67e69d6c888ebc8b088127c"
+    },
+    {
+      "table": "schema_rule_c_fastener",
+      "rows": 5,
+      "sha256": "0b3b0238f00d678c41f1e08d2c23c7b09bd999354b05c1370a9be4ad39957f3f"
+    },
+    {
+      "table": "schema_rule_native_section",
+      "rows": 30,
+      "sha256": "89999af4d1993f9a0dccba8ac8134d50cf3f1d367af17f3e95c5527b96ca882b"
+    },
+    {
+      "table": "schema_general_note",
+      "rows": 103,
+      "sha256": "ea81591405757cc6a6beefd7ef869f920a8be0b4f3b2197d596a040e0d78290c"
+    },
+    {
+      "table": "schema_drive_note",
+      "rows": 1071,
+      "sha256": "9c30604759cc53af49e7d34d55edd3773616204e9678e167565affcca6343780"
+    },
+    {
+      "table": "application_scope_recheck",
+      "rows": 1660,
+      "sha256": "aa88c11d3eec0eb2b6be38a5bae3b9de034c5c1f35004e965457dfd074c11f80"
+    },
+    {
+      "table": "mazda_torque_scope",
+      "rows": 38,
+      "sha256": "9c25ae5131cf6901a87280e7d364bf676a0c83113fcacaa5218d9455589b2e6a"
+    },
+    {
+      "table": "torque_followup_review",
+      "rows": 363,
+      "sha256": "eca786dba335a8602329e00e2d017e91b1d135fb22e4d943ad7f4d78629702e9"
+    },
+    {
+      "table": "torque_followup_source_issue",
+      "rows": 20,
+      "sha256": "99821d5b94ce51280a839a86e00578f67d47799e1e9486fab04f9cd0f78e31a4"
+    }
+  ]
+}

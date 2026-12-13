@@ -1,0 +1,14 @@
+{
+  "schema_rule_document_metadata": 2331,
+  "schema_rule_technical_cell": 5,
+  "schema_rule_c_fastener": 5,
+  "schema_rule_value_finding": 34,
+  "approval_delta": {
+    "changed_application_sets": 0,
+    "new_tokens": 0
+  },
+  "typed_refresh": {
+    "tires_checked": 2106,
+    "tire_records_changed": 0
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "files": [
+    {
+      "path": "eintragbar-db/db/eintragbar.db",
+      "sha256": "97d9c3ad9b5525fb2e88979414153a42d2b742cef2d269906f9650ba624284f6"
+    },
+    {
+      "path": "eintragbar-db/wheel-catalog-site/wheel-catalog.sqlite",
+      "sha256": "7cc33da1e82e99ef35d247477716d5da7b564130b25a39b4b0321e6cc0188322"
+    },
+    {
+      "path": "Schema/01_erkennung.yaml",
+      "sha256": "cec6358668c63994e1365f3d85b5b6bec889df487d80b74fcb35c56561579065"
+    },
+    {
+      "path": "Schema/02_felder_pflicht.yaml",
+      "sha256": "060677902458adc4d0a046a5f473b514c43d242407a6cc89a747a075bd023e3d"
+    },
+    {
+      "path": "Schema/03_felder_familienabhaengig.yaml",
+      "sha256": "f8a86cc0f8e401f9da55172c7d99e088b3655d4a5b1561cf58a0ebaaa66905ca"
+    },
+    {
+      "path": "Schema/04_abnahme.yaml",
+      "sha256": "6db91a8272dcc4677eb1b561b2bfb0f7813bcca8141660d78418380a222e251a"
+    },
+    {
+      "path": "Schema/05_abstand_und_versatz.yaml",
+      "sha256": "e0bcd177f82c86bd6c83ad7f86d89efca1d900f7c0e2cfce923abce7a39d440d"
+    },
+    {
+      "path": "Schema/06_raster.yaml",
+      "sha256": "111c2a31167cc1eefea18608d69a54f842190e1f6105d18c8cd48f211d7058fe"
+    }
+  ]
+}
