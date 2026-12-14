@@ -68,3 +68,7 @@ Node dependencies are pinned. Build, preview, unit tests, verify and dry-run do 
 Use staging and validate it before an explicitly authorized production update. The historical cutover is not authorization for arbitrary future deployments.
 
 All new documentation is English. German UI/legal text and technical quotes retain their language. Historical raw operator postal captures and .operator/ credentials are excluded from this repository addition.
+
+## White theme update — 14 December 2026
+
+The approved white and quiet-green palette is deployed. See [theme change and validation](docs/WHITE_THEME.md). Original fonts, workshop evidence and the frozen wheel/tyre data remain unchanged.

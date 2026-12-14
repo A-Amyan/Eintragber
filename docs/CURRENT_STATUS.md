@@ -1,12 +1,14 @@
 # Current status
 
-Baseline date: 2026-12-13. Scope: wheels/rims and tyres only.
+Data baseline: 2026-12-13. Presentation updated: 2026-12-14. Scope: wheels/rims and tyres only.
 
 ## Published application
 
-The 54-document wheel/tyre worksheet is live at https://www.eintragbar.de/ on Cloudflare Worker spring-moon-e9e0. The final recorded version is 60c0f657-9bcd-4532-98e3-87a686b123a3. It reads a frozen index and private R2 worksheets/source pages. D1 is not deployed; extraction/review remains in SQLite. See [Cloudflare publication](CLOUDFLARE.md).
+The 54-document wheel/tyre worksheet is live at https://www.eintragbar.de/ on Cloudflare Worker spring-moon-e9e0. The current recorded version is 3531512f-b1d0-4d0f-b1f9-0a35cfb31fff. It reads a frozen index and private R2 worksheets/source pages. D1 is not deployed; extraction/review remains in SQLite. See [Cloudflare publication](CLOUDFLARE.md).
 
 Production validation matched 2,088 worksheet articles and rendered all 350 referenced source pages; all 2,932 R2 objects were independently read back and hashed. The live snapshot includes 379 namespace-qualified codes and 702 reviewed profile rows, with counting definitions and scope cautions in deployment/cloudflare/data/statistics.json.
+
+The owner-approved white and quiet-green palette is published, with the original fonts, worksheet data, orange source markers and warning colors retained. See [theme validation](../deployment/cloudflare/docs/WHITE_THEME.md).
 
 ## Distinct datasets
 

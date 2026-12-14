@@ -6,12 +6,13 @@ Production has been published and verified at **https://www.eintragbar.de/**.
 |---|---|
 | Publication date | 13 December 2026 |
 | Production Worker | spring-moon-e9e0 |
-| Final version | 60c0f657-9bcd-4532-98e3-87a686b123a3 |
-| Final deployment | ee3868d9-0eeb-43fa-adda-894337012a10, 100% traffic |
+| Current version | 3531512f-b1d0-4d0f-b1f9-0a35cfb31fff |
+| Latest presentation update | 14 December 2026 |
+| Initial HTTPS deployment | ee3868d9-0eeb-43fa-adda-894337012a10, 100% traffic |
 | Staging Worker | spring-moon-e9e0-staging |
 | Private evidence bucket | eintragbar-wheel-evidence |
 | Immutable data prefix | wheels-ed0ec1d56cfb3f97 |
-| Previous production version retained | 41091392-81c1-41d4-a278-1c2384906ce1 |
+| Previous production version retained | 60c0f657-9bcd-4532-98e3-87a686b123a3 |
 
 ## Implemented architecture
 
@@ -35,7 +36,7 @@ HTTP redirects to HTTPS with search/case query parameters preserved. Public prod
 - Field-K search, dependent selectors, deep links, legal pages, statistics, tampered-signature rejection and private-path 404 checks passed.
 - The final HTTPS redirect and query preservation were checked separately, along with eight local Worker tests.
 
-The full-corpus production check ran against version b1f2d0cb-dad0-4bfe-860d-abfdf451ebb3. The final version adds HTTPS enforcement without changing data or HTTPS worksheet content; the affected behavior and final page/source/asset checks were repeated. Browser print preview was checked; the actual print dialog and clipboard transfer were not invoked.
+The full-corpus production check ran against version b1f2d0cb-dad0-4bfe-860d-abfdf451ebb3. The 13 December HTTPS version adds HTTPS enforcement without changing data or HTTPS worksheet content; the affected behavior and final page/source/asset checks were repeated. Browser print preview was checked; the actual print dialog and clipboard transfer were not invoked.
 
 See [production acceptance](../deployment/cloudflare/docs/PRODUCTION_ACCEPTANCE.md), [machine-readable receipt](../deployment/cloudflare/docs/PRODUCTION_ACCEPTANCE.json), [full production checks](../deployment/cloudflare/docs/cloud-production-validation.json) and [final checks](../deployment/cloudflare/docs/production-final-checks.json).
 
@@ -51,3 +52,7 @@ Official platform references:
 - https://developers.cloudflare.com/workers/static-assets/binding/
 - https://developers.cloudflare.com/workers/configuration/routing/custom-domains/
 - https://developers.cloudflare.com/r2/api/workers/workers-api-usage/
+
+## White theme update — 14 December 2026
+
+Only the shared deployment stylesheet changed after the initial publication. The approved white/quiet-green theme passed staging, production and browser checks; the Worker runtime, frozen data and existing warning/source colors remain unchanged. See [change, exact versions and receipts](../deployment/cloudflare/docs/WHITE_THEME.md). The historical full-corpus receipts above remain unchanged.

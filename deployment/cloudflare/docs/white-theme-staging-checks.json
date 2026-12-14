@@ -1,0 +1,32 @@
+{
+  "status": "passed",
+  "stage": "staging",
+  "base": "https://spring-moon-e9e0-staging.aymanfadel471.workers.dev",
+  "checked_at": "2026-12-14T08:49:20.718Z",
+  "data_release": "wheels-ed0ec1d56cfb3f97",
+  "application_rows": 2088,
+  "checks": [
+    {
+      "check": "Only shared deployment.css changes; runtime, other assets, selectors, statistics and R2 manifest remain exact",
+      "passed": true
+    },
+    {
+      "check": "Live theme matches local SHA256; typography and warning/source colors not overridden",
+      "passed": true,
+      "sha256": "2ca7c1b7232fb38b240c25ab5f77112d090e2cf6b2e1691991ccebb807772c29"
+    },
+    {
+      "check": "Home, legal pages and catalogue load the theme; existing legal address removal retained",
+      "passed": true
+    },
+    {
+      "check": "Three live worksheet articles match frozen R2 HTML exactly; deep links restore all four selectors; signed source page and manufacturer link work",
+      "passed": true
+    },
+    {
+      "check": "Field K, brand-only selection and blocked private endpoints retain existing behavior",
+      "passed": true
+    }
+  ],
+  "version_id": "65e6aea3-594f-4c2a-a780-9e456350c5f5"
+}
