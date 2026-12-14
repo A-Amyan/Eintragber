@@ -1,10 +1,26 @@
 # Eintragber
 
-Wheel, rim and tyre approval extraction with source-traceable workshop worksheets.
+**Source-traceable vehicle modification planning — starting with wheels and tyres, expanding toward combined modifications.**
 
-Eintragber is the private repository for the wheel/tyre part of the Eintragbar project. The reviewed 54-document publication is live at https://www.eintragbar.de/. The Cloudflare production adapter, deployment receipts and reproducible private data snapshot are included; the original local extraction/runtime remains available.
+Eintragber is the private code repository for the Eintragbar project.
 
-## What this project does
+## Project vision
+
+Eintragbar starts with wheels and tyres. Its long-term goal is to connect information across vehicle modification categories, including springs, suspension systems, spacers, brakes, lighting, bodywork and other components covered by approval documentation.
+
+The central challenge is understanding how several modifications work together on the same vehicle. Approval documents typically describe individual components. They may include restrictions concerning other modifications, but often do not fully explain the compatibility of a complete configuration.
+
+Eintragbar aims to address this gap by building a detailed, structured database for each component category, then linking those databases through vehicle identity, installation conditions and source evidence.
+
+This would help workshops review configurations such as wheels and tyres combined with suspension changes, spacers and bodywork, while identifying relevant conditions, potential conflicts, missing documents and checks that require measurement or physical inspection.
+
+Every extracted value and condition should remain traceable to its document, page and source location. Where the documents do not establish compatibility, the platform should make that uncertainty visible.
+
+The current published release focuses on wheels and tyres. Additional component catalogues and combined-modification analysis are planned development stages.
+
+## Current implementation
+
+The reviewed 54-document publication is live at https://www.eintragbar.de/. The Cloudflare production adapter, deployment receipts and reproducible private data snapshot are included; the original local extraction/runtime remains available.
 
 The local application lets a workshop search by vehicle approval number (registration field K), or select a make, model, wheel and tyre. It presents the extracted installation conditions, tyre information, wheel variants, fastening hardware, torque evidence, abbreviations, general instructions and explicitly unresolved items. A Quelle link points to a source page with the relevant text/value highlighted. Manufacturer links remain available; the application does not offer original-PDF downloads.
 
@@ -12,9 +28,13 @@ The current working view is based on 54 source documents, 422 pages and 2,088 ap
 
 ## Scope
 
-Included: wheel/rim and tyre extraction, wheel-specific clearance/bodywork conditions, wheel fastening and torque research, source preservation, local worksheet and verification code.
+**Current release:** wheel/rim and tyre extraction, wheel-specific clearance/bodywork conditions, wheel fastening and torque research, source preservation, workshop worksheets and verification code.
 
-Not included: independent suspension, lighting, spacer, brake or bodywork product catalogues; cross-category combination software; Salad/cloud credentials; unrelated projects or backups. References to those modifications inside a wheel approval remain part of the wheel document's conditions.
+**Planned expansion:** separate extractors and structured SQL catalogues for springs, suspension systems, spacers, brakes, lighting, bodywork and other documented modifications. Each category will retain its own technical values, application scope, conditions and source evidence.
+
+**Combined-modification goal:** connect those catalogues so a workshop can review several modifications as one vehicle configuration, with visible dependencies, potential conflicts, missing evidence and required physical checks. This functionality is planned and is not part of the current wheel/tyre release.
+
+Independent catalogues for the additional categories are not yet included in this repository. References to other modifications inside a wheel approval remain part of that document's conditions. Credentials, unrelated projects and backups remain outside source-code publication.
 
 All project documentation is in English. German technical quotations, the workshop interface and the six original Schema files retain their original wording. See [the source-language policy](docs/PROVENANCE.md).
 

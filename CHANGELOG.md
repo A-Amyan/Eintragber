@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased — 2026-12-14
+
+- Clarified wheels and tyres as the starting category within a broader vehicle-modification planning project.
+- Documented planned springs, suspension, spacer, brake, lighting and bodywork catalogues and their structured SQL/source-evidence links.
+- Highlighted combined-modification analysis as a future capability, including document gaps, potential conflicts and physical checks.
+- Updated the README scope and roadmap without changing current functionality, datasets or deployed releases.
+
 ## v0.2.0-cloudflare — 2026-12-13
 
 ### Production publication
